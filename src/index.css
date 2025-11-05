@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --color-turquoise-100: #d9f2f5;
+  --color-turquoise-200: #b5e6ec;
+  --color-turquoise-300: #8fd8e0;
+  --color-turquoise-400: #4fbfcc;
+  --color-turquoise-500: #00a2b7;
+  --color-turquoise-600: #008ca0;
+  --color-turquoise-700: #00707f;
+  --color-turquoise-800: #005560;
+  --color-turquoise-900: #003d45;
+}

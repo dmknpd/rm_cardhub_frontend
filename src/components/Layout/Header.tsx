@@ -1,0 +1,86 @@
+import { NavLink } from "react-router-dom";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
+import clsx from "clsx";
+
+import logo from "../../assets/img/Rick_and_Morty.svg";
+
+const navigation = [
+  { name: "Login", to: "/login" },
+  { name: "Register", to: "/register" },
+];
+
+export const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="navbar bg-gray-800 text-gray-200 shadow-md relative">
+      <div className="container mx-auto flex items-center justify-between px-4 py-1">
+        {/* Logo */}
+        <NavLink to="/" className="flex items-center space-x-3">
+          <img src={logo} alt="Logo" className="h-14" />
+        </NavLink>
+
+        {/* Desktop nav */}
+        <nav className="hidden sm:flex space-x-6 ml-auto">
+          {navigation.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.to}
+              className={({ isActive }) =>
+                clsx(
+                  "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200",
+                  isActive
+                    ? "bg-gray-950/50 text-white"
+                    : "hover:bg-white/10 hover:text-white"
+                )
+              }
+            >
+              {item.name}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Mobile menu button */}
+        <div className="sm:hidden ml-auto">
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
+          >
+            {menuOpen ? (
+              <XMarkIcon className="h-6 w-6" />
+            ) : (
+              <Bars3Icon className="h-6 w-6" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile dropdown */}
+      {menuOpen && (
+        <div className="sm:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10">
+          <ul className="menu menu-sm px-2 py-2">
+            {navigation.map((item) => (
+              <li key={item.name}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    clsx(
+                      "block rounded-md px-3 py-2 text-base font-medium transition-colors duration-200",
+                      isActive
+                        ? "bg-gray-950/50 text-white"
+                        : "hover:bg-white/10 hover:text-white"
+                    )
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+};
