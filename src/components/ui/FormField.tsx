@@ -27,7 +27,7 @@ export const FormField: React.FC<FormFieldProps> = ({
         placeholder={placeholder}
         required={required}
         className={clsx(
-          "input w-full outline-0 border",
+          "input w-full outline-0 border bg-gray-800",
           error
             ? "border-red-500 focus:border-red-600"
             : " focus:border-turquoise-500 focus:border-2"

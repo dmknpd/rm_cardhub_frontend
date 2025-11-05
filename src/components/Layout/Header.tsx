@@ -30,9 +30,7 @@ export const Header = () => {
               className={({ isActive }) =>
                 clsx(
                   "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200",
-                  isActive
-                    ? "bg-gray-950/50 text-white"
-                    : "hover:bg-white/10 hover:text-white"
+                  isActive ? "bg-gray-950/50" : "hover:bg-white/10"
                 )
               }
             >
