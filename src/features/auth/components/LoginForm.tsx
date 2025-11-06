@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 import { loginSchema, type LoginFormData } from "../validation/login.schema";
 import { useAppDispatch } from "../../../store/hooks";
-import { useLoginMutation } from "../api/auth.api";
+import { useLoginUserMutation } from "../api/auth.api";
 import { setAccessToken } from "../store/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 
@@ -13,7 +13,7 @@ export const LoginForm = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  const [login, { isLoading }] = useLoginMutation();
+  const [loginUser, { isLoading }] = useLoginUserMutation();
 
   const {
     register,
@@ -26,7 +26,7 @@ export const LoginForm = () => {
 
   const onSubmit = async (loginData: LoginFormData) => {
     try {
-      const { data } = await login(loginData).unwrap();
+      const { data } = await loginUser(loginData).unwrap();
 
       if (data) {
         dispatch(setAccessToken(data.accessToken));

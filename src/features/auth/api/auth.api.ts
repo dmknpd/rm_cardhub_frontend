@@ -9,7 +9,7 @@ interface AuthResponse {
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    login: builder.mutation<ApiResponse<AuthResponse>, LoginFormData>({
+    loginUser: builder.mutation<ApiResponse<AuthResponse>, LoginFormData>({
       query: (credentials) => ({
         url: "/auth/login",
         method: "POST",
@@ -18,14 +18,16 @@ export const authApi = baseApi.injectEndpoints({
       invalidatesTags: ["Auth"],
     }),
 
-    register: builder.mutation<ApiResponse<AuthResponse>, RegisterFormData>({
-      query: (userData) => ({
-        url: "/auth/register",
-        method: "POST",
-        body: userData,
-      }),
-      invalidatesTags: ["Auth"],
-    }),
+    registerUser: builder.mutation<ApiResponse<AuthResponse>, RegisterFormData>(
+      {
+        query: (userData) => ({
+          url: "/auth/register",
+          method: "POST",
+          body: userData,
+        }),
+        invalidatesTags: ["Auth"],
+      }
+    ),
 
     refreshToken: builder.mutation<ApiResponse<AuthResponse>, void>({
       query: () => ({
@@ -34,7 +36,7 @@ export const authApi = baseApi.injectEndpoints({
       }),
     }),
 
-    logout: builder.mutation<void, void>({
+    logoutUser: builder.mutation<void, void>({
       query: () => ({
         url: "/auth/logout",
         method: "POST",
@@ -45,8 +47,8 @@ export const authApi = baseApi.injectEndpoints({
 });
 
 export const {
-  useLoginMutation,
-  useRegisterMutation,
-  useLogoutMutation,
+  useLoginUserMutation,
+  useRegisterUserMutation,
+  useLogoutUserMutation,
   useRefreshTokenMutation,
 } = authApi;
