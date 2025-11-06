@@ -5,20 +5,39 @@ import {
   registerSchema,
   type RegisterFormData,
 } from "../validation/register.schema";
+import { useRegisterUserMutation } from "../api/auth.api";
+import { useNavigate } from "react-router-dom";
+import { useAppDispatch } from "../../../store/hooks";
+import { setAccessToken } from "../store/auth.slice";
+import { handleApiFormError } from "../../../utils/handleApiFormError";
 
 export const RegisterForm = () => {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const [registerUser, { isLoading }] = useRegisterUserMutation();
+
   const {
     register,
     handleSubmit,
-    reset,
+    setError,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = (data: RegisterFormData) => {
-    console.log(data);
-    reset();
+  const onSubmit = async (registerData: RegisterFormData) => {
+    try {
+      const { data } = await registerUser(registerData).unwrap();
+
+      if (data) {
+        dispatch(setAccessToken(data.accessToken));
+
+        navigate("/");
+      }
+    } catch (error) {
+      handleApiFormError<RegisterFormData>(error, setError);
+    }
   };
 
   return (
@@ -63,9 +82,18 @@ export const RegisterForm = () => {
             {...register("confirmPassword")}
           />
 
+          {errors.root && (
+            <p className="text-red-500 text-sm text-center">
+              {errors.root.message}
+            </p>
+          )}
+
           <div>
-            <button className="btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full">
-              Register
+            <button
+              disabled={isLoading}
+              className="btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full"
+            >
+              {isLoading ? <div className="button_loader"></div> : "Register"}
             </button>
           </div>
         </form>
