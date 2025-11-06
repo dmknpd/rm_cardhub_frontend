@@ -1,23 +1,52 @@
-import Api from "../../../api/api";
+import { baseApi } from "../../../api/api";
+import type { ApiResponse } from "../../../types/ApiResponse.type";
 import type { LoginFormData } from "../validation/login.schema";
 import type { RegisterFormData } from "../validation/register.schema";
 
-export const login = async (data: LoginFormData) => {
-  const response = await Api.post("/auth/login", data);
-  return response.data;
-};
+interface AuthResponse {
+  accessToken: string;
+}
 
-export const register = async (data: RegisterFormData) => {
-  const response = await Api.post("/auth/register", data);
-  return response.data;
-};
+export const authApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    login: builder.mutation<ApiResponse<AuthResponse>, LoginFormData>({
+      query: (credentials) => ({
+        url: "/auth/login",
+        method: "POST",
+        body: credentials,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
 
-export const refreshToken = async () => {
-  const response = await Api.post("/auth/refresh");
-  return response.data;
-};
+    register: builder.mutation<ApiResponse<AuthResponse>, RegisterFormData>({
+      query: (userData) => ({
+        url: "/auth/register",
+        method: "POST",
+        body: userData,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
 
-export const logout = async () => {
-  const response = await Api.post("/auth/logout");
-  return response.data;
-};
+    refreshToken: builder.mutation<ApiResponse<AuthResponse>, void>({
+      query: () => ({
+        url: "/auth/refresh",
+        method: "POST",
+      }),
+    }),
+
+    logout: builder.mutation<void, void>({
+      query: () => ({
+        url: "/auth/logout",
+        method: "POST",
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+  }),
+});
+
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useLogoutMutation,
+  useRefreshTokenMutation,
+} = authApi;

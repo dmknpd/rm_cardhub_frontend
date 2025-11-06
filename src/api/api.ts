@@ -1,26 +1,55 @@
-import axios from "axios";
+import {
+  createApi,
+  fetchBaseQuery,
+  type BaseQueryFn,
+  type FetchArgs,
+  type FetchBaseQueryError,
+} from "@reduxjs/toolkit/query/react";
 
 import { BACKEND_HOST } from "../config/config";
-import { store } from "../store/store";
+import type { RootState } from "../store/store";
+import { clearAuth, setAccessToken } from "../features/auth/store/auth.slice";
+import type { ApiResponse } from "../types/ApiResponse.type";
 
-const Api = axios.create({
-  baseURL: `${BACKEND_HOST}`,
-  withCredentials: true,
-});
+export const baseQueryWithReauth: BaseQueryFn<
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+  let result = await baseQuery(args, api, extraOptions);
 
-Api.interceptors.request.use((config) => {
-  const token = getAccessToken();
+  if (result.error && result.error.status === 401) {
+    const refreshResult = (await baseQuery(
+      "/auth/refresh",
+      api,
+      extraOptions
+    )) as ApiResponse<{ accessToken: string }>;
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+    if (refreshResult.data) {
+      api.dispatch(setAccessToken(refreshResult.data.accessToken));
+
+      result = await baseQuery(args, api, extraOptions);
+    } else {
+      api.dispatch(clearAuth());
+    }
   }
-  return config;
+
+  return result;
+};
+
+const baseQuery = fetchBaseQuery({
+  baseUrl: BACKEND_HOST,
+  credentials: "include",
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.accessToken;
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+    return headers;
+  },
 });
 
-// --- Utils ---
-
-function getAccessToken(): string | null {
-  return store.getState().auth.accessToken;
-}
-
-export default Api;
+export const baseApi = createApi({
+  reducerPath: "api",
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["Auth", "User"],
+  endpoints: () => ({}),
+});
