@@ -1,22 +1,41 @@
 import { useForm } from "react-hook-form";
 import { FormField } from "../../../components/ui/FormField";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "react-router-dom";
 
 import { loginSchema, type LoginFormData } from "../validation/login.schema";
+import { useAppDispatch } from "../../../store/hooks";
+import { useLoginMutation } from "../api/auth.api";
+import { setAccessToken } from "../store/auth.slice";
+import { handleApiFormError } from "../../../utils/handleApiFormError";
 
 export const LoginForm = () => {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const [login, { isLoading }] = useLoginMutation();
+
   const {
     register,
     handleSubmit,
-    reset,
+    setError,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = (data: LoginFormData) => {
-    console.log(data);
-    reset();
+  const onSubmit = async (loginData: LoginFormData) => {
+    try {
+      const { data } = await login(loginData).unwrap();
+
+      if (data) {
+        dispatch(setAccessToken(data.accessToken));
+
+        navigate("/");
+      }
+    } catch (error) {
+      handleApiFormError<LoginFormData>(error, setError);
+    }
   };
 
   return (
@@ -45,9 +64,18 @@ export const LoginForm = () => {
             {...register("password")}
           />
 
+          {errors.root && (
+            <p className="text-red-500 text-sm text-center">
+              {errors.root.message}
+            </p>
+          )}
+
           <div>
-            <button className="btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full">
-              Login
+            <button
+              disabled={isLoading}
+              className="btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 disabled:bg-gray-600 w-full"
+            >
+              {isLoading ? <div className="button_loader"></div> : "Login"}
             </button>
           </div>
         </form>
