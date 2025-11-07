@@ -8,6 +8,8 @@ import { useAuth } from "../../hooks/auth/useAuth";
 import { useLogoutUserMutation } from "../../services/api/auth/auth.api";
 import { useAppDispatch } from "../../store/hooks";
 import { clearAuth } from "../../store/auth/auth.slice";
+import { LoginModal } from "./auth/LoginModal";
+import { RegisterModal } from "./auth/RegisterModal";
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -17,12 +19,7 @@ export const Header = () => {
   const dispatch = useAppDispatch();
   const [logoutUser] = useLogoutUserMutation();
 
-  const navigation = login
-    ? [{ name: login, to: "/profile" }]
-    : [
-        { name: "Login", to: "/login" },
-        { name: "Register", to: "/register" },
-      ];
+  const navigation = [{ name: login, to: "/profile" }];
 
   const handleLogout = async () => {
     try {
@@ -32,7 +29,7 @@ export const Header = () => {
     } finally {
       dispatch(clearAuth());
       setMenuOpen(false);
-      navigate("/login");
+      navigate("/");
     }
   };
 
@@ -65,14 +62,19 @@ export const Header = () => {
                 </NavLink>
               ))}
 
-              {/* Logout */}
-              {login && (
+              {/* Auth */}
+              {login ? (
                 <button
                   onClick={handleLogout}
                   className="rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 hover:bg-white/10 cursor-pointer"
                 >
                   Logout
                 </button>
+              ) : (
+                <>
+                  <LoginModal />
+                  <RegisterModal />
+                </>
               )}
             </>
           )}
@@ -118,8 +120,8 @@ export const Header = () => {
               </li>
             ))}
 
-            {/* Logout */}
-            {login && (
+            {/* Auth */}
+            {login ? (
               <li>
                 <button
                   onClick={handleLogout}
@@ -128,6 +130,11 @@ export const Header = () => {
                   Logout
                 </button>
               </li>
+            ) : (
+              <>
+                <LoginModal />
+                <RegisterModal />
+              </>
             )}
           </ul>
         </div>
