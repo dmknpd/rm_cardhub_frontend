@@ -1,13 +1,8 @@
-import type { FieldError } from "react-hook-form";
-import clsx from "clsx";
 import type React from "react";
+import { Input, type InputProps } from "../atoms/Input";
 
-interface FormFieldProps {
+interface FormFieldProps extends InputProps {
   label: string;
-  type: "text" | "password" | "email";
-  placeholder?: string;
-  error?: FieldError;
-  required?: boolean;
 }
 
 export const FormField: React.FC<FormFieldProps> = ({
@@ -21,17 +16,11 @@ export const FormField: React.FC<FormFieldProps> = ({
   return (
     <div className="flex flex-col gap-1 w-full">
       <label className="text-sm font-medium">{label}</label>
-      <input
+      <Input
         {...props}
         type={type}
         placeholder={placeholder}
         required={required}
-        className={clsx(
-          "input w-full outline-0 border bg-gray-800",
-          error
-            ? "border-red-500 focus:border-red-600"
-            : " focus:border-turquoise-500 focus:border-2"
-        )}
       />
       {error && <p className="text-xs text-red-500">{error.message}</p>}
     </div>

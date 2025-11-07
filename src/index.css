@@ -63,11 +63,12 @@
       var(--accent-color) 90%,
       #0000
     )
-    0 / calc(100% / 3) 100% no-repeat;
-  animation: l2 1s steps(3) infinite;
+    0 / calc(100% / 3) 100% space;
+  clip-path: inset(0 100% 0 0);
+  animation: l1 1s steps(4) infinite;
 }
-@keyframes l2 {
+@keyframes l1 {
   to {
-    background-position: 150%;
+    clip-path: inset(0 -34% 0 0);
   }
 }
