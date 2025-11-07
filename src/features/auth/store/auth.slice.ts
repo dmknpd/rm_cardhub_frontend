@@ -12,11 +12,13 @@ interface JwtPayload {
 interface AuthState {
   accessToken: string | null;
   login: string | null;
+  isAuthLoading: boolean;
 }
 
 const initialState: AuthState = {
   accessToken: null,
   login: null,
+  isAuthLoading: true,
 };
 
 const authSlice = createSlice({
@@ -26,10 +28,15 @@ const authSlice = createSlice({
     setAccessToken: (state, action: PayloadAction<string>) => {
       state.accessToken = action.payload;
       state.login = decodeLogin(action.payload);
+      state.isAuthLoading = false;
     },
     clearAuth: (state) => {
       state.accessToken = null;
       state.login = null;
+      state.isAuthLoading = false;
+    },
+    setAuthLoading: (state, action: PayloadAction<boolean>) => {
+      state.isAuthLoading = action.payload;
     },
   },
 });
@@ -45,5 +52,5 @@ const decodeLogin = (token: string): string | null => {
   }
 };
 
-export const { setAccessToken, clearAuth } = authSlice.actions;
+export const { setAccessToken, clearAuth, setAuthLoading } = authSlice.actions;
 export default authSlice.reducer;
