@@ -1,8 +1,8 @@
 import { useRef } from "react";
+import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
-interface ModalProps {
+interface ModalProps extends ChildrenProps {
   buttonLabel?: string;
-  children: React.ReactNode;
 }
 
 export const Modal = ({ buttonLabel = "open", children }: ModalProps) => {
