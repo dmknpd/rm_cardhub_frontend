@@ -11,6 +11,7 @@ import { useAppDispatch } from "../../../store/hooks";
 import { useLoginUserMutation } from "../../../services/api/auth/auth.api";
 import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
+import { Button } from "../../atoms/Button";
 
 export const LoginForm = () => {
   const navigate = useNavigate();
@@ -74,12 +75,7 @@ export const LoginForm = () => {
           )}
 
           <div>
-            <button
-              disabled={isLoading}
-              className="btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 disabled:bg-gray-600 w-full"
-            >
-              {isLoading ? <div className="button_loader"></div> : "Login"}
-            </button>
+            <Button isLoading={isLoading}>Login</Button>
           </div>
         </form>
       </div>

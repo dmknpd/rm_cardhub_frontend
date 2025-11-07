@@ -11,6 +11,7 @@ import { useRegisterUserMutation } from "../../../services/api/auth/auth.api";
 import { useAppDispatch } from "../../../store/hooks";
 import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
+import { Button } from "../../atoms/Button";
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
@@ -90,12 +91,7 @@ export const RegisterForm = () => {
           )}
 
           <div>
-            <button
-              disabled={isLoading}
-              className="btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full"
-            >
-              {isLoading ? <div className="button_loader"></div> : "Register"}
-            </button>
+            <Button isLoading={isLoading}>Register</Button>
           </div>
         </form>
       </div>
