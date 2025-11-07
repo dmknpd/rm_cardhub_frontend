@@ -12,6 +12,7 @@ import { useAppDispatch } from "../../../store/hooks";
 import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
+import { FormContainer } from "../../molecules/FormContainer";
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
@@ -43,58 +44,50 @@ export const RegisterForm = () => {
   };
 
   return (
-    <div className="flex flex-col">
-      <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-        <h2 className=" text-center text-2xl/9 font-bold tracking-tight text-white">
-          Register
-        </h2>
-      </div>
+    <FormContainer title="Registration">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <FormField
+          label="Login"
+          type="text"
+          required
+          error={errors.login}
+          {...register("login")}
+        />
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-sm">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          <FormField
-            label="Login"
-            type="text"
-            required
-            error={errors.login}
-            {...register("login")}
-          />
+        <FormField
+          label="Email"
+          type="email"
+          required
+          error={errors.email}
+          {...register("email")}
+        />
 
-          <FormField
-            label="Email"
-            type="email"
-            required
-            error={errors.email}
-            {...register("email")}
-          />
+        <FormField
+          label="Password"
+          type="password"
+          required
+          error={errors.password}
+          {...register("password")}
+        />
 
-          <FormField
-            label="Password"
-            type="password"
-            required
-            error={errors.password}
-            {...register("password")}
-          />
+        <FormField
+          label="Confirm password"
+          type="password"
+          required
+          error={errors.confirmPassword}
+          {...register("confirmPassword")}
+        />
 
-          <FormField
-            label="Confirm password"
-            type="password"
-            required
-            error={errors.confirmPassword}
-            {...register("confirmPassword")}
-          />
+        {errors.root && (
+          <p className="text-red-500 text-sm text-center">
+            {errors.root.message}
+          </p>
+        )}
 
-          {errors.root && (
-            <p className="text-red-500 text-sm text-center">
-              {errors.root.message}
-            </p>
-          )}
-
-          <div>
-            <Button isLoading={isLoading}>Register</Button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div>
+          <Button isLoading={isLoading}>Register</Button>
+        </div>
+      </form>
+    </FormContainer>
   );
 };

@@ -12,6 +12,7 @@ import { useLoginUserMutation } from "../../../services/api/auth/auth.api";
 import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
+import { FormContainer } from "../../molecules/FormContainer";
 
 export const LoginForm = () => {
   const navigate = useNavigate();
@@ -43,42 +44,34 @@ export const LoginForm = () => {
   };
 
   return (
-    <div className="flex flex-col">
-      <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-        <h2 className=" text-center text-2xl/9 font-bold tracking-tight text-white">
-          Login
-        </h2>
-      </div>
+    <FormContainer title="Login">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <FormField
+          label="Email"
+          type="email"
+          required
+          error={errors.email}
+          {...register("email")}
+        />
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-sm">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          <FormField
-            label="Email"
-            type="email"
-            required
-            error={errors.email}
-            {...register("email")}
-          />
+        <FormField
+          label="Password"
+          type="password"
+          required
+          error={errors.password}
+          {...register("password")}
+        />
 
-          <FormField
-            label="Password"
-            type="password"
-            required
-            error={errors.password}
-            {...register("password")}
-          />
+        {errors.root && (
+          <p className="text-red-500 text-sm text-center">
+            {errors.root.message}
+          </p>
+        )}
 
-          {errors.root && (
-            <p className="text-red-500 text-sm text-center">
-              {errors.root.message}
-            </p>
-          )}
-
-          <div>
-            <Button isLoading={isLoading}>Login</Button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div>
+          <Button isLoading={isLoading}>Login</Button>
+        </div>
+      </form>
+    </FormContainer>
   );
 };

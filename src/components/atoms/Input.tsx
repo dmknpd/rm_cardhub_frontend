@@ -8,6 +8,7 @@ export interface InputProps {
   error?: FieldError;
   required?: boolean;
   className?: string;
+  id?: string;
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -16,6 +17,7 @@ export const Input: React.FC<InputProps> = ({
   placeholder,
   required,
   className,
+  id,
   ...props
 }) => {
   return (
@@ -31,6 +33,7 @@ export const Input: React.FC<InputProps> = ({
           : " focus:border-turquoise-500 focus:border-2",
         className
       )}
+      id={id}
     />
   );
 };

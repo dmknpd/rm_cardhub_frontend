@@ -1,26 +1,28 @@
-import type React from "react";
 import { Input, type InputProps } from "../atoms/Input";
 
 interface FormFieldProps extends InputProps {
   label: string;
 }
 
-export const FormField: React.FC<FormFieldProps> = ({
+export const FormField = ({
   label,
   error,
   type = "text",
   placeholder,
   required = false,
   ...props
-}) => {
+}: FormFieldProps) => {
   return (
-    <div className="flex flex-col gap-1 w-full">
-      <label className="text-sm font-medium">{label}</label>
+    <div className="flex flex-col gap-2 w-full">
+      <label className="text-md font-medium" htmlFor={label}>
+        {label}
+      </label>
       <Input
         {...props}
         type={type}
         placeholder={placeholder}
         required={required}
+        id={label}
       />
       {error && <p className="text-xs text-red-500">{error.message}</p>}
     </div>
