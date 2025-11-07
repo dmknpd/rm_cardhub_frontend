@@ -14,7 +14,7 @@ export const Input: React.FC<InputProps> = ({
   error,
   type = "text",
   placeholder,
-  required = false,
+  required,
   className,
   ...props
 }) => {
