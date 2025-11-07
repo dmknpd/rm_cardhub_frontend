@@ -6,10 +6,10 @@ import {
   type FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
 
-import { BACKEND_HOST } from "../config/config";
-import type { RootState } from "../store/store";
-import { clearAuth, setAccessToken } from "../features/auth/store/auth.slice";
-import type { ApiResponse } from "../types/ApiResponse.type";
+import { BACKEND_HOST } from "../../config/config";
+import type { RootState } from "../../store/store";
+import { clearAuth, setAccessToken } from "../../store/auth/auth.slice";
+import type { ApiResponse } from "../../types/ApiResponse.type";
 
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,

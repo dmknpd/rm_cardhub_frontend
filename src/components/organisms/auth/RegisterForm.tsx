@@ -1,14 +1,15 @@
 import { useForm } from "react-hook-form";
-import { FormField } from "../../../components/ui/FormField";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "react-router-dom";
+
+import { FormField } from "../../molecules/FormField";
 import {
   registerSchema,
   type RegisterFormData,
-} from "../validation/register.schema";
-import { useRegisterUserMutation } from "../api/auth.api";
-import { useNavigate } from "react-router-dom";
+} from "../../../services/validation/auth/register.schema";
+import { useRegisterUserMutation } from "../../../services/api/auth/auth.api";
 import { useAppDispatch } from "../../../store/hooks";
-import { setAccessToken } from "../store/auth.slice";
+import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 
 export const RegisterForm = () => {

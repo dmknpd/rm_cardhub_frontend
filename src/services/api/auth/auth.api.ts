@@ -1,7 +1,7 @@
-import { baseApi } from "../../../api/api";
+import { baseApi } from "../api";
 import type { ApiResponse } from "../../../types/ApiResponse.type";
-import type { LoginFormData } from "../validation/login.schema";
-import type { RegisterFormData } from "../validation/register.schema";
+import type { LoginFormData } from "../../validation/auth/login.schema";
+import type { RegisterFormData } from "../../validation/auth/register.schema";
 
 interface AuthResponse {
   accessToken: string;

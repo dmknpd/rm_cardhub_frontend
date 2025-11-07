@@ -1,12 +1,15 @@
 import { useForm } from "react-hook-form";
-import { FormField } from "../../../components/ui/FormField";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 
-import { loginSchema, type LoginFormData } from "../validation/login.schema";
+import { FormField } from "../../molecules/FormField";
+import {
+  loginSchema,
+  type LoginFormData,
+} from "../../../services/validation/auth/login.schema";
 import { useAppDispatch } from "../../../store/hooks";
-import { useLoginUserMutation } from "../api/auth.api";
-import { setAccessToken } from "../store/auth.slice";
+import { useLoginUserMutation } from "../../../services/api/auth/auth.api";
+import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 
 export const LoginForm = () => {

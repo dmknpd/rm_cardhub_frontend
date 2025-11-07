@@ -1,10 +1,10 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import { Header } from "./components/Layout/Header";
-import { LoginForm } from "./features/auth/components/LoginForm";
-import { RegisterForm } from "./features/auth/components/RegisterForm";
-import { useInitAuth } from "./features/auth/hooks/useInitAuth";
-import { useAuth } from "./features/auth/hooks/useAuth";
+import { Header } from "./components/organisms/Header";
+import { LoginForm } from "./components/organisms/auth/LoginForm";
+import { RegisterForm } from "./components/organisms/auth/RegisterForm";
+import { useInitAuth } from "./hooks/auth/useInitAuth";
+import { useAuth } from "./hooks/auth/useAuth";
 
 function App() {
   const { isAuthLoading } = useAuth();

@@ -1,7 +1,11 @@
 import { useEffect } from "react";
-import { useAppDispatch } from "../../../store/hooks";
-import { setAccessToken, clearAuth, setAuthLoading } from "../store/auth.slice";
-import { useRefreshTokenMutation } from "../api/auth.api";
+import { useAppDispatch } from "../../store/hooks";
+import {
+  setAccessToken,
+  clearAuth,
+  setAuthLoading,
+} from "../../store/auth/auth.slice";
+import { useRefreshTokenMutation } from "../../services/api/auth/auth.api";
 
 export const useInitAuth = () => {
   const dispatch = useAppDispatch();

@@ -4,7 +4,7 @@ import { useState } from "react";
 import clsx from "clsx";
 
 import logo from "../../assets/img/Rick_and_Morty.svg";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useAuth } from "../../hooks/auth/useAuth";
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
