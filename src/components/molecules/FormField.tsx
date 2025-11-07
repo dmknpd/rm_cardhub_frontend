@@ -22,7 +22,7 @@ export const FormField = ({
         type={type}
         placeholder={placeholder}
         required={required}
-        id={label}
+        error={error}
       />
       {error && <p className="text-xs text-red-500">{error.message}</p>}
     </div>

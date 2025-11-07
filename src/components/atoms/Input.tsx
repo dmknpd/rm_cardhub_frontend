@@ -17,7 +17,6 @@ export const Input: React.FC<InputProps> = ({
   placeholder,
   required,
   className,
-  id,
   ...props
 }) => {
   return (
@@ -33,7 +32,6 @@ export const Input: React.FC<InputProps> = ({
           : " focus:border-turquoise-500 focus:border-2",
         className
       )}
-      id={id}
     />
   );
 };

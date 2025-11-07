@@ -7,7 +7,7 @@ interface AuthResponse {
   accessToken: string;
 }
 
-export const authApi = baseApi.injectEndpoints({
+const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     loginUser: builder.mutation<ApiResponse<AuthResponse>, LoginFormData>({
       query: (credentials) => ({

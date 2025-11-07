@@ -7,19 +7,14 @@ interface ButtonProps extends ChildrenProps {
   className?: string;
 }
 
-export const Button = ({
-  isLoading,
-  children,
-  className,
-  disabled,
-}: ButtonProps) => (
+export const Button = ({ children, className, disabled }: ButtonProps) => (
   <button
-    disabled={disabled || isLoading}
+    disabled={disabled}
     className={clsx(
       "btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full disabled:bg-gray-600",
       className
     )}
   >
-    {isLoading ? <div className="button_loader"></div> : children}
+    {children}
   </button>
 );
