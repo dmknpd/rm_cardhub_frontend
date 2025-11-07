@@ -4,14 +4,18 @@ import { useState } from "react";
 import clsx from "clsx";
 
 import logo from "../../assets/img/Rick_and_Morty.svg";
-
-const navigation = [
-  { name: "Login", to: "/login" },
-  { name: "Register", to: "/register" },
-];
+import { useAuth } from "../../features/auth/hooks/useAuth";
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { login, isAuthLoading } = useAuth();
+
+  const navigation = login
+    ? [{ name: login, to: "/profile" }]
+    : [
+        { name: "Login", to: "/login" },
+        { name: "Register", to: "/register" },
+      ];
 
   return (
     <header className="navbar bg-gray-800 text-gray-200 shadow-md relative">
@@ -23,34 +27,42 @@ export const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden sm:flex space-x-6 ml-auto">
-          {navigation.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.to}
-              className={({ isActive }) =>
-                clsx(
-                  "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200",
-                  isActive ? "bg-gray-950/50" : "hover:bg-white/10"
-                )
-              }
-            >
-              {item.name}
-            </NavLink>
-          ))}
+          {isAuthLoading ? (
+            <div className="header_loader"></div>
+          ) : (
+            navigation.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.to}
+                className={({ isActive }) =>
+                  clsx(
+                    "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200",
+                    isActive ? "bg-gray-950/50" : "hover:bg-white/10"
+                  )
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))
+          )}
         </nav>
 
         {/* Mobile menu button */}
         <div className="sm:hidden ml-auto">
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
-          >
-            {menuOpen ? (
-              <XMarkIcon className="h-6 w-6" />
-            ) : (
-              <Bars3Icon className="h-6 w-6" />
-            )}
-          </button>
+          {isAuthLoading ? (
+            <div className="header_loader"></div>
+          ) : (
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
+            >
+              {menuOpen ? (
+                <XMarkIcon className="h-6 w-6" />
+              ) : (
+                <Bars3Icon className="h-6 w-6" />
+              )}
+            </button>
+          )}
         </div>
       </div>
 
