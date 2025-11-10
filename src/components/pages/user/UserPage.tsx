@@ -3,12 +3,14 @@ import { Layout } from "../../templates/Layout";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { useGetUserQuery } from "../../../services/api/user/user.api";
 import { EditUserModal } from "../../organisms/users/EditUserModal";
+import { SetUserRatingModal } from "../../organisms/users/SetUserRatingModal";
 
 export const UserPage = () => {
   const { id } = useParams();
-  const { userId } = useAuth();
+  const { userId, role } = useAuth();
   const { pathname } = useLocation();
 
+  const isAdmin = role === "admin";
   const isProfilePage = pathname === "/profile";
   const numId = Number(id);
 
@@ -31,7 +33,6 @@ export const UserPage = () => {
     );
 
   const user = data.data;
-  console.log(user);
 
   return (
     <Layout>
@@ -53,9 +54,28 @@ export const UserPage = () => {
             <span className="font-medium">{user.login}</span>
           </div>
 
+          {isAdmin && (
+            <>
+              <div className="flex justify-between border-b border-gray-700 pb-2">
+                <span className="text-gray-400">Email:</span>
+                <span className="font-medium">{user.email}</span>
+              </div>
+
+              <div className="flex justify-between border-b border-gray-700 pb-2">
+                <span className="text-gray-400">Role:</span>
+                <span className="font-medium">{user.role}</span>
+              </div>
+            </>
+          )}
+
           <div className="flex justify-between border-b border-gray-700 pb-2">
             <span className="text-gray-400">Rating:</span>
-            <span className="font-medium">{user.rating}</span>
+            <span className="font-medium">
+              {isAdmin && (
+                <SetUserRatingModal userId={user.id} rating={user.rating} />
+              )}{" "}
+              {user.rating}
+            </span>
           </div>
 
           <div className="flex justify-between border-b border-gray-700 pb-2">

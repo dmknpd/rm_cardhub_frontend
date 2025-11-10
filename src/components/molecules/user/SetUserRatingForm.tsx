@@ -1,0 +1,71 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { FormField } from "../FormField";
+import { handleApiFormError } from "../../../utils/handleApiFormError";
+import { Button } from "../../atoms/Button";
+import { useSetUserRatingMutation } from "../../../services/api/user/user.api";
+import { FormContainer } from "../FormContainer";
+import {
+  setUserRatingSchema,
+  type SetUserRatingFormData,
+} from "../../../services/validation/user/set-user-rating,schema";
+import { ErrorMessage } from "../../atoms/ErrorMessage";
+
+interface SetUserRatingFormProps {
+  userId: number;
+  rating: number;
+  onSuccess: () => void;
+}
+
+export const SetUserRatingForm = ({
+  userId,
+  rating,
+  onSuccess,
+}: SetUserRatingFormProps) => {
+  const [setUserRating, { isLoading }] = useSetUserRatingMutation();
+
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<SetUserRatingFormData>({
+    resolver: zodResolver(setUserRatingSchema),
+    defaultValues: {
+      rating: rating,
+    },
+  });
+
+  const onSubmit = async (ratingData: SetUserRatingFormData) => {
+    try {
+      await setUserRating({
+        id: userId,
+        data: ratingData,
+      }).unwrap();
+
+      onSuccess();
+    } catch (error) {
+      handleApiFormError<SetUserRatingFormData>(error, setError);
+    }
+  };
+
+  return (
+    <FormContainer title="Set User Rating" isLoading={isLoading}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <FormField
+          label="Rating"
+          type="number"
+          error={errors.rating}
+          {...register("rating", { valueAsNumber: true })}
+        />
+
+        {errors.root && <ErrorMessage message={errors.root.message} />}
+
+        <div>
+          <Button disabled={isLoading}>Edit</Button>
+        </div>
+      </form>
+    </FormContainer>
+  );
+};
