@@ -1,30 +1,42 @@
-import { useRef } from "react";
+import { forwardRef, useImperativeHandle, useRef } from "react";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
 interface ModalProps extends ChildrenProps {
   title?: string;
 }
 
-export const Modal = ({ title = "open", children }: ModalProps) => {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+export interface ModalRef {
+  openModal: () => void;
+  closeModal: () => void;
+}
 
-  const openModal = () => dialogRef.current?.showModal();
-  const closeModal = () => dialogRef.current?.close();
+export const Modal = forwardRef<ModalRef, ModalProps>(
+  ({ title = "open", children }, ref) => {
+    const dialogRef = useRef<HTMLDialogElement>(null);
 
-  return (
-    <>
-      <button
-        className="rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 cursor-pointer hover:bg-white/10"
-        onClick={openModal}
-      >
-        {title}
-      </button>
-      <dialog ref={dialogRef} id="modal" className="modal">
-        <div className="modal-box p-14 bg-gray-900">{children}</div>
-        <form method="dialog" className="modal-backdrop">
-          <button onClick={closeModal}>close</button>
-        </form>
-      </dialog>
-    </>
-  );
-};
+    const openModal = () => dialogRef.current?.showModal();
+    const closeModal = () => dialogRef.current?.close();
+
+    useImperativeHandle(ref, () => ({
+      openModal,
+      closeModal,
+    }));
+
+    return (
+      <>
+        <button
+          className="rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 cursor-pointer hover:bg-white/10"
+          onClick={openModal}
+        >
+          {title}
+        </button>
+        <dialog ref={dialogRef} id="modal" className="modal">
+          <div className="modal-box p-8 bg-gray-900">{children}</div>
+          <form method="dialog" className="modal-backdrop">
+            <button onClick={closeModal}>close</button>
+          </form>
+        </dialog>
+      </>
+    );
+  }
+);
