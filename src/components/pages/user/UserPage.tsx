@@ -54,19 +54,17 @@ export const UserPage = () => {
             <span className="font-medium">{user.login}</span>
           </div>
 
-          {isAdmin && (
-            <>
-              <div className="flex justify-between border-b border-gray-700 pb-2">
-                <span className="text-gray-400">Email:</span>
-                <span className="font-medium">{user.email}</span>
-              </div>
-
-              <div className="flex justify-between border-b border-gray-700 pb-2">
-                <span className="text-gray-400">Role:</span>
-                <span className="font-medium">{user.role}</span>
-              </div>
-            </>
+          {(isAdmin || isProfilePage) && (
+            <div className="flex justify-between border-b border-gray-700 pb-2">
+              <span className="text-gray-400">Email:</span>
+              <span className="font-medium">{user.email}</span>
+            </div>
           )}
+
+          <div className="flex justify-between border-b border-gray-700 pb-2">
+            <span className="text-gray-400">Role:</span>
+            <span className="font-medium">{user.role}</span>
+          </div>
 
           <div className="flex justify-between border-b border-gray-700 pb-2">
             <span className="text-gray-400">Rating:</span>

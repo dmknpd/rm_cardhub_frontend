@@ -12,6 +12,7 @@ import { useUpdateUserMutation } from "../../../services/api/user/user.api";
 import type { User } from "../../../types/user/user.type";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
+import { useEffect } from "react";
 
 interface EditUserFormProps {
   user: User;
@@ -25,6 +26,7 @@ export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
     register,
     handleSubmit,
     setError,
+    reset,
     formState: { errors },
   } = useForm<EditUserFormData>({
     resolver: zodResolver(editUserSchema),
@@ -46,6 +48,13 @@ export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
       handleApiFormError<EditUserFormData>(error, setError);
     }
   };
+
+  useEffect(() => {
+    reset({
+      login: user.login,
+      email: user.email,
+    });
+  }, [user, reset]);
 
   return (
     <FormContainer title="Edit Profile" isLoading={isLoading}>
