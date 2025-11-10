@@ -63,7 +63,7 @@ export const SetUserRatingForm = ({
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Edit</Button>
+          <Button disabled={isLoading}>Set</Button>
         </div>
       </form>
     </FormContainer>

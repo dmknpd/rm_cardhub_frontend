@@ -13,7 +13,7 @@ export const SetUserRatingModal = ({
   rating,
 }: SetUserRatingModalProps) => (
   <EditEntityModal
-    title={<PlusIcon className="h-3" />}
+    title={<PlusIcon className="h-4" />}
     FormComponent={SetUserRatingForm}
     formProps={{ userId, rating }}
   />
