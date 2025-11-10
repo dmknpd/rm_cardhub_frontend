@@ -3,7 +3,7 @@ import type React from "react";
 import type { FieldError } from "react-hook-form";
 
 export interface InputProps {
-  type?: "text" | "password" | "email";
+  type?: "text" | "password" | "email" | "number";
   placeholder?: string;
   error?: FieldError;
   required?: boolean;

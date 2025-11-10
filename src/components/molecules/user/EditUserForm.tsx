@@ -11,6 +11,7 @@ import {
 import { useUpdateUserMutation } from "../../../services/api/user/user.api";
 import type { User } from "../../../types/user/user.type";
 import { FormContainer } from "../FormContainer";
+import { ErrorMessage } from "../../atoms/ErrorMessage";
 
 interface EditUserFormProps {
   user: User;
@@ -63,11 +64,7 @@ export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
           {...register("email")}
         />
 
-        {errors.root && (
-          <p className="text-red-500 text-sm text-center">
-            {errors.root.message}
-          </p>
-        )}
+        {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
           <Button disabled={isLoading}>Edit</Button>

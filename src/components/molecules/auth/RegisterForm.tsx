@@ -13,6 +13,7 @@ import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
+import { ErrorMessage } from "../../atoms/ErrorMessage";
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
@@ -78,11 +79,7 @@ export const RegisterForm = () => {
           {...register("confirmPassword")}
         />
 
-        {errors.root && (
-          <p className="text-red-500 text-sm text-center">
-            {errors.root.message}
-          </p>
-        )}
+        {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
           <Button disabled={isLoading}>Register</Button>
