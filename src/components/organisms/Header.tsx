@@ -1,15 +1,14 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
-import clsx from "clsx";
 
-import logo from "../../assets/img/Rick_and_Morty.svg";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { useLogoutUserMutation } from "../../services/api/auth/auth.api";
 import { useAppDispatch } from "../../store/hooks";
 import { clearAuth } from "../../store/auth/auth.slice";
-import { LoginModal } from "./auth/LoginModal";
-import { RegisterModal } from "./auth/RegisterModal";
+import { Logo } from "../atoms/Logo";
+import { AuthButtons } from "../molecules/auth/AuthButtons";
+import { NavItem } from "../molecules/NavItem";
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -36,10 +35,7 @@ export const Header = () => {
   return (
     <header className="navbar bg-gray-800 text-gray-200 shadow-md relative">
       <div className="container mx-auto flex items-center justify-between px-4 py-1">
-        {/* Logo */}
-        <NavLink to="/" className="flex items-center space-x-3">
-          <img src={logo} alt="Logo" className="h-14" />
-        </NavLink>
+        <Logo />
 
         {/* Desktop nav */}
         <nav className="hidden sm:flex space-x-6 ml-auto">
@@ -48,34 +44,12 @@ export const Header = () => {
           ) : (
             <>
               {navigation.map((item) => (
-                <NavLink
-                  key={item.name}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    clsx(
-                      "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200",
-                      isActive ? "bg-gray-950/50" : "hover:bg-white/10"
-                    )
-                  }
-                >
+                <NavItem key={item.name} to={item.to}>
                   {item.name}
-                </NavLink>
+                </NavItem>
               ))}
 
-              {/* Auth */}
-              {login ? (
-                <button
-                  onClick={handleLogout}
-                  className="rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 hover:bg-white/10 cursor-pointer"
-                >
-                  Logout
-                </button>
-              ) : (
-                <>
-                  <LoginModal />
-                  <RegisterModal />
-                </>
-              )}
+              <AuthButtons login={login} handleLogout={handleLogout} />
             </>
           )}
         </nav>
@@ -101,41 +75,21 @@ export const Header = () => {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="sm:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10">
-          <ul className="menu menu-sm px-2 py-2">
+        <div className="sm:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10 shadow-lg">
+          <ul className="menu menu-sm px-2 py-2 w-full">
             {navigation.map((item) => (
               <li key={item.name}>
-                <NavLink
+                <NavItem
                   to={item.to}
                   onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    clsx(
-                      "block rounded-md px-3 py-2 text-base font-medium transition-colors duration-200",
-                      isActive ? "bg-gray-950/50" : "hover:bg-white/10"
-                    )
-                  }
+                  className="block py-4 text-base text-center"
                 >
                   {item.name}
-                </NavLink>
+                </NavItem>
               </li>
             ))}
 
-            {/* Auth */}
-            {login ? (
-              <li>
-                <button
-                  onClick={handleLogout}
-                  className="block rounded-md px-3 py-2 text-base font-medium transition-colors duration-200 hover:bg-white/10"
-                >
-                  Logout
-                </button>
-              </li>
-            ) : (
-              <>
-                <LoginModal />
-                <RegisterModal />
-              </>
-            )}
+            <AuthButtons login={login} handleLogout={handleLogout} />
           </ul>
         </div>
       )}

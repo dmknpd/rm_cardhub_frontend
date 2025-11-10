@@ -1,5 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
+import { Button } from "../atoms/Button";
 
 interface ModalProps extends ChildrenProps {
   title?: string | ReactNode;
@@ -24,12 +25,9 @@ export const Modal = forwardRef<ModalRef, ModalProps>(
 
     return (
       <>
-        <button
-          className="rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 cursor-pointer hover:bg-white/10"
-          onClick={openModal}
-        >
+        <Button variant="header" onClick={openModal}>
           {title}
-        </button>
+        </Button>
         <dialog ref={dialogRef} id="modal" className="modal">
           <div className="modal-box p-8 bg-gray-900">{children}</div>
           <form method="dialog" className="modal-backdrop">
