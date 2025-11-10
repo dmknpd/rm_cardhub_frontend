@@ -11,6 +11,7 @@ import {
 } from "../../../services/validation/user/edit-user.schema";
 import { useUpdateUserMutation } from "../../../services/api/user/user.api";
 import type { User } from "../../../types/user/user.type";
+import { FormContainer } from "../FormContainer";
 
 interface EditUserFormProps {
   user: User;
@@ -46,10 +47,7 @@ export const EditUserForm = ({ user }: EditUserFormProps) => {
   };
 
   return (
-    <div className="sm:mx-auto sm:w-full sm:max-w-md">
-      <h2 className="text-center text-2xl/9 font-bold tracking-tight text-white">
-        Edit profile
-      </h2>
+    <FormContainer title="Edit profile" isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           label="Login"
@@ -75,13 +73,6 @@ export const EditUserForm = ({ user }: EditUserFormProps) => {
           <Button disabled={isLoading}>Edit</Button>
         </div>
       </form>
-
-      {/* TODO MOVE TO FORM CONTAINER */}
-      {isLoading && (
-        <div className="absolute inset-0 bg-gray-900/50 flex items-center justify-center rounded-md">
-          <div className="app_loader"></div>
-        </div>
-      )}
-    </div>
+    </FormContainer>
   );
 };

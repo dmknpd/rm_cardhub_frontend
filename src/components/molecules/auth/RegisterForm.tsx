@@ -12,6 +12,7 @@ import { useAppDispatch } from "../../../store/hooks";
 import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
+import { FormContainer } from "../FormContainer";
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
@@ -43,10 +44,7 @@ export const RegisterForm = () => {
   };
 
   return (
-    <div className="sm:mx-auto sm:w-full sm:max-w-md">
-      <h2 className="text-center text-2xl/9 font-bold tracking-tight text-white">
-        Register
-      </h2>
+    <FormContainer title="Registration" isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           label="Login"
@@ -90,13 +88,6 @@ export const RegisterForm = () => {
           <Button disabled={isLoading}>Register</Button>
         </div>
       </form>
-
-      {/* TODO MOVE TO FORM CONTAINER */}
-      {isLoading && (
-        <div className="absolute inset-0 bg-gray-900/50 flex items-center justify-center rounded-md">
-          <div className="app_loader"></div>
-        </div>
-      )}
-    </div>
+    </FormContainer>
   );
 };
