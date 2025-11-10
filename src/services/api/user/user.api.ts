@@ -36,6 +36,14 @@ const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["User"],
     }),
+    // Balance
+    getBalance: builder.query<ApiResponse<number>, void>({
+      query: () => ({
+        url: "/users/me/balance",
+        method: "GET",
+      }),
+      providesTags: ["Balance"],
+    }),
   }),
 });
 
@@ -43,4 +51,5 @@ export const {
   useGetUserQuery,
   useUpdateUserMutation,
   useSetUserRatingMutation,
+  useGetBalanceQuery,
 } = userApi;
