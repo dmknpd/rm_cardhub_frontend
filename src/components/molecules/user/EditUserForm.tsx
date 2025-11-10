@@ -2,7 +2,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { FormField } from "../FormField";
-import { useAppDispatch } from "../../../store/hooks";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import {
@@ -15,11 +14,10 @@ import { FormContainer } from "../FormContainer";
 
 interface EditUserFormProps {
   user: User;
+  onSuccess: () => void;
 }
 
-export const EditUserForm = ({ user }: EditUserFormProps) => {
-  const dispatch = useAppDispatch();
-
+export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
   const [updateUser, { isLoading }] = useUpdateUserMutation();
 
   const {
@@ -37,18 +35,20 @@ export const EditUserForm = ({ user }: EditUserFormProps) => {
 
   const onSubmit = async (editUserData: EditUserFormData) => {
     try {
-      const { data } = await updateUser({
+      await updateUser({
         id: user.id,
         data: editUserData,
       }).unwrap();
+
+      onSuccess();
     } catch (error) {
       handleApiFormError<EditUserFormData>(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Edit profile" isLoading={isLoading}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <FormContainer title="Edit Profile" isLoading={isLoading}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
           label="Login"
           type="text"

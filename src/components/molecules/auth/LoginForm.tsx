@@ -72,8 +72,6 @@ export const LoginForm = () => {
           <Button disabled={isLoading}>Login</Button>
         </div>
       </form>
-
-      {/* TODO MOVE TO FORM CONTAINER */}
     </FormContainer>
   );
 };

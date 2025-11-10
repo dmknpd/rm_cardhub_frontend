@@ -1,8 +1,8 @@
-import { forwardRef, useImperativeHandle, useRef } from "react";
+import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
 interface ModalProps extends ChildrenProps {
-  title?: string;
+  title?: string | ReactNode;
 }
 
 export interface ModalRef {
