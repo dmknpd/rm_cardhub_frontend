@@ -1,0 +1,30 @@
+import { useNavigate } from "react-router-dom";
+
+import { Button } from "../../atoms/Button";
+import { useAppDispatch } from "../../../store/hooks";
+import { useLogoutUserMutation } from "../../../services/api/auth/auth.api";
+import { clearAuth } from "../../../store/auth/auth.slice";
+
+export const LogoutButton = () => {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const [logoutUser] = useLogoutUserMutation();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser().unwrap();
+    } catch (error) {
+      console.error("Logout error: ", error);
+    } finally {
+      dispatch(clearAuth());
+      navigate("/");
+    }
+  };
+
+  return (
+    <Button variant="header" className="text-base" onClick={handleLogout}>
+      Logout
+    </Button>
+  );
+};
