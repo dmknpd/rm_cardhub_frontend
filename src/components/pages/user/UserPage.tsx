@@ -2,9 +2,9 @@ import { Navigate, useLocation, useParams } from "react-router-dom";
 import { Layout } from "../../templates/Layout";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { useGetUserQuery } from "../../../services/api/user/user.api";
-import { EditUserModal } from "../../organisms/users/EditUserModal";
-import { SetUserRatingModal } from "../../organisms/users/SetUserRatingModal";
-import { SetUserRoleModal } from "../../organisms/users/SetUserRoleModal";
+import { EditUserModal } from "../../organisms/user/EditUserModal";
+import { SetUserRatingModal } from "../../organisms/user/SetUserRatingModal";
+import { SetUserRoleModal } from "../../organisms/user/SetUserRoleModal";
 
 export const UserPage = () => {
   const { id } = useParams();
