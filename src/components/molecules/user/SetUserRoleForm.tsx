@@ -10,6 +10,7 @@ import {
   setUserRoleSchema,
   type SetUserRoleFormData,
 } from "../../../services/validation/user/set-user-role.schema";
+import { handleApiFormError } from "../../../utils/handleApiFormError";
 
 interface SetUserRoleFormProps {
   userId: number;
@@ -45,8 +46,7 @@ export const SetUserRoleForm = ({
 
       onSuccess();
     } catch (error) {
-      // TODO
-      // handleApiFormError<SetUserRatingFormData>(error, setError);
+      handleApiFormError<SetUserRoleFormData>(error, setError);
     }
   };
 
