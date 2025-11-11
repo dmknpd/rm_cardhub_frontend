@@ -9,6 +9,7 @@ import { clearAuth } from "../../store/auth/auth.slice";
 import { Logo } from "../atoms/Logo";
 import { AuthButtons } from "../molecules/auth/AuthButtons";
 import { NavItem } from "../molecules/NavItem";
+import { UserBalance } from "../molecules/user/UserBalance";
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -43,6 +44,8 @@ export const Header = () => {
             <div className="header_loader"></div>
           ) : (
             <>
+              <UserBalance />
+
               {navigation.map((item) => (
                 <NavItem key={item.name} to={item.to}>
                   {item.name}
