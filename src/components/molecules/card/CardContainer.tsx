@@ -1,7 +1,8 @@
 import clsx from "clsx";
 import type { ChildrenProps } from "../../../types/ChildrenProps.types";
+import type { CardRarityType } from "../../../types/card/card.type";
 
-const rarityColors: Record<string, string> = {
+const rarityColors: Record<CardRarityType, string> = {
   common: "border-gray-400 shadow-gray-500",
   rare: "border-sky-500 shadow-sky-600",
   epic: "border-purple-500 shadow-purple-700",
@@ -9,10 +10,10 @@ const rarityColors: Record<string, string> = {
 };
 
 interface CardProps extends ChildrenProps {
-  rarity: keyof typeof rarityColors;
+  rarity: CardRarityType;
 }
 
-export const Card = ({ rarity, children }: CardProps) => (
+export const CardContainer = ({ rarity, children }: CardProps) => (
   <li
     className={clsx(
       "relative card bg-base-200 border-2 shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl hover:brightness-110",

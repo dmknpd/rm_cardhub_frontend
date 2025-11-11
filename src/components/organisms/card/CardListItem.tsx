@@ -1,25 +1,20 @@
 import { CardRarityBadge } from "../../atoms/card/CardRarityBadge";
-import { Card } from "../../molecules/card/Card";
+import { CardContainer } from "../../molecules/card/CardContainer";
 import { CardImage } from "../../molecules/card/CardImage";
 import { CardInfoBadge } from "../../atoms/card/CardInfoBadge";
+import type { Card } from "../../../types/card/card.type";
 
-export const CardListItem = () => {
-  const card = {
-    id: 1,
-    name: "Rick Sanchez",
-    image: "https://rickandmortyapi.com/api/character/avatar/1.jpeg",
-    character_type: "Human",
-    rarity: "legendary",
-    active: true,
-    created_at: "2025-10-21T07:37:53.580Z",
-  };
+interface CardListItemProps {
+  card: Card;
+}
 
+export const CardListItem = ({ card }: CardListItemProps) => {
   return (
-    <Card rarity={card.rarity}>
+    <CardContainer rarity={card.rarity}>
       <CardImage src={card.image} alt={card.name} />
 
-      <div className="card-body gap-4 pt-2 pb-4 px-4 text-center text-white relative z-10">
-        <h2 className="card-title text-xl font-bold drop-shadow-md">
+      <div className="card-body gap-4 pt-2 pb-4 px-4 text-center justify-between text-white relative z-10">
+        <h2 className="card-title text-lg text-left font-bold drop-shadow-md">
           {card.name}
         </h2>
 
@@ -34,6 +29,6 @@ export const CardListItem = () => {
       </div>
 
       <CardRarityBadge rarity={card.rarity} />
-    </Card>
+    </CardContainer>
   );
 };
