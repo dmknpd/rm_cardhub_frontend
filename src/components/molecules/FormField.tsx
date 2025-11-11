@@ -14,16 +14,17 @@ export const FormField = ({
 }: FormFieldProps) => {
   return (
     <div className="flex flex-col gap-2 w-full">
-      <label className="text-md font-medium" htmlFor={label}>
-        {label}
+      <label className="floating-label text-md font-medium" htmlFor={label}>
+        <span>{label}</span>
+
+        <Input
+          {...props}
+          type={type}
+          placeholder={placeholder ? placeholder : label}
+          required={required}
+          error={error}
+        />
       </label>
-      <Input
-        {...props}
-        type={type}
-        placeholder={placeholder}
-        required={required}
-        error={error}
-      />
       {error && <p className="text-xs text-red-500">{error.message}</p>}
     </div>
   );
