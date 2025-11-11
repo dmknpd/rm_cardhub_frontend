@@ -1,6 +1,5 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import clsx from "clsx";
 
 import { Button } from "../../atoms/Button";
 import { useSetUserRoleMutation } from "../../../services/api/user/user.api";
@@ -11,6 +10,7 @@ import {
   type SetUserRoleFormData,
 } from "../../../services/validation/user/set-user-role.schema";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
+import { SelectField } from "../SelectField";
 
 interface SetUserRoleFormProps {
   userId: number;
@@ -51,23 +51,13 @@ export const SetUserRoleForm = ({
   };
 
   return (
-    <FormContainer title="Set User Rating" isLoading={isLoading}>
+    <FormContainer title="Set User Role" isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <div className="flex flex-col gap-2 w-ful">
-          <label className="text-md font-medium">Role:</label>
-          <select
-            {...register("role")}
-            className={clsx(
-              "input w-full outline-0 border bg-gray-800 cursor-pointer",
-              errors.role
-                ? "border-red-500 focus:border-red-600"
-                : " focus:border-turquoise-500 focus:border-2"
-            )}
-          >
-            <option value="user">user</option>
-            <option value="admin">admin</option>
-          </select>
-        </div>
+        <SelectField
+          label="Role"
+          options={["user", "admin"]}
+          {...register("role")}
+        />
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
