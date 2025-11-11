@@ -4,6 +4,7 @@ import { Button } from "../../atoms/Button";
 import { useAppDispatch } from "../../../store/hooks";
 import { useLogoutUserMutation } from "../../../services/api/auth/auth.api";
 import { clearAuth } from "../../../store/auth/auth.slice";
+import { baseApi } from "../../../services/api/api";
 
 export const LogoutButton = () => {
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ export const LogoutButton = () => {
       console.error("Logout error: ", error);
     } finally {
       dispatch(clearAuth());
+      dispatch(baseApi.util.resetApiState());
       navigate("/");
     }
   };

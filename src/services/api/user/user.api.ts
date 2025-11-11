@@ -55,7 +55,7 @@ const userApi = baseApi.injectEndpoints({
         url: "/users/me/balance",
         method: "GET",
       }),
-      providesTags: ["Balance"],
+      providesTags: ["User"],
     }),
   }),
 });
