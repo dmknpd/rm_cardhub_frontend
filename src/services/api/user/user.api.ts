@@ -50,7 +50,7 @@ const userApi = baseApi.injectEndpoints({
       invalidatesTags: ["User"],
     }),
     // Balance
-    getBalance: builder.query<ApiResponse<number>, void>({
+    getBalance: builder.query<ApiResponse<{ balance: number }>, void>({
       query: () => ({
         url: "/users/me/balance",
         method: "GET",
