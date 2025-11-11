@@ -1,18 +1,24 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import Header from "./components/Header";
+import { Layout } from "./components/templates/Layout";
+import RouteGuard from "./components/organisms/RouteGuard";
+import { UserPage } from "./components/pages/user/UserPage";
+import { useInitAuth } from "./hooks/auth/useInitAuth";
 
 function App() {
+  useInitAuth();
+
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 w-full mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 text-white flex flex-col">
-          <Routes>
-            <Route path="/" element={<div>Home</div>} />
-          </Routes>
-        </main>
-      </div>
+      <Routes>
+        {/* --- Auth only --- */}
+        <Route element={<RouteGuard type="protected" />}>
+          <Route path="/profile" element={<UserPage />} />
+          <Route path="/users/:id" element={<UserPage />} />
+        </Route>
+
+        <Route path="/" element={<Layout>Home</Layout>} />
+      </Routes>
     </BrowserRouter>
   );
 }

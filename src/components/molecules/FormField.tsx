@@ -1,0 +1,30 @@
+import { Input, type InputProps } from "../atoms/Input";
+
+interface FormFieldProps extends InputProps {
+  label: string;
+}
+
+export const FormField = ({
+  label,
+  error,
+  type = "text",
+  placeholder,
+  required = false,
+  ...props
+}: FormFieldProps) => {
+  return (
+    <div className="flex flex-col gap-2 w-full">
+      <label className="text-md font-medium" htmlFor={label}>
+        {label}
+      </label>
+      <Input
+        {...props}
+        type={type}
+        placeholder={placeholder}
+        required={required}
+        error={error}
+      />
+      {error && <p className="text-xs text-red-500">{error.message}</p>}
+    </div>
+  );
+};
