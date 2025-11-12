@@ -17,7 +17,7 @@ export const CardList = ({
 }: CardListProps) => {
   return (
     <>
-      <ul className="grid grid-cols-2 max-[480px]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      <ul className="grid grid-cols-2 max-[480px]:mx-auto max-[480px]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
         {cards.map((card) => (
           <CardListItem card={card} key={card.id} />
         ))}

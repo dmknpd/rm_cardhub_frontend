@@ -14,9 +14,9 @@ interface CardProps extends ChildrenProps {
 }
 
 export const CardContainer = ({ rarity, children }: CardProps) => (
-  <li
+  <div
     className={clsx(
-      "relative card bg-base-200 border-2 shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl hover:brightness-110",
+      "relative card max-w-fit max-h-fit bg-base-200 border-2 shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:brightness-110",
       rarityColors[rarity]
     )}
   >
@@ -27,5 +27,5 @@ export const CardContainer = ({ rarity, children }: CardProps) => (
         rarityColors[rarity]
       )}
     />
-  </li>
+  </div>
 );
