@@ -10,7 +10,10 @@ export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { login, isAuthLoading } = useAuth();
 
-  const navigation = [{ name: login, to: "/profile" }];
+  const navigation = [
+    { name: "Cards", to: "/cards" },
+    { name: login, to: "/profile" },
+  ];
 
   const isLoggedIn = !!login;
 

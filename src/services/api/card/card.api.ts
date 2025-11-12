@@ -1,6 +1,9 @@
 import { baseApi } from "../api";
-import type { ApiResponseWithPagination } from "../../../types/ApiResponse.type";
-import type { Card } from "../../../types/card/card.type";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
+import type { Card, CardFullInfo } from "../../../types/card/card.type";
 
 interface GetCardsParams {
   page?: number;
@@ -20,7 +23,14 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
+    getCardById: builder.query<ApiResponse<CardFullInfo>, number>({
+      query: (id) => ({
+        url: `/cards/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["Card"],
+    }),
   }),
 });
 
-export const { useGetCardsPaginatedQuery } = cardApi;
+export const { useGetCardsPaginatedQuery, useGetCardByIdQuery } = cardApi;
