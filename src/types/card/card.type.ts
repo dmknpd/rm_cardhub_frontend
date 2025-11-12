@@ -5,10 +5,13 @@ export interface Card {
   rarity: CardRarityType;
   character_type: CharacterType;
   active?: boolean;
-  location?: Location;
-  episodes?: Episode[];
   source?: CardSourceType;
   created_at: Date;
+}
+
+export interface CardFullInfo extends Card {
+  location: Location;
+  episodes: Episode[];
 }
 
 export interface Location {

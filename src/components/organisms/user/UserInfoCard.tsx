@@ -65,7 +65,7 @@ export const UserInfoCard = ({
 
       <InfoField
         label="Created At"
-        value={new Date(user.created_at).toLocaleDateString("ru-RU")}
+        value={new Date(user.created_at).toLocaleDateString()}
       />
     </div>
   </div>
