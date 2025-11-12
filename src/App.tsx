@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import RouteGuard from "./components/organisms/RouteGuard";
 import { UserPage } from "./components/pages/user/UserPage";
 import { useInitAuth } from "./hooks/auth/useInitAuth";
-import { HomePage } from "./components/pages/Home";
+import { CardListPage } from "./components/pages/CardListPage";
 
 function App() {
   useInitAuth();
@@ -17,7 +17,7 @@ function App() {
           <Route path="/users/:id" element={<UserPage />} />
         </Route>
 
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<CardListPage />} />
       </Routes>
     </BrowserRouter>
   );

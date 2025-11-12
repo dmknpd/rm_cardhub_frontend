@@ -4,6 +4,8 @@ import { Layout } from "../../templates/Layout";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { useGetUserQuery } from "../../../services/api/user/user.api";
 import { UserInfoCard } from "../../organisms/user/UserInfoCard";
+import { LoadingPage } from "../../templates/LoadingPage";
+import { NotFoundPage } from "../../templates/NotFoundPage";
 
 export const UserPage = () => {
   const { id } = useParams();
@@ -17,7 +19,7 @@ export const UserPage = () => {
   const targetId = isProfilePage ? userId : numId;
   const isValidTargetId = targetId && !isNaN(targetId);
 
-  const { data, isError } = useGetUserQuery(targetId!, {
+  const { data, isError, isLoading } = useGetUserQuery(targetId!, {
     skip: !isValidTargetId,
   });
 
@@ -25,12 +27,13 @@ export const UserPage = () => {
     return <Navigate to="/profile" replace />;
   }
 
-  if (isError || !data?.data)
-    return (
-      <Layout center>
-        <h1 className="text-2xl font-semibold text-center">User not found</h1>
-      </Layout>
-    );
+  if (isLoading) {
+    return <LoadingPage />;
+  }
+
+  if (isError || !data?.data) {
+    return <NotFoundPage entity="User" />;
+  }
 
   const user = data.data;
 
