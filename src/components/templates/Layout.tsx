@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { useAuth } from "../../hooks/auth/useAuth";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
 import { Header } from "../organisms/Header";
+import { Loader } from "../atoms/Loader";
 
 interface LayoutProps extends ChildrenProps {
   center?: boolean;
@@ -19,13 +20,7 @@ export const Layout = ({ center, children }: LayoutProps) => {
           center && "items-center justify-center"
         )}
       >
-        {isAuthLoading ? (
-          <div className="flex flex-1 items-center justify-center">
-            <div className="app_loader"></div>
-          </div>
-        ) : (
-          children
-        )}
+        {isAuthLoading ? <Loader /> : children}
       </main>
     </div>
   );
