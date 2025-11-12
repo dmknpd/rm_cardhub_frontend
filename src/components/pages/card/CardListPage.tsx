@@ -1,9 +1,9 @@
-import { Layout } from "../templates/Layout";
-import { CardList } from "../organisms/card/CardList";
-import { LoadingPage } from "../templates/LoadingPage";
-import { NotFoundPage } from "../templates/NotFoundPage";
-import { useGetCardsPaginatedQuery } from "../../services/api/card/card.api";
 import { useState } from "react";
+import { LoadingPage } from "../../templates/LoadingPage";
+import { NotFoundPage } from "../../templates/NotFoundPage";
+import { Layout } from "../../templates/Layout";
+import { CardList } from "../../organisms/card/CardList";
+import { useGetCardsPaginatedQuery } from "../../../services/api/card/card.api";
 
 export const CardListPage = () => {
   const [page, setPage] = useState(1);
