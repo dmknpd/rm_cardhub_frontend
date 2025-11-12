@@ -4,6 +4,7 @@ import type {
   ApiResponseWithPagination,
 } from "../../../types/ApiResponse.type";
 import type { Card, CardFullInfo } from "../../../types/card/card.type";
+import type { EditCardFormData } from "../../validation/card/edit-card.schema";
 
 interface GetCardsParams {
   page?: number;
@@ -30,7 +31,22 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
+    updateCard: builder.mutation<
+      ApiResponse<Card>,
+      { id: number; data: EditCardFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/cards/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["User"],
+    }),
   }),
 });
 
-export const { useGetCardsPaginatedQuery, useGetCardByIdQuery } = cardApi;
+export const {
+  useGetCardsPaginatedQuery,
+  useGetCardByIdQuery,
+  useUpdateCardMutation,
+} = cardApi;

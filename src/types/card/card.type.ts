@@ -30,6 +30,12 @@ export interface Episode {
 }
 
 export type CardRarityType = "common" | "rare" | "epic" | "legendary";
+export const CardRarityEnum: CardRarityType[] = [
+  "common",
+  "rare",
+  "epic",
+  "legendary",
+];
 
 export type CharacterType =
   | "Alien"
@@ -42,5 +48,18 @@ export type CharacterType =
   | "Mythological Creature"
   | "unknown"
   | "Animal";
+
+export const CharacterTypeEnum: CharacterType[] = [
+  "Alien",
+  "Disease",
+  "Poopybutthole",
+  "Robot",
+  "Cronenberg",
+  "Humanoid",
+  "Human",
+  "Mythological Creature",
+  "unknown",
+  "Animal",
+];
 
 export type CardSourceType = "api" | "custom";
