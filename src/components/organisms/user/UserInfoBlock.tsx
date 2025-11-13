@@ -18,12 +18,12 @@ export const UserInfoBlock = ({
   isProfilePage,
 }: UserInfoBlockProps) => (
   <div className="max-w-xl w-full mx-auto bg-gray-800 rounded-lg shadow-lg p-6">
-    <div className="relative">
+    <div className="flex justify-between">
       <h1 className="text-2xl font-semibold mb-6 text-center">
-        {user.login} Profile
+        {isProfilePage ? "My Profile" : `${user.login} Profile`}
       </h1>
       {isProfilePage && (
-        <span className="absolute right-0 top-0">
+        <span className="">
           <EditUserModal user={user} />
         </span>
       )}

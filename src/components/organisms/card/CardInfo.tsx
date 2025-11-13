@@ -1,6 +1,7 @@
 import { InfoField } from "../../atoms/InfoField";
 import type { CardFullInfo } from "../../../types/card/card.type";
 import { EditCardModal } from "./EditCardModal";
+import { DeleteCardModal } from "./DeleteCardModal";
 
 interface CardInfoProps {
   card: CardFullInfo;
@@ -10,13 +11,12 @@ interface CardInfoProps {
 export const CardInfo = ({ card, isAdmin }: CardInfoProps) => {
   return (
     <div className="max-w-xl w-full bg-gray-800 rounded-lg shadow-lg p-6">
-      <div className="relative">
-        <h1 className="text-2xl font-semibold mb-6 text-center">
-          {card.name} Card Info
-        </h1>
+      <div className="flex justify-between">
+        <h1 className="text-2xl font-semibold mb-6">{card.name}</h1>
         {isAdmin && (
-          <span className="absolute right-0 top-0">
+          <span className="flex">
             <EditCardModal card={card} />
+            <DeleteCardModal card={card} />
           </span>
         )}
       </div>

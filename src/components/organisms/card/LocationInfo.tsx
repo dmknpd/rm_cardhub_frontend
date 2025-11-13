@@ -8,8 +8,8 @@ interface LocationInfoProps {
 
 export const LocationInfo = ({ location }: LocationInfoProps) => (
   <div className="max-w-xl w-full bg-gray-800 rounded-lg shadow-lg p-6">
-    <div className="relative">
-      <h1 className="text-2xl font-semibold mb-6 text-center">Location</h1>
+    <div className="flex justify-between">
+      <h1 className="text-2xl font-semibold mb-6">Location</h1>
     </div>
 
     {location ? (
