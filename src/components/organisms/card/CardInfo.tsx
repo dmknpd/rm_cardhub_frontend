@@ -1,6 +1,6 @@
 import { InfoField } from "../../atoms/InfoField";
 import type { CardFullInfo } from "../../../types/card/card.type";
-import { EditCardModal } from "../../organisms/card/EditCardModal";
+import { EditCardModal } from "./EditCardModal";
 
 interface CardInfoProps {
   card: CardFullInfo;
