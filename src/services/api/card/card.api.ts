@@ -51,6 +51,13 @@ const cardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Card"],
     }),
+    deleteCard: builder.mutation<ApiResponse<Card>, number>({
+      query: (id) => ({
+        url: `/cards/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Card"],
+    }),
   }),
 });
 
@@ -59,4 +66,5 @@ export const {
   useGetCardByIdQuery,
   useCreateCardMutation,
   useUpdateCardMutation,
+  useDeleteCardMutation,
 } = cardApi;
