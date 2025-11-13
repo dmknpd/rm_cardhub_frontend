@@ -15,7 +15,7 @@ export const Pagination = ({
   const pages = pageCounter(currentPage, totalPages);
 
   return (
-    <div className="flex justify-center mt-8">
+    <div className="flex justify-center">
       <div className="join">
         <button
           className="join-item btn hover:bg-turquoise-700/20 disabled:opacity-50"

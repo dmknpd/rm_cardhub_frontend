@@ -4,6 +4,7 @@ import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Layout } from "../../templates/Layout";
 import { CardList } from "../../organisms/card/CardList";
 import { useGetCardsPaginatedQuery } from "../../../services/api/card/card.api";
+import { SectionHeader } from "../../atoms/SectionHeader";
 
 export const CardListPage = () => {
   const [page, setPage] = useState(1);
@@ -27,6 +28,7 @@ export const CardListPage = () => {
 
   return (
     <Layout>
+      <SectionHeader title="All Cards" />
       <CardList
         cards={cards}
         currentPage={page}
