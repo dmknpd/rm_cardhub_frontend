@@ -20,10 +20,10 @@ import { SelectField } from "../SelectField";
 
 interface EditCardFormProps {
   card: Card;
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
-export const EditCardForm = ({ card, onSuccess }: EditCardFormProps) => {
+export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
   const [updateCard, { isLoading }] = useUpdateCardMutation();
 
   const {
@@ -48,7 +48,7 @@ export const EditCardForm = ({ card, onSuccess }: EditCardFormProps) => {
         data: editCardData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
     } catch (error) {
       handleApiFormError<EditCardFormData>(error, setError);
     }

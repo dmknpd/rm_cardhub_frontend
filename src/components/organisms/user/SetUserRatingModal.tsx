@@ -1,7 +1,7 @@
 import { PlusIcon } from "@heroicons/react/24/outline";
 
 import { SetUserRatingForm } from "../../molecules/user/SetUserRatingForm";
-import { EditEntityModal } from "../EditEntityModal";
+import { ActionModal } from "../ActionModal";
 
 interface SetUserRatingModalProps {
   userId: number;
@@ -12,9 +12,9 @@ export const SetUserRatingModal = ({
   userId,
   rating,
 }: SetUserRatingModalProps) => (
-  <EditEntityModal
+  <ActionModal
     title={<PlusIcon className="h-4" />}
-    FormComponent={SetUserRatingForm}
-    formProps={{ userId, rating }}
+    ActionComponent={SetUserRatingForm}
+    actionProps={{ userId, rating }}
   />
 );

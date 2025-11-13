@@ -15,13 +15,13 @@ import { SelectField } from "../SelectField";
 interface SetUserRoleFormProps {
   userId: number;
   role: "user" | "admin";
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
 export const SetUserRoleForm = ({
   userId,
   role,
-  onSuccess,
+  closeModal,
 }: SetUserRoleFormProps) => {
   const [setUserRole, { isLoading }] = useSetUserRoleMutation();
 
@@ -44,7 +44,7 @@ export const SetUserRoleForm = ({
         data: roleData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
     } catch (error) {
       handleApiFormError<SetUserRoleFormData>(error, setError);
     }

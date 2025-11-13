@@ -15,10 +15,10 @@ import { ErrorMessage } from "../../atoms/ErrorMessage";
 
 interface EditUserFormProps {
   user: User;
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
-export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
+export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
   const [updateUser, { isLoading }] = useUpdateUserMutation();
 
   const {
@@ -41,7 +41,7 @@ export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
         data: editUserData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
     } catch (error) {
       handleApiFormError<EditUserFormData>(error, setError);
     }

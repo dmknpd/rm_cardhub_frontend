@@ -15,13 +15,13 @@ import { ErrorMessage } from "../../atoms/ErrorMessage";
 interface SetUserRatingFormProps {
   userId: number;
   rating: number;
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
 export const SetUserRatingForm = ({
   userId,
   rating,
-  onSuccess,
+  closeModal,
 }: SetUserRatingFormProps) => {
   const [setUserRating, { isLoading }] = useSetUserRatingMutation();
 
@@ -44,7 +44,7 @@ export const SetUserRatingForm = ({
         data: ratingData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
     } catch (error) {
       handleApiFormError<SetUserRatingFormData>(error, setError);
     }
