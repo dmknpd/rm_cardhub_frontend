@@ -1,5 +1,6 @@
 import { InfoField } from "../../atoms/InfoField";
 import type { CardFullInfo } from "../../../types/card/card.type";
+import { EditCardModal } from "./EditCardModal";
 
 interface CardInfoProps {
   card: CardFullInfo;
@@ -14,7 +15,7 @@ export const CardInfo = ({ card, isAdmin }: CardInfoProps) => (
       </h1>
       {isAdmin && (
         <span className="absolute right-0 top-0">
-          {/* <EditCardModal card={card} /> */}
+          <EditCardModal card={card} />
         </span>
       )}
     </div>
@@ -26,19 +27,18 @@ export const CardInfo = ({ card, isAdmin }: CardInfoProps) => (
 
       <InfoField label="Character Type" value={card.character_type} />
 
-      {/* <InfoField label="Location" value={card.location.name} /> */}
-
-      {/* <InfoField label="Episodes" value={card.episodes!} /> */}
-
       {isAdmin && (
-        <InfoField label="Active" value={card.active ? "yes" : "no"} />
+        <>
+          <InfoField label="Active" value={card.active ? "yes" : "no"} />
+          <InfoField label="Source" value={card.source} />
+        </>
       )}
-
-      {isAdmin && <InfoField label="Source" value={card.source} />}
 
       <InfoField
         label="Created At"
-        value={new Date(card.created_at).toLocaleDateString()}
+        value={`${new Date(card.created_at).toLocaleTimeString()}, ${new Date(
+          card.created_at
+        ).toLocaleDateString()}`}
       />
     </div>
   </div>

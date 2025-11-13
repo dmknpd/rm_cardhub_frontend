@@ -40,7 +40,7 @@ const cardApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: data,
       }),
-      invalidatesTags: ["User"],
+      invalidatesTags: ["Card"],
     }),
   }),
 });

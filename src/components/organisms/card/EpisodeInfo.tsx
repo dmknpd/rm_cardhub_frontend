@@ -13,7 +13,11 @@ export const EpisodeInfo = ({ episodes }: EpisodeInfoProps) => (
 
     <div className="space-y-4">
       {episodes.map((episode) => (
-        <InfoField label={episode.episode} value={episode.name} />
+        <InfoField
+          key={episode.id}
+          label={episode.episode}
+          value={episode.name}
+        />
       ))}
     </div>
   </div>
