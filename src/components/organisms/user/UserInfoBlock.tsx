@@ -20,8 +20,8 @@ export const UserInfoBlock = ({
 }: UserInfoBlockProps) => {
   const title = isProfilePage ? "My Profile" : `${user.login} Profile`;
   const actions = isProfilePage && (
-    <span className="">
-      <EditUserModal user={user} />
+    <span>
+      <EditUserModal key={user.id} user={user} />
     </span>
   );
 

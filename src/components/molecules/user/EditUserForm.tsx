@@ -26,7 +26,7 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
     register,
     handleSubmit,
     setError,
-    formState: { errors, isDirty },
+    formState: { errors },
   } = useForm<EditUserFormData>({
     resolver: zodResolver(editUserSchema),
     defaultValues: {
@@ -69,7 +69,7 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading || !isDirty}>Edit</Button>
+          <Button disabled={isLoading}>Edit</Button>
         </div>
       </form>
     </FormContainer>
