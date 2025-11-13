@@ -3,7 +3,7 @@ import { Navigate, useLocation, useParams } from "react-router-dom";
 import { Layout } from "../../templates/Layout";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { useGetUserQuery } from "../../../services/api/user/user.api";
-import { UserInfoCard } from "../../organisms/user/UserInfoCard";
+import { UserInfoBlock } from "../../organisms/user/UserInfoBlock";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
 
@@ -39,7 +39,7 @@ export const UserPage = () => {
 
   return (
     <Layout>
-      <UserInfoCard
+      <UserInfoBlock
         user={user}
         isAdmin={isAdmin}
         isProfilePage={isProfilePage}

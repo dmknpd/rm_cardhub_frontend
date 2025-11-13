@@ -1,22 +1,22 @@
-import { EditUserModal } from "../../organisms/user/EditUserModal";
-import { SetUserRatingModal } from "../../organisms/user/SetUserRatingModal";
-import { SetUserRoleModal } from "../../organisms/user/SetUserRoleModal";
+import { EditUserModal } from "./EditUserModal";
+import { SetUserRatingModal } from "./SetUserRatingModal";
+import { SetUserRoleModal } from "./SetUserRoleModal";
 
 import type { User } from "../../../types/user/user.type";
 import { InfoField } from "../../atoms/InfoField";
 import { EditableInfoField } from "../../molecules/EditableInfoField";
 
-interface UserInfoCardProps {
+interface UserInfoBlockProps {
   user: User;
   isAdmin: boolean;
   isProfilePage: boolean;
 }
 
-export const UserInfoCard = ({
+export const UserInfoBlock = ({
   user,
   isAdmin,
   isProfilePage,
-}: UserInfoCardProps) => (
+}: UserInfoBlockProps) => (
   <div className="max-w-xl w-full mx-auto bg-gray-800 rounded-lg shadow-lg p-6">
     <div className="relative">
       <h1 className="text-2xl font-semibold mb-6 text-center">
