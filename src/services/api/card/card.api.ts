@@ -5,6 +5,7 @@ import type {
 } from "../../../types/ApiResponse.type";
 import type { Card, CardFullInfo } from "../../../types/card/card.type";
 import type { EditCardFormData } from "../../validation/card/edit-card.schema";
+import type { CreateCardFormData } from "../../validation/card/create-card.schema";
 
 interface GetCardsParams {
   page?: number;
@@ -31,6 +32,14 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
+    createCard: builder.mutation<ApiResponse<Card>, CreateCardFormData>({
+      query: (data) => ({
+        url: "/cards",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Card"],
+    }),
     updateCard: builder.mutation<
       ApiResponse<Card>,
       { id: number; data: EditCardFormData }
@@ -48,5 +57,6 @@ const cardApi = baseApi.injectEndpoints({
 export const {
   useGetCardsPaginatedQuery,
   useGetCardByIdQuery,
+  useCreateCardMutation,
   useUpdateCardMutation,
 } = cardApi;
