@@ -2,7 +2,7 @@ import clsx from "clsx";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
 interface ButtonProps extends ChildrenProps {
-  variant?: "accent" | "header";
+  variant?: "accent" | "header" | "danger" | "neutral";
   isLoading?: boolean;
   disabled?: boolean;
   className?: string;
@@ -20,9 +20,12 @@ export const Button = ({
     disabled={disabled}
     onClick={onClick}
     className={clsx(
-      variant === "header"
-        ? "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 hover:bg-white/10 cursor-pointer"
-        : "btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full disabled:bg-gray-600",
+      variant === "header" &&
+        "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 hover:bg-white/10 cursor-pointer",
+      variant === "accent" &&
+        "btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full disabled:bg-gray-600",
+      variant === "danger" && "btn btn-soft btn-error w-full",
+      variant === "neutral" && "btn btn-soft w-full",
       className
     )}
   >
