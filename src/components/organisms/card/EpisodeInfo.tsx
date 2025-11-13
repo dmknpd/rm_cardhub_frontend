@@ -1,17 +1,14 @@
 import { InfoField } from "../../atoms/InfoField";
 import type { Episode } from "../../../types/card/card.type";
 import { Button } from "../../atoms/Button";
+import { InfoContainer } from "../../molecules/InfoContainer";
 
 interface EpisodeInfoProps {
   episodes?: Episode[];
 }
 
 export const EpisodeInfo = ({ episodes }: EpisodeInfoProps) => (
-  <div className="max-w-xl w-full bg-gray-800 rounded-lg shadow-lg p-6">
-    <div className="flex justify-between">
-      <h1 className="text-2xl font-semibold mb-6">Episodes</h1>
-    </div>
-
+  <InfoContainer title="Episodes">
     {episodes && episodes.length > 0 ? (
       <div className="space-y-4">
         {episodes.map((episode) => (
@@ -25,5 +22,5 @@ export const EpisodeInfo = ({ episodes }: EpisodeInfoProps) => (
     ) : (
       <Button>Add Episodes</Button>
     )}
-  </div>
+  </InfoContainer>
 );

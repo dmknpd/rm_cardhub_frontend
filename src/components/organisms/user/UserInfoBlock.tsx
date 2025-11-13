@@ -5,6 +5,7 @@ import { SetUserRoleModal } from "./SetUserRoleModal";
 import type { User } from "../../../types/user/user.type";
 import { InfoField } from "../../atoms/InfoField";
 import { EditableInfoField } from "../../molecules/EditableInfoField";
+import { InfoContainer } from "../../molecules/InfoContainer";
 
 interface UserInfoBlockProps {
   user: User;
@@ -16,57 +17,55 @@ export const UserInfoBlock = ({
   user,
   isAdmin,
   isProfilePage,
-}: UserInfoBlockProps) => (
-  <div className="max-w-xl w-full mx-auto bg-gray-800 rounded-lg shadow-lg p-6">
-    <div className="flex justify-between">
-      <h1 className="text-2xl font-semibold mb-6 text-center">
-        {isProfilePage ? "My Profile" : `${user.login} Profile`}
-      </h1>
-      {isProfilePage && (
-        <span className="">
-          <EditUserModal user={user} />
-        </span>
-      )}
-    </div>
+}: UserInfoBlockProps) => {
+  const title = isProfilePage ? "My Profile" : `${user.login} Profile`;
+  const actions = isProfilePage && (
+    <span className="">
+      <EditUserModal user={user} />
+    </span>
+  );
 
-    <div className="space-y-4">
-      <InfoField label="Username" value={user.login} />
+  return (
+    <InfoContainer title={title} actions={actions} className="mx-auto">
+      <div className="space-y-4">
+        <InfoField label="Username" value={user.login} />
 
-      {(isAdmin || isProfilePage) && (
-        <InfoField label="Email" value={user.email} />
-      )}
+        {(isAdmin || isProfilePage) && (
+          <InfoField label="Email" value={user.email} />
+        )}
 
-      <EditableInfoField
-        label="Rating"
-        value={user.rating}
-        ActionComponent={
-          isAdmin && (
-            <SetUserRatingModal userId={user.id} rating={user.rating} />
-          )
-        }
-      />
+        <EditableInfoField
+          label="Rating"
+          value={user.rating}
+          ActionComponent={
+            isAdmin && (
+              <SetUserRatingModal userId={user.id} rating={user.rating} />
+            )
+          }
+        />
 
-      <EditableInfoField
-        label="Role"
-        value={user.role}
-        ActionComponent={
-          isAdmin && <SetUserRoleModal userId={user.id} role={user.role} />
-        }
-      />
+        <EditableInfoField
+          label="Role"
+          value={user.role}
+          ActionComponent={
+            isAdmin && <SetUserRoleModal userId={user.id} role={user.role} />
+          }
+        />
 
-      <InfoField
-        label="Last Visit"
-        value={`${new Date(
-          user.last_visit_date
-        ).toLocaleTimeString()}, ${new Date(
-          user.last_visit_date
-        ).toLocaleDateString()}`}
-      />
+        <InfoField
+          label="Last Visit"
+          value={`${new Date(
+            user.last_visit_date
+          ).toLocaleTimeString()}, ${new Date(
+            user.last_visit_date
+          ).toLocaleDateString()}`}
+        />
 
-      <InfoField
-        label="Created At"
-        value={new Date(user.created_at).toLocaleDateString()}
-      />
-    </div>
-  </div>
-);
+        <InfoField
+          label="Created At"
+          value={new Date(user.created_at).toLocaleDateString()}
+        />
+      </div>
+    </InfoContainer>
+  );
+};
