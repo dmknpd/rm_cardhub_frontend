@@ -5,12 +5,14 @@ import { UserPage } from "./components/pages/user/UserPage";
 import { useInitAuth } from "./hooks/auth/useInitAuth";
 import { CardListPage } from "./components/pages/card/CardListPage";
 import { CardPage } from "./components/pages/card/CardPage";
+import { AppToaster } from "./components/atoms/Toaster";
 
 function App() {
   useInitAuth();
-
   return (
     <BrowserRouter>
+      <AppToaster />
+
       <Routes>
         {/* --- Auth only --- */}
         <Route element={<RouteGuard type="protected" />}>

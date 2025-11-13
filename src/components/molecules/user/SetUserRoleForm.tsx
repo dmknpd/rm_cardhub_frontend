@@ -11,6 +11,7 @@ import {
 } from "../../../services/validation/user/set-user-role.schema";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { SelectField } from "../SelectField";
+import toast from "react-hot-toast";
 
 interface SetUserRoleFormProps {
   userId: number;
@@ -45,6 +46,7 @@ export const SetUserRoleForm = ({
       }).unwrap();
 
       closeModal();
+      toast.success("User role updated successfully!");
     } catch (error) {
       handleApiFormError<SetUserRoleFormData>(error, setError);
     }
