@@ -11,7 +11,10 @@ export const createCardSchema = z.object({
     .max(50, { message: "Name must be at most 100 characters" }),
   rarity: z.enum(CardRarityEnum),
   character_type: z.enum(CharacterTypeEnum),
-  image: z.url({ message: "Image must be a valid URL" }),
+  image: z
+    .url({ message: "Image must be a valid URL" })
+    .nullable()
+    .or(z.literal("").transform(() => null)),
 });
 
 export type CreateCardFormData = z.infer<typeof createCardSchema>;
