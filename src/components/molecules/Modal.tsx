@@ -4,6 +4,8 @@ import { Button } from "../atoms/Button";
 
 interface ModalProps extends ChildrenProps {
   title?: string | ReactNode;
+  variant?: "accent" | "header";
+  className?: string;
 }
 
 export interface ModalRef {
@@ -12,7 +14,7 @@ export interface ModalRef {
 }
 
 export const Modal = forwardRef<ModalRef, ModalProps>(
-  ({ title = "open", children }, ref) => {
+  ({ title = "open", variant = "header", className, children }, ref) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     const openModal = () => dialogRef.current?.showModal();
@@ -25,12 +27,14 @@ export const Modal = forwardRef<ModalRef, ModalProps>(
 
     return (
       <>
-        <Button variant="header" onClick={openModal}>
-          {title}
-        </Button>
+        <div>
+          <Button onClick={openModal} variant={variant} className={className}>
+            {title}
+          </Button>
+        </div>
         <dialog ref={dialogRef} id="modal" className="modal">
           <div className="modal-box p-8 bg-gray-900">{children}</div>
-          <form method="dialog" className="modal-backdrop">
+          <form method="dialog" className="modal-backdrop bg-gray-900/60">
             <button onClick={closeModal}>close</button>
           </form>
         </dialog>

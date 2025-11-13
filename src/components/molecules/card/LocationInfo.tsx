@@ -1,8 +1,9 @@
 import { InfoField } from "../../atoms/InfoField";
 import type { Location } from "../../../types/card/card.type";
+import { Button } from "../../atoms/Button";
 
 interface LocationInfoProps {
-  location: Location;
+  location?: Location;
 }
 
 export const LocationInfo = ({ location }: LocationInfoProps) => (
@@ -11,12 +12,16 @@ export const LocationInfo = ({ location }: LocationInfoProps) => (
       <h1 className="text-2xl font-semibold mb-6 text-center">Location</h1>
     </div>
 
-    <div className="space-y-4">
-      <InfoField label="Name" value={location.name} />
+    {location ? (
+      <div className="space-y-4">
+        <InfoField label="Name" value={location.name} />
 
-      <InfoField label="Type" value={location.type} />
+        <InfoField label="Type" value={location.type} />
 
-      <InfoField label="Dimension" value={location.dimension} />
-    </div>
+        <InfoField label="Dimension" value={location.dimension} />
+      </div>
+    ) : (
+      <Button>Add Location</Button>
+    )}
   </div>
 );

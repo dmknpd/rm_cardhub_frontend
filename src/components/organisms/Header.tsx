@@ -24,18 +24,16 @@ export const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden sm:flex space-x-6 ml-auto">
+          {login &&
+            navigation.map((item) => (
+              <NavItem key={item.name} to={item.to}>
+                {item.name}
+              </NavItem>
+            ))}
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <>
-              {navigation.map((item) => (
-                <NavItem key={item.name} to={item.to}>
-                  {item.name}
-                </NavItem>
-              ))}
-
-              <AuthButtons isLoggedIn={isLoggedIn} />
-            </>
+            <AuthButtons isLoggedIn={isLoggedIn} />
           )}
         </nav>
 
@@ -62,17 +60,18 @@ export const Header = () => {
       {menuOpen && (
         <div className="sm:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10 shadow-lg">
           <ul className="menu menu-sm px-2 py-2 w-full">
-            {navigation.map((item) => (
-              <li key={item.name}>
-                <NavItem
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="block py-4 text-base text-center"
-                >
-                  {item.name}
-                </NavItem>
-              </li>
-            ))}
+            {login &&
+              navigation.map((item) => (
+                <li key={item.name}>
+                  <NavItem
+                    to={item.to}
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-4 text-base text-center"
+                  >
+                    {item.name}
+                  </NavItem>
+                </li>
+              ))}
 
             <AuthButtons isLoggedIn={isLoggedIn} />
           </ul>
