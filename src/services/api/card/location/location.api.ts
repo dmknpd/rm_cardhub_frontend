@@ -50,7 +50,7 @@ const locationApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Location"],
     }),
-    deleteCard: builder.mutation<ApiResponse<Location>, number>({
+    deleteLocation: builder.mutation<ApiResponse<Location>, number>({
       query: (id) => ({
         url: `/locations/${id}`,
         method: "DELETE",
@@ -65,5 +65,5 @@ export const {
   useGetLocationByIdQuery,
   useCreateLocationMutation,
   useUpdateLocationMutation,
-  useDeleteCardMutation,
+  useDeleteLocationMutation,
 } = locationApi;

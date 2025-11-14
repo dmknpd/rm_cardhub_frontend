@@ -2,6 +2,7 @@ import type { Location } from "../../../../types/card/card.type";
 import { Pagination } from "../../../molecules/Pagination";
 
 import { Table } from "../../Table";
+import { DeleteLocationModal } from "./DeleteLocationModal";
 import { EditLocationModal } from "./EditLocationModal";
 
 interface LocationTable {
@@ -33,6 +34,9 @@ export const LocationTable = ({
             <td>{location.dimension}</td>
             <td>
               <EditLocationModal location={location} />
+            </td>
+            <td>
+              <DeleteLocationModal locationId={location.id} />
             </td>
           </tr>
         ))}
