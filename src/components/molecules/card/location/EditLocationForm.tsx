@@ -66,7 +66,7 @@ export const EditLocationForm = ({
   };
 
   return (
-    <FormContainer title="Edit Card" isLoading={isLoading}>
+    <FormContainer title="Edit Location" isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
           label="Name"

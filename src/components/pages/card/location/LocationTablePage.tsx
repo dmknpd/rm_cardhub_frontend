@@ -6,6 +6,7 @@ import { SectionHeader } from "../../../atoms/SectionHeader";
 import { useAuth } from "../../../../hooks/auth/useAuth";
 import { useGetLocationsPaginatedQuery } from "../../../../services/api/card/location/location.api";
 import { LocationTable } from "../../../organisms/card/location/LocationTable";
+import { CreateLocationModal } from "../../../organisms/card/location/CreateLocationModal";
 
 export const LocationTablePage = () => {
   const { isAdmin } = useAuth();
@@ -32,7 +33,7 @@ export const LocationTablePage = () => {
   return (
     <Layout>
       <SectionHeader title="All Locations">
-        {/* {isAdmin && <CreateLocationModal />} */}
+        {isAdmin && <CreateLocationModal />}
       </SectionHeader>
       <LocationTable
         locations={locations}

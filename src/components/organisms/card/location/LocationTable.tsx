@@ -36,7 +36,7 @@ export const LocationTable = ({
               <EditLocationModal location={location} />
             </td>
             <td>
-              <DeleteLocationModal locationId={location.id} />
+              <DeleteLocationModal location={location} />
             </td>
           </tr>
         ))}

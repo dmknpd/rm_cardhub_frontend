@@ -4,14 +4,15 @@ import { useDeleteLocationMutation } from "../../../../services/api/card/locatio
 import { FormContainer } from "../../FormContainer";
 import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
+import type { Location } from "../../../../types/card/card.type";
 
 interface DeleteLocationActionProps {
-  locationId: number;
+  location: Location;
   closeModal: () => void;
 }
 
 export const DeleteLocationAction = ({
-  locationId,
+  location,
   closeModal,
 }: DeleteLocationActionProps) => {
   const [error, setError] = useState<string | null>(null);
@@ -19,10 +20,10 @@ export const DeleteLocationAction = ({
 
   const handleDelete = async () => {
     try {
-      await deleteLocation(locationId).unwrap();
+      await deleteLocation(location.id).unwrap();
 
       closeModal();
-      toast.success("Location deleted successfully!");
+      toast.success(`Location "${location.name}" deleted successfully!`);
     } catch (error) {
       if (typeof error === "object" && error && "data" in error) {
         const err = error as { data?: { message?: string } };
@@ -34,7 +35,10 @@ export const DeleteLocationAction = ({
   };
 
   return (
-    <FormContainer title={`Delete Location?`} isLoading={isLoading}>
+    <FormContainer
+      title={`Delete "${location.name}" Location?`}
+      isLoading={isLoading}
+    >
       <div className="mb-6">{error && <ErrorMessage message={error} />}</div>
 
       <div className="flex justify-between gap-10">

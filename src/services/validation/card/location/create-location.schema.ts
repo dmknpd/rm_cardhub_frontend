@@ -8,10 +8,12 @@ export const createLocationSchema = z.object({
   type: z
     .string()
     .max(100, { message: "Type must be at most 100 characters" })
+    .transform((val) => (val.trim() === "" ? undefined : val))
     .optional(),
   dimension: z
     .string()
     .max(100, { message: "Dimension must be at most 100 characters" })
+    .transform((val) => (val.trim() === "" ? undefined : val))
     .optional(),
 });
 

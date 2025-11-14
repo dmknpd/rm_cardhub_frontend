@@ -2,15 +2,16 @@ import { TrashIcon } from "@heroicons/react/24/outline";
 
 import { ActionModal } from "../ActionModal";
 import { DeleteCardAction } from "../../molecules/card/DeleteCardAction";
+import type { Card } from "../../../types/card/card.type";
 
 interface DeleteCardModalProps {
-  cardId: number;
+  card: Card;
 }
 
-export const DeleteCardModal = ({ cardId }: DeleteCardModalProps) => (
+export const DeleteCardModal = ({ card }: DeleteCardModalProps) => (
   <ActionModal
     title={<TrashIcon className="h-5 w-5" />}
     ActionComponent={DeleteCardAction}
-    actionProps={{ cardId }}
+    actionProps={{ card }}
   />
 );
