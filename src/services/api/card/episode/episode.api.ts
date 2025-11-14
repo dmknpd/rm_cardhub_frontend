@@ -2,7 +2,7 @@ import type {
   ApiResponse,
   ApiResponseWithPagination,
 } from "../../../../types/ApiResponse.type";
-import type { Episode, Location } from "../../../../types/card/card.type";
+import type { Episode } from "../../../../types/card/card.type";
 import type { CreateEpisodeFormData } from "../../../validation/card/episode/create-episode.schema";
 import type { EditEpisodeFormData } from "../../../validation/card/episode/edit-episode.schema";
 import { baseApi } from "../../api";
@@ -11,7 +11,7 @@ import type { GetPaginatedParams } from "../card.api";
 const episodeApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getEpisodesPaginated: builder.query<
-      ApiResponseWithPagination<Location[]>,
+      ApiResponseWithPagination<Episode[]>,
       GetPaginatedParams
     >({
       query: ({ page = 1, limit = 20 }) => ({

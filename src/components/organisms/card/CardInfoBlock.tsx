@@ -1,6 +1,6 @@
 import type { CardFullInfo } from "../../../types/card/card.type";
 import { CardInfo } from "./CardInfo";
-import { EpisodeInfo } from "./EpisodeInfo";
+import { EpisodeInfo } from "./episode/EpisodeInfo";
 import { LocationInfo } from "./location/LocationInfo";
 
 interface CardInfoBlockProps {

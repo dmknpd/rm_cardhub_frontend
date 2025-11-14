@@ -1,7 +1,7 @@
-import { InfoField } from "../../atoms/InfoField";
-import type { Episode } from "../../../types/card/card.type";
-import { Button } from "../../atoms/Button";
-import { InfoContainer } from "../../molecules/InfoContainer";
+import type { Episode } from "../../../../types/card/card.type";
+import { Button } from "../../../atoms/Button";
+import { InfoField } from "../../../atoms/InfoField";
+import { InfoContainer } from "../../../molecules/InfoContainer";
 
 interface EpisodeInfoProps {
   episodes?: Episode[];
