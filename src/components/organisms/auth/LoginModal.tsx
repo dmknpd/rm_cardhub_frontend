@@ -1,10 +1,6 @@
 import { LoginForm } from "../../molecules/auth/LoginForm";
-import { Modal } from "../../molecules/Modal";
+import { ActionModal } from "../ActionModal";
 
 export const LoginModal = () => {
-  return (
-    <Modal title="Login">
-      <LoginForm />
-    </Modal>
-  );
+  return <ActionModal title="Login" ActionComponent={LoginForm} />;
 };
