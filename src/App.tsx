@@ -6,6 +6,7 @@ import { useInitAuth } from "./hooks/auth/useInitAuth";
 import { CardListPage } from "./components/pages/card/CardListPage";
 import { CardPage } from "./components/pages/card/CardPage";
 import { AppToaster } from "./components/atoms/Toaster";
+import { NotFoundPage } from "./components/templates/NotFoundPage";
 
 function App() {
   useInitAuth();
@@ -25,7 +26,11 @@ function App() {
           <Route path="/cards" element={<CardListPage />} />
         </Route>
 
+        {/* --- Public --- */}
         <Route path="/" element={<CardListPage />} />
+
+        {/* --- Not Found --- */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
