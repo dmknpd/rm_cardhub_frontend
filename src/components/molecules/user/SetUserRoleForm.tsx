@@ -12,10 +12,12 @@ import {
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { SelectField } from "../SelectField";
 import toast from "react-hot-toast";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
+import type { UserRole } from "../../../types/user/user.type";
 
 interface SetUserRoleFormProps {
   userId: number;
-  role: "user" | "admin";
+  role: UserRole;
   closeModal: () => void;
 }
 
@@ -39,6 +41,13 @@ export const SetUserRoleForm = ({
   });
 
   const onSubmit = async (roleData: SetUserRoleFormData) => {
+    const nothingChanged = isNothingChanged({ role }, roleData, ["role"]);
+
+    if (nothingChanged) {
+      closeModal();
+      return;
+    }
+
     try {
       await setUserRole({
         id: userId,

@@ -2,8 +2,10 @@ export interface User {
   id: number;
   login: string;
   email?: string;
-  role: "admin" | "user";
+  role: UserRole;
   rating: number;
   last_visit_date: Date;
   created_at: Date;
 }
+
+export type UserRole = "user" | "admin";

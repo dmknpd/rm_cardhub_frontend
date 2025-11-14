@@ -12,6 +12,7 @@ import {
 } from "../../../services/validation/user/set-user-rating,schema";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
 
 interface SetUserRatingFormProps {
   userId: number;
@@ -39,6 +40,13 @@ export const SetUserRatingForm = ({
   });
 
   const onSubmit = async (ratingData: SetUserRatingFormData) => {
+    const nothingChanged = isNothingChanged({ rating }, ratingData, ["rating"]);
+
+    if (nothingChanged) {
+      closeModal();
+      return;
+    }
+
     try {
       await setUserRating({
         id: userId,

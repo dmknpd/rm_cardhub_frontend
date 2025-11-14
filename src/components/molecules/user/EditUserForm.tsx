@@ -13,6 +13,7 @@ import type { User } from "../../../types/user/user.type";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
 
 interface EditUserFormProps {
   user: User;
@@ -36,6 +37,16 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
   });
 
   const onSubmit = async (editUserData: EditUserFormData) => {
+    const nothingChanged = isNothingChanged(user, editUserData, [
+      "login",
+      "email",
+    ]);
+
+    if (nothingChanged) {
+      closeModal();
+      return;
+    }
+
     try {
       await updateUser({
         id: user.id,

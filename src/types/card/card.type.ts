@@ -1,7 +1,7 @@
 export interface Card {
   id: number;
   name: string;
-  image: string;
+  image: string | null;
   rarity: CardRarityType;
   character_type: CharacterType;
   active?: boolean;

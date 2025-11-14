@@ -17,6 +17,8 @@ import {
 } from "../../../services/validation/card/edit-card.schema";
 import { useUpdateCardMutation } from "../../../services/api/card/card.api";
 import { SelectField } from "../SelectField";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
+import toast from "react-hot-toast";
 
 interface EditCardFormProps {
   card: Card;
@@ -42,6 +44,18 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
   });
 
   const onSubmit = async (editCardData: EditCardFormData) => {
+    const nothingChanged = isNothingChanged(card, editCardData, [
+      "name",
+      "rarity",
+      "character_type",
+      "image",
+    ]);
+
+    if (nothingChanged) {
+      closeModal();
+      return;
+    }
+
     try {
       await updateCard({
         id: card.id,
@@ -49,6 +63,7 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
       }).unwrap();
 
       closeModal();
+      toast.success("Card updated successfully!");
     } catch (error) {
       handleApiFormError<EditCardFormData>(error, setError);
     }
