@@ -42,21 +42,3 @@ export const CardPage = () => {
     </Layout>
   );
 };
-
-//  <Layout>
-//     <div className="container mx-auto px-4 py-8">
-//       <div className="grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto">
-//         <div className="flex justify-center">
-//           <div className="w-full max-w-sm">
-//             <CardItem card={card} />
-//           </div>
-//         </div>
-
-//         <div className="space-y-6">
-//           <CardInfo card={card} isAdmin={isAdmin} />
-//           <LocationInfo location={location} />
-//           <EpisodeInfo episodes={episodes} />
-//         </div>
-//       </div>
-//     </div>
-//   </Layout>

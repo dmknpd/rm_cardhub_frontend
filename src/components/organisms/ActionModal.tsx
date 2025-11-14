@@ -4,7 +4,7 @@ import { Modal, type ModalRef } from "../molecules/Modal";
 
 interface ActionModalProps<T> {
   title: string | React.ReactNode;
-  ActionComponent: React.ComponentType<Partial<T> & { closeModal: () => void }>;
+  ActionComponent: React.ComponentType<T & { closeModal: () => void }>;
   actionProps?: Partial<T>;
   variant?: "accent" | "header" | "danger" | "neutral";
   className?: string;
