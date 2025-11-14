@@ -5,14 +5,15 @@ import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import type { Card } from "../../../types/card/card.type";
 
 interface DeleteCardActionProps {
-  cardId: number;
+  card: Card;
   closeModal: () => void;
 }
 
 export const DeleteCardAction = ({
-  cardId,
+  card,
   closeModal,
 }: DeleteCardActionProps) => {
   const navigate = useNavigate();
@@ -21,10 +22,10 @@ export const DeleteCardAction = ({
 
   const handleDelete = async () => {
     try {
-      await deleteCard(cardId).unwrap();
+      await deleteCard(card.id).unwrap();
 
       navigate(`/cards`);
-      toast.success("Card deleted successfully!");
+      toast.success(`Card "${card.name}" deleted successfully!`);
     } catch (error) {
       if (typeof error === "object" && error && "data" in error) {
         const err = error as { data?: { message?: string } };
@@ -36,7 +37,7 @@ export const DeleteCardAction = ({
   };
 
   return (
-    <FormContainer title={`Delete Card?`} isLoading={isLoading}>
+    <FormContainer title={`Delete "${card.name}" Card?`} isLoading={isLoading}>
       <div className="mb-6">{error && <ErrorMessage message={error} />}</div>
 
       <div className="flex justify-between gap-10">

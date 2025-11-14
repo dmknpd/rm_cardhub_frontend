@@ -63,7 +63,7 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
       }).unwrap();
 
       closeModal();
-      toast.success("Card updated successfully!");
+      toast.success(`Card "${card.name}" updated successfully!`);
     } catch (error) {
       handleApiFormError<EditCardFormData>(error, setError);
     }

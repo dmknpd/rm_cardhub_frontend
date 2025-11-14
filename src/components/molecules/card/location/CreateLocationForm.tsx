@@ -30,12 +30,11 @@ export const CreateLocationForm = ({ closeModal }: CreateLocationFormProps) => {
   });
 
   const onSubmit = async (createLocationData: CreateLocationFormData) => {
-    console.log(createLocationData);
     try {
-      await createLocation(createLocationData).unwrap();
+      const { data } = await createLocation(createLocationData).unwrap();
 
       closeModal();
-      toast.success("Location created successfully!");
+      toast.success(`Location "${data?.name}" created successfully!`);
     } catch (error) {
       handleApiFormError<CreateLocationFormData>(error, setError);
     }

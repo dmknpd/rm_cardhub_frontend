@@ -59,7 +59,7 @@ export const EditLocationForm = ({
       }).unwrap();
 
       closeModal();
-      toast.success("Location updated successfully!");
+      toast.success(`Location "${location.name}" updated successfully!`);
     } catch (error) {
       handleApiFormError<EditLocationFormData>(error, setError);
     }
