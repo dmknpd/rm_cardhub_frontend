@@ -50,6 +50,6 @@ const baseQuery = fetchBaseQuery({
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Auth", "User", "Card"],
+  tagTypes: ["Auth", "User", "Card", "Location"],
   endpoints: () => ({}),
 });

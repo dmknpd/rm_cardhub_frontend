@@ -7,7 +7,7 @@ import type { Card, CardFullInfo } from "../../../types/card/card.type";
 import type { EditCardFormData } from "../../validation/card/edit-card.schema";
 import type { CreateCardFormData } from "../../validation/card/create-card.schema";
 
-interface GetCardsParams {
+export interface GetPaginatedParams {
   page?: number;
   limit?: number;
 }
@@ -16,7 +16,7 @@ const cardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getCardsPaginated: builder.query<
       ApiResponseWithPagination<Card[]>,
-      GetCardsParams
+      GetPaginatedParams
     >({
       query: ({ page = 1, limit = 20 }) => ({
         url: "/cards",
