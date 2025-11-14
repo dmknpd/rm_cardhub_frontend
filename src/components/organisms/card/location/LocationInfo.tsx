@@ -1,7 +1,7 @@
-import { InfoField } from "../../atoms/InfoField";
-import type { Location } from "../../../types/card/card.type";
-import { Button } from "../../atoms/Button";
-import { InfoContainer } from "../../molecules/InfoContainer";
+import { InfoField } from "../../../atoms/InfoField";
+import type { Location } from "../../../../types/card/card.type";
+import { Button } from "../../../atoms/Button";
+import { InfoContainer } from "../../../molecules/InfoContainer";
 
 interface LocationInfoProps {
   location?: Location;
