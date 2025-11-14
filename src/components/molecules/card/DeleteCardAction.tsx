@@ -4,16 +4,15 @@ import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import { useState } from "react";
-import type { Card } from "../../../types/card/card.type";
 import toast from "react-hot-toast";
 
 interface DeleteCardActionProps {
-  card: Card;
+  cardId: number;
   closeModal: () => void;
 }
 
 export const DeleteCardAction = ({
-  card,
+  cardId,
   closeModal,
 }: DeleteCardActionProps) => {
   const navigate = useNavigate();
@@ -22,7 +21,7 @@ export const DeleteCardAction = ({
 
   const handleDelete = async () => {
     try {
-      await deleteCard(card.id).unwrap();
+      await deleteCard(cardId).unwrap();
 
       navigate(`/cards`);
       toast.success("Card deleted successfully!");

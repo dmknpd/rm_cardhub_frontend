@@ -7,6 +7,7 @@ import { CardListPage } from "./components/pages/card/CardListPage";
 import { CardPage } from "./components/pages/card/CardPage";
 import { AppToaster } from "./components/atoms/Toaster";
 import { NotFoundPage } from "./components/templates/NotFoundPage";
+import { LocationTablePage } from "./components/pages/card/location/LocationTablePage";
 
 function App() {
   useInitAuth();
@@ -24,6 +25,9 @@ function App() {
           {/* --- Card --- */}
           <Route path="/cards/:id" element={<CardPage />} />
           <Route path="/cards" element={<CardListPage />} />
+
+          {/* --- Location --- */}
+          <Route path="/locations" element={<LocationTablePage />} />
         </Route>
 
         {/* --- Public --- */}
