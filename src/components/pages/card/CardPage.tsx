@@ -11,8 +11,7 @@ import { CardInfoBlock } from "../../organisms/card/CardInfoBlock";
 export const CardPage = () => {
   const { id } = useParams();
   const numId = Number(id);
-  const { role } = useAuth();
-  const isAdmin = role === "admin";
+  const { isAdmin } = useAuth();
 
   const { data, isError, isLoading } = useGetCardByIdQuery(numId);
 

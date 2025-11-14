@@ -14,6 +14,7 @@ interface AuthState {
   userId: number | null;
   login: string | null;
   role: "admin" | "user" | null;
+  isAdmin: boolean;
   isAuthLoading: boolean;
 }
 
@@ -22,6 +23,7 @@ const initialState: AuthState = {
   userId: null,
   login: null,
   role: null,
+  isAdmin: false,
   isAuthLoading: true,
 };
 
@@ -31,12 +33,14 @@ const authSlice = createSlice({
   reducers: {
     setAccessToken: (state, { payload }: PayloadAction<string>) => {
       const decoded = decodeToken(payload);
+      const role = decoded?.role ?? null;
       return {
         ...state,
         accessToken: payload,
         userId: decoded?.sub ?? null,
         login: decoded?.login ?? null,
-        role: decoded?.role ?? null,
+        role,
+        isAdmin: role === "admin",
         isAuthLoading: false,
       };
     },

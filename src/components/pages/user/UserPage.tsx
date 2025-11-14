@@ -9,10 +9,9 @@ import { NotFoundPage } from "../../templates/NotFoundPage";
 
 export const UserPage = () => {
   const { id } = useParams();
-  const { userId, role } = useAuth();
+  const { userId, isAdmin } = useAuth();
   const { pathname } = useLocation();
 
-  const isAdmin = role === "admin";
   const isProfilePage = pathname === "/profile";
   const numId = Number(id);
 
