@@ -21,13 +21,6 @@ const locationApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Location"],
     }),
-    getLocationById: builder.query<ApiResponse<Location>, number>({
-      query: (id) => ({
-        url: `/locations/${id}`,
-        method: "GET",
-      }),
-      providesTags: ["Location"],
-    }),
     createLocation: builder.mutation<
       ApiResponse<Location>,
       CreateLocationFormData
@@ -62,7 +55,6 @@ const locationApi = baseApi.injectEndpoints({
 
 export const {
   useGetLocationsPaginatedQuery,
-  useGetLocationByIdQuery,
   useCreateLocationMutation,
   useUpdateLocationMutation,
   useDeleteLocationMutation,
