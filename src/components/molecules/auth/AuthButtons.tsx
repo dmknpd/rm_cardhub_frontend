@@ -1,17 +1,18 @@
-import { Button } from "../../atoms/Button";
 import { LoginModal } from "../../organisms/auth/LoginModal";
 import { RegisterModal } from "../../organisms/auth/RegisterModal";
+import { UserBalance } from "../user/UserBalance";
+import { LogoutButton } from "./LogoutButton";
 
 interface AuthButtonsProps {
-  login: string | null;
-  handleLogout: () => void;
+  isLoggedIn: boolean;
 }
 
-export const AuthButtons = ({ login, handleLogout }: AuthButtonsProps) =>
-  login ? (
-    <Button variant="header" className="text-base" onClick={handleLogout}>
-      Logout
-    </Button>
+export const AuthButtons = ({ isLoggedIn }: AuthButtonsProps) =>
+  isLoggedIn ? (
+    <>
+      <UserBalance />
+      <LogoutButton />
+    </>
   ) : (
     <>
       <LoginModal />

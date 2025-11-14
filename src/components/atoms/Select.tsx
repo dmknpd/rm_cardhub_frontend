@@ -29,11 +29,11 @@ export const Select = ({
         className
       )}
     >
-      <option disabled selected>
-        Select {label}
-      </option>
+      <option disabled>Select {label}</option>
       {options.map((option) => (
-        <option value={option}>{option}</option>
+        <option key={option} value={option}>
+          {option}
+        </option>
       ))}
     </select>
   );

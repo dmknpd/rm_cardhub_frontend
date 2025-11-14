@@ -11,17 +11,18 @@ import {
   type SetUserRatingFormData,
 } from "../../../services/validation/user/set-user-rating,schema";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
+import toast from "react-hot-toast";
 
 interface SetUserRatingFormProps {
   userId: number;
   rating: number;
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
 export const SetUserRatingForm = ({
   userId,
   rating,
-  onSuccess,
+  closeModal,
 }: SetUserRatingFormProps) => {
   const [setUserRating, { isLoading }] = useSetUserRatingMutation();
 
@@ -44,7 +45,8 @@ export const SetUserRatingForm = ({
         data: ratingData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
+      toast.success("User rating updated successfully!");
     } catch (error) {
       handleApiFormError<SetUserRatingFormData>(error, setError);
     }

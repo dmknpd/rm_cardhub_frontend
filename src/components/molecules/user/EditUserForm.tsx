@@ -12,21 +12,20 @@ import { useUpdateUserMutation } from "../../../services/api/user/user.api";
 import type { User } from "../../../types/user/user.type";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
-import { useEffect } from "react";
+import toast from "react-hot-toast";
 
 interface EditUserFormProps {
   user: User;
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
-export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
+export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
   const [updateUser, { isLoading }] = useUpdateUserMutation();
 
   const {
     register,
     handleSubmit,
     setError,
-    reset,
     formState: { errors },
   } = useForm<EditUserFormData>({
     resolver: zodResolver(editUserSchema),
@@ -43,18 +42,12 @@ export const EditUserForm = ({ user, onSuccess }: EditUserFormProps) => {
         data: editUserData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
+      toast.success("Profile updated successfully!");
     } catch (error) {
       handleApiFormError<EditUserFormData>(error, setError);
     }
   };
-
-  useEffect(() => {
-    reset({
-      login: user.login,
-      email: user.email,
-    });
-  }, [user, reset]);
 
   return (
     <FormContainer title="Edit Profile" isLoading={isLoading}>

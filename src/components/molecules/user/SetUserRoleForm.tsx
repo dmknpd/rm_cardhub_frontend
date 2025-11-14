@@ -11,17 +11,18 @@ import {
 } from "../../../services/validation/user/set-user-role.schema";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { SelectField } from "../SelectField";
+import toast from "react-hot-toast";
 
 interface SetUserRoleFormProps {
   userId: number;
   role: "user" | "admin";
-  onSuccess: () => void;
+  closeModal: () => void;
 }
 
 export const SetUserRoleForm = ({
   userId,
   role,
-  onSuccess,
+  closeModal,
 }: SetUserRoleFormProps) => {
   const [setUserRole, { isLoading }] = useSetUserRoleMutation();
 
@@ -44,7 +45,8 @@ export const SetUserRoleForm = ({
         data: roleData,
       }).unwrap();
 
-      onSuccess();
+      closeModal();
+      toast.success("User role updated successfully!");
     } catch (error) {
       handleApiFormError<SetUserRoleFormData>(error, setError);
     }

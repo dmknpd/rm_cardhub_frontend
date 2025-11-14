@@ -1,0 +1,13 @@
+import type { ChildrenProps } from "../../types/ChildrenProps.types";
+
+interface SectionHeaderProps extends ChildrenProps {
+  title: string;
+}
+
+export const SectionHeader = ({ title, children }: SectionHeaderProps) => (
+  <div className="flex items-center justify-between mb-6">
+    <h2 className="text-2xl font-bold">{title}</h2>
+    <div className="flex-1 border-b border-gray-300/20 mx-4"></div>
+    {children}
+  </div>
+);

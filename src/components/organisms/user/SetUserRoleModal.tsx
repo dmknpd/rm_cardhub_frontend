@@ -1,6 +1,6 @@
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
 
-import { EditEntityModal } from "../EditEntityModal";
+import { ActionModal } from "../ActionModal";
 import { SetUserRoleForm } from "../../molecules/user/SetUserRoleForm";
 
 interface SetUserRoleModalProps {
@@ -9,9 +9,9 @@ interface SetUserRoleModalProps {
 }
 
 export const SetUserRoleModal = ({ userId, role }: SetUserRoleModalProps) => (
-  <EditEntityModal
+  <ActionModal
     title={<Cog6ToothIcon className="h-4" />}
-    FormComponent={SetUserRoleForm}
-    formProps={{ userId, role }}
+    ActionComponent={SetUserRoleForm}
+    actionProps={{ userId, role }}
   />
 );

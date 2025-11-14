@@ -1,37 +1,21 @@
-import { useNavigate } from "react-router-dom";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 
 import { useAuth } from "../../hooks/auth/useAuth";
-import { useLogoutUserMutation } from "../../services/api/auth/auth.api";
-import { useAppDispatch } from "../../store/hooks";
-import { clearAuth } from "../../store/auth/auth.slice";
 import { Logo } from "../atoms/Logo";
 import { AuthButtons } from "../molecules/auth/AuthButtons";
 import { NavItem } from "../molecules/NavItem";
-import { UserBalance } from "../molecules/user/UserBalance";
 
 export const Header = () => {
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const { login, isAuthLoading } = useAuth();
 
-  const dispatch = useAppDispatch();
-  const [logoutUser] = useLogoutUserMutation();
+  const navigation = [
+    { name: "Cards", to: "/cards" },
+    { name: login, to: "/profile" },
+  ];
 
-  const navigation = [{ name: login, to: "/profile" }];
-
-  const handleLogout = async () => {
-    try {
-      await logoutUser().unwrap();
-    } catch (error) {
-      console.error("Logout error: ", error);
-    } finally {
-      dispatch(clearAuth());
-      setMenuOpen(false);
-      navigate("/");
-    }
-  };
+  const isLoggedIn = !!login;
 
   return (
     <header className="navbar bg-gray-800 text-gray-200 shadow-md relative">
@@ -40,20 +24,16 @@ export const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden sm:flex space-x-6 ml-auto">
+          {login &&
+            navigation.map((item) => (
+              <NavItem key={item.name} to={item.to}>
+                {item.name}
+              </NavItem>
+            ))}
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <>
-              <UserBalance />
-
-              {navigation.map((item) => (
-                <NavItem key={item.name} to={item.to}>
-                  {item.name}
-                </NavItem>
-              ))}
-
-              <AuthButtons login={login} handleLogout={handleLogout} />
-            </>
+            <AuthButtons isLoggedIn={isLoggedIn} />
           )}
         </nav>
 
@@ -80,19 +60,20 @@ export const Header = () => {
       {menuOpen && (
         <div className="sm:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10 shadow-lg">
           <ul className="menu menu-sm px-2 py-2 w-full">
-            {navigation.map((item) => (
-              <li key={item.name}>
-                <NavItem
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="block py-4 text-base text-center"
-                >
-                  {item.name}
-                </NavItem>
-              </li>
-            ))}
+            {login &&
+              navigation.map((item) => (
+                <li key={item.name}>
+                  <NavItem
+                    to={item.to}
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-4 text-base text-center"
+                  >
+                    {item.name}
+                  </NavItem>
+                </li>
+              ))}
 
-            <AuthButtons login={login} handleLogout={handleLogout} />
+            <AuthButtons isLoggedIn={isLoggedIn} />
           </ul>
         </div>
       )}

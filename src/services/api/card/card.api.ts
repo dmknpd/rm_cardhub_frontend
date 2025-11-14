@@ -1,0 +1,70 @@
+import { baseApi } from "../api";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
+import type { Card, CardFullInfo } from "../../../types/card/card.type";
+import type { EditCardFormData } from "../../validation/card/edit-card.schema";
+import type { CreateCardFormData } from "../../validation/card/create-card.schema";
+
+interface GetCardsParams {
+  page?: number;
+  limit?: number;
+}
+
+const cardApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getCardsPaginated: builder.query<
+      ApiResponseWithPagination<Card[]>,
+      GetCardsParams
+    >({
+      query: ({ page = 1, limit = 20 }) => ({
+        url: "/cards",
+        method: "GET",
+        params: { page, limit },
+      }),
+      providesTags: ["Card"],
+    }),
+    getCardById: builder.query<ApiResponse<CardFullInfo>, number>({
+      query: (id) => ({
+        url: `/cards/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["Card"],
+    }),
+    createCard: builder.mutation<ApiResponse<Card>, CreateCardFormData>({
+      query: (data) => ({
+        url: "/cards",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Card"],
+    }),
+    updateCard: builder.mutation<
+      ApiResponse<Card>,
+      { id: number; data: EditCardFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/cards/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Card"],
+    }),
+    deleteCard: builder.mutation<ApiResponse<Card>, number>({
+      query: (id) => ({
+        url: `/cards/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Card"],
+    }),
+  }),
+});
+
+export const {
+  useGetCardsPaginatedQuery,
+  useGetCardByIdQuery,
+  useCreateCardMutation,
+  useUpdateCardMutation,
+  useDeleteCardMutation,
+} = cardApi;
