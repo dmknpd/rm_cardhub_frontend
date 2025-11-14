@@ -1,0 +1,50 @@
+import type { Location } from "../../../../types/card/card.type";
+import { Pagination } from "../../../molecules/Pagination";
+
+import { Table } from "../../Table";
+import { EditLocationModal } from "./EditLocationModal";
+
+interface LocationTable {
+  locations: Location[];
+  isAdmin: boolean;
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+}
+
+export const LocationTable = ({
+  locations,
+  isAdmin,
+  currentPage,
+  totalPages,
+  onPageChange,
+}: LocationTable) => {
+  return (
+    <div className="flex flex-col gap-4">
+      <Table columns={["Id", "Name", "Type", "Dimension"]} isAdmin={isAdmin}>
+        {locations.map((location) => (
+          <tr
+            key={location.id}
+            className="hover:bg-turquoise-500/10 transition-colors duration-200"
+          >
+            <td>{location.id}</td>
+            <td>{location.name}</td>
+            <td>{location.type}</td>
+            <td>{location.dimension}</td>
+            <td>
+              <EditLocationModal location={location} />
+            </td>
+          </tr>
+        ))}
+      </Table>
+
+      <div className="flex justify-center mt-2">
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={onPageChange}
+        />
+      </div>
+    </div>
+  );
+};
