@@ -14,6 +14,7 @@ import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
+import toast from "react-hot-toast";
 
 export const LoginForm = () => {
   const navigate = useNavigate();
@@ -39,6 +40,7 @@ export const LoginForm = () => {
 
         navigate("/");
       }
+      toast.success("Logged in successfully!");
     } catch (error) {
       handleApiFormError<LoginFormData>(error, setError);
     }

@@ -14,6 +14,7 @@ import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
+import toast from "react-hot-toast";
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
@@ -39,6 +40,7 @@ export const RegisterForm = () => {
 
         navigate("/");
       }
+      toast.success("Account created successfully!");
     } catch (error) {
       handleApiFormError<RegisterFormData>(error, setError);
     }

@@ -5,6 +5,7 @@ import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import { useState } from "react";
 import type { Card } from "../../../types/card/card.type";
+import toast from "react-hot-toast";
 
 interface DeleteCardActionProps {
   card: Card;
@@ -24,6 +25,7 @@ export const DeleteCardAction = ({
       await deleteCard(card.id).unwrap();
 
       navigate(`/cards`);
+      toast.success("Card deleted successfully!");
     } catch (error) {
       if (typeof error === "object" && error && "data" in error) {
         const err = error as { data?: { message?: string } };

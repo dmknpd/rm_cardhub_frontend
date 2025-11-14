@@ -17,6 +17,7 @@ import {
   type CreateCardFormData,
 } from "../../../services/validation/card/create-card.schema";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export const CreateCardForm = () => {
   const navigate = useNavigate();
@@ -38,6 +39,7 @@ export const CreateCardForm = () => {
       if (data) {
         navigate(`/cards/${data.id}`);
       }
+      toast.success("Card created successfully!");
     } catch (error) {
       handleApiFormError<CreateCardFormData>(error, setError);
     }
