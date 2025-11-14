@@ -9,3 +9,5 @@ export interface User {
 }
 
 export type UserRole = "user" | "admin";
+
+export const UserRoleEnum: UserRole[] = ["user", "admin"];
