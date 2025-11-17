@@ -3,10 +3,9 @@ import type {
   ApiResponseWithPagination,
 } from "../../../../types/ApiResponse.type";
 import type { Location } from "../../../../types/card/card.type";
-import type { CreateLocationFormData } from "../../../validation/card/location/create-location.schema";
-import type { EditLocationFormData } from "../../../validation/card/location/edit-location.schema";
+import type { LocationFormData } from "../../../validation/card/location/location.schema";
 import { baseApi } from "../../api";
-import type { GetPaginatedParams } from "../card.api";
+import type { GetPaginatedParams } from "../../../../types/pagination.type";
 
 const locationApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -21,10 +20,7 @@ const locationApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Location"],
     }),
-    createLocation: builder.mutation<
-      ApiResponse<Location>,
-      CreateLocationFormData
-    >({
+    createLocation: builder.mutation<ApiResponse<Location>, LocationFormData>({
       query: (data) => ({
         url: "/locations",
         method: "POST",
@@ -34,7 +30,7 @@ const locationApi = baseApi.injectEndpoints({
     }),
     updateLocation: builder.mutation<
       ApiResponse<Location>,
-      { id: number; data: EditLocationFormData }
+      { id: number; data: LocationFormData }
     >({
       query: ({ id, data }) => ({
         url: `/locations/${id}`,

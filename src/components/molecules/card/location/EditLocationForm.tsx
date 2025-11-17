@@ -1,38 +1,34 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import toast from "react-hot-toast";
-import type { Location } from "../../../../types/card/card.type";
-import {
-  editLocationSchema,
-  type EditLocationFormData,
-} from "../../../../services/validation/card/location/edit-location.schema";
-import { useUpdateLocationMutation } from "../../../../services/api/card/location/location.api";
-import { isNothingChanged } from "../../../../utils/isNothingChanged";
 import { handleApiFormError } from "../../../../utils/handleApiFormError";
-import { FormContainer } from "../../FormContainer";
-import { FormField } from "../../FormField";
-import { Button } from "../../../atoms/Button";
-import { ErrorMessage } from "../../../atoms/ErrorMessage";
+import type { Location } from "../../../../types/card/card.type";
+import { isNothingChanged } from "../../../../utils/isNothingChanged";
+import {
+  locationSchema,
+  type LocationFormData,
+} from "../../../../services/validation/card/location/location.schema";
+import { useUpdateLocationMutation } from "../../../../services/api/card/location/location.api";
+import { LocationForm } from "./LocationForm";
+import type { CloseModalProp } from "../../Modal";
 
-interface EditLocationFormProps {
+interface EditLocationFormProps extends CloseModalProp {
   location: Location;
-  closeModal: () => void;
 }
 
 export const EditLocationForm = ({
   location,
   closeModal,
 }: EditLocationFormProps) => {
-  const [updateLocation, { isLoading }] = useUpdateLocationMutation();
+  const [updateEpisode, { isLoading }] = useUpdateLocationMutation();
 
   const {
     register,
     handleSubmit,
-    setError,
     formState: { errors },
-  } = useForm<EditLocationFormData>({
-    resolver: zodResolver(editLocationSchema),
+    setError,
+  } = useForm<LocationFormData>({
+    resolver: zodResolver(locationSchema),
     defaultValues: {
       name: location.name,
       type: location.type,
@@ -40,7 +36,7 @@ export const EditLocationForm = ({
     },
   });
 
-  const onSubmit = async (editLocationData: EditLocationFormData) => {
+  const onSubmit = async (editLocationData: LocationFormData) => {
     const nothingChanged = isNothingChanged(location, editLocationData);
 
     if (nothingChanged) {
@@ -49,48 +45,28 @@ export const EditLocationForm = ({
     }
 
     try {
-      await updateLocation({
+      const { data } = await updateEpisode({
         id: location.id,
         data: editLocationData,
       }).unwrap();
 
-      closeModal();
-      toast.success(`Location "${location.name}" updated successfully!`);
+      if (data) {
+        closeModal();
+        toast.success(`Location "${data.name}" updated successfully!`);
+      }
     } catch (error) {
-      handleApiFormError<EditLocationFormData>(error, setError);
+      handleApiFormError(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Edit Location" isLoading={isLoading}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <FormField
-          label="Name"
-          type="text"
-          error={errors.name}
-          {...register("name")}
-        />
-
-        <FormField
-          label="Type"
-          type="text"
-          error={errors.type}
-          {...register("type")}
-        />
-
-        <FormField
-          label="Dimension"
-          type="text"
-          error={errors.dimension}
-          {...register("dimension")}
-        />
-
-        {errors.root && <ErrorMessage message={errors.root.message} />}
-
-        <div>
-          <Button disabled={isLoading}>Edit</Button>
-        </div>
-      </form>
-    </FormContainer>
+    <LocationForm
+      register={register}
+      errors={errors}
+      isLoading={isLoading}
+      title="Edit Episode"
+      buttonText="Edit"
+      onSubmit={handleSubmit(onSubmit)}
+    />
   );
 };

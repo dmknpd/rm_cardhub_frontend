@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createLocationSchema = z.object({
+export const locationSchema = z.object({
   name: z
     .string()
     .min(1, { message: "Name must be at least 3 characters" })
@@ -17,4 +17,4 @@ export const createLocationSchema = z.object({
     .optional(),
 });
 
-export type CreateLocationFormData = z.infer<typeof createLocationSchema>;
+export type LocationFormData = z.infer<typeof locationSchema>;
