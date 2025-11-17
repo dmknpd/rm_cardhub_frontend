@@ -14,11 +14,11 @@ import { SelectField } from "../SelectField";
 import toast from "react-hot-toast";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
 import type { UserRole } from "../../../types/user/user.type";
+import type { CloseModalProp } from "../Modal";
 
-interface SetUserRoleFormProps {
+interface SetUserRoleFormProps extends CloseModalProp {
   userId: number;
   role: UserRole;
-  closeModal: () => void;
 }
 
 export const SetUserRoleForm = ({

@@ -6,10 +6,10 @@ import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
 import type { Episode } from "../../../../types/card/card.type";
 import { useDeleteEpisodeMutation } from "../../../../services/api/card/episode/episode.api";
+import type { CloseModalProp } from "../../Modal";
 
-interface DeleteEpisodeActionProps {
+interface DeleteEpisodeActionProps extends CloseModalProp {
   episode: Episode;
-  closeModal: () => void;
 }
 
 export const DeleteEpisodeAction = ({

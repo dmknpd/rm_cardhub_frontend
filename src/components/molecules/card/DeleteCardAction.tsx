@@ -6,10 +6,10 @@ import { ErrorMessage } from "../../atoms/ErrorMessage";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import type { Card } from "../../../types/card/card.type";
+import type { CloseModalProp } from "../Modal";
 
-interface DeleteCardActionProps {
+interface DeleteCardActionProps extends CloseModalProp {
   card: Card;
-  closeModal: () => void;
 }
 
 export const DeleteCardAction = ({

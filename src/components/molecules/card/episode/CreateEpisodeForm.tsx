@@ -8,12 +8,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { handleApiFormError } from "../../../../utils/handleApiFormError";
 import { EpisodeForm } from "./EpisodeForm";
+import type { CloseModalProp } from "../../Modal";
 
-interface CreateEpisodeFormProps {
-  closeModal: () => void;
-}
-
-export const CreateEpisodeForm = ({ closeModal }: CreateEpisodeFormProps) => {
+export const CreateEpisodeForm = ({ closeModal }: CloseModalProp) => {
   const [createEpisode, { isLoading }] = useCreateEpisodeMutation();
 
   const {

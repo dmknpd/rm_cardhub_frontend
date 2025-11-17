@@ -5,10 +5,10 @@ import { FormContainer } from "../../FormContainer";
 import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
 import type { Location } from "../../../../types/card/card.type";
+import type { CloseModalProp } from "../../Modal";
 
-interface DeleteLocationActionProps {
+interface DeleteLocationActionProps extends CloseModalProp {
   location: Location;
-  closeModal: () => void;
 }
 
 export const DeleteLocationAction = ({

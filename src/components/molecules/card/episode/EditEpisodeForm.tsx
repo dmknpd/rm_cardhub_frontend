@@ -10,10 +10,10 @@ import {
   type EpisodeFormData,
 } from "../../../../services/validation/card/episode/episode.schema";
 import { isNothingChanged } from "../../../../utils/isNothingChanged";
+import type { CloseModalProp } from "../../Modal";
 
-interface EditEpisodeFormProps {
+interface EditEpisodeFormProps extends CloseModalProp {
   episode: Episode;
-  closeModal: () => void;
 }
 
 export const EditEpisodeForm = ({

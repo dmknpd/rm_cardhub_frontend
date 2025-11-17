@@ -19,10 +19,10 @@ import { useUpdateCardMutation } from "../../../services/api/card/card.api";
 import { SelectField } from "../SelectField";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
 import toast from "react-hot-toast";
+import type { CloseModalProp } from "../Modal";
 
-interface EditCardFormProps {
+interface EditCardFormProps extends CloseModalProp {
   card: Card;
-  closeModal: () => void;
 }
 
 export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {

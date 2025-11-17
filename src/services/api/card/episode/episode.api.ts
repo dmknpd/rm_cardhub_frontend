@@ -5,7 +5,7 @@ import type {
 import type { Episode } from "../../../../types/card/card.type";
 import type { EpisodeFormData } from "../../../validation/card/episode/episode.schema";
 import { baseApi } from "../../api";
-import type { GetPaginatedParams } from "../card.api";
+import type { GetPaginatedParams } from "../../../../types/pagination.type";
 
 const episodeApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

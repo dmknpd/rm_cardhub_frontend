@@ -8,8 +8,11 @@ interface ModalProps extends ChildrenProps {
   className?: string;
 }
 
-export interface ModalRef {
+export interface ModalRef extends CloseModalProp {
   openModal: () => void;
+}
+
+export interface CloseModalProp {
   closeModal: () => void;
 }
 

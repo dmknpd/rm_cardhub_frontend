@@ -14,10 +14,10 @@ import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
+import type { CloseModalProp } from "../Modal";
 
-interface EditUserFormProps {
+interface EditUserFormProps extends CloseModalProp {
   user: User;
-  closeModal: () => void;
 }
 
 export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
