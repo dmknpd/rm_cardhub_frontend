@@ -1,12 +1,27 @@
 import { baseApi } from "../api";
-import type { ApiResponse } from "../../../types/ApiResponse.type";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
 import type { EditUserFormData } from "../../validation/user/edit-user.schema";
 import type { User } from "../../../types/user/user.type";
 import type { SetUserRatingFormData } from "../../validation/user/set-user-rating,schema";
 import type { SetUserRoleFormData } from "../../validation/user/set-user-role.schema";
+import type { GetPaginatedParams } from "../../../types/pagination.type";
 
 const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getUsersPaginated: builder.query<
+      ApiResponseWithPagination<User[]>,
+      GetPaginatedParams
+    >({
+      query: ({ page = 1, limit = 20 }) => ({
+        url: "/users",
+        method: "GET",
+        params: { page, limit },
+      }),
+      providesTags: ["User"],
+    }),
     getUser: builder.query<ApiResponse<User>, number>({
       query: (id) => ({
         url: `/users/${id}`,
@@ -61,6 +76,7 @@ const userApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useGetUsersPaginatedQuery,
   useGetUserQuery,
   useUpdateUserMutation,
   useSetUserRatingMutation,

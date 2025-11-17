@@ -3,9 +3,15 @@ import type { ChildrenProps } from "../../types/ChildrenProps.types";
 interface TableProps extends ChildrenProps {
   columns: string[];
   isAdmin: boolean;
+  withActions?: boolean;
 }
 
-export const Table = ({ columns, children, isAdmin }: TableProps) => {
+export const Table = ({
+  columns,
+  children,
+  withActions,
+  isAdmin,
+}: TableProps) => {
   return (
     <div className="overflow-x-auto">
       <table className="table">
@@ -14,7 +20,7 @@ export const Table = ({ columns, children, isAdmin }: TableProps) => {
             {columns.map((col) => (
               <th key={col}>{col}</th>
             ))}
-            {isAdmin && (
+            {withActions && isAdmin && (
               <>
                 <th>Edit</th>
                 <th>Delete</th>

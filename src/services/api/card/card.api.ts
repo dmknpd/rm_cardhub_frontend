@@ -6,11 +6,7 @@ import type {
 import type { Card, CardFullInfo } from "../../../types/card/card.type";
 import type { EditCardFormData } from "../../validation/card/edit-card.schema";
 import type { CreateCardFormData } from "../../validation/card/create-card.schema";
-
-export interface GetPaginatedParams {
-  page?: number;
-  limit?: number;
-}
+import type { GetPaginatedParams } from "../../../types/pagination.type";
 
 const cardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

@@ -1,16 +1,13 @@
 import type { Episode } from "../../../../types/card/card.type";
+import type { BaseTable } from "../../../../types/Table.type";
 import { Pagination } from "../../../molecules/Pagination";
 
 import { Table } from "../../Table";
 import { DeleteEpisodeModal } from "./DeleteEpisodeModal";
 import { EditEpisodeModal } from "./EditEpisodeModal";
 
-interface EpisodeTable {
+interface EpisodeTable extends BaseTable {
   episodes: Episode[];
-  isAdmin: boolean;
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
 }
 
 export const EpisodeTable = ({
@@ -22,7 +19,11 @@ export const EpisodeTable = ({
 }: EpisodeTable) => {
   return (
     <div className="flex flex-col gap-4">
-      <Table columns={["Id", "Name", "Episode", "Air Date"]} isAdmin={isAdmin}>
+      <Table
+        columns={["Id", "Name", "Episode", "Air Date"]}
+        isAdmin={isAdmin}
+        withActions
+      >
         {episodes.map((episode) => (
           <tr
             key={episode.id}
@@ -33,12 +34,16 @@ export const EpisodeTable = ({
             <td>{episode.episode}</td>
             <td>{new Date(episode.air_date).toLocaleDateString()}</td>
 
-            <td>
-              <EditEpisodeModal episode={episode} />
-            </td>
-            <td>
-              <DeleteEpisodeModal episode={episode} />
-            </td>
+            {isAdmin && (
+              <>
+                <td>
+                  <EditEpisodeModal episode={episode} />
+                </td>
+                <td>
+                  <DeleteEpisodeModal episode={episode} />
+                </td>
+              </>
+            )}
           </tr>
         ))}
       </Table>

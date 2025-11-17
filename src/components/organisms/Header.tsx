@@ -14,6 +14,7 @@ export const Header = () => {
     { name: "Cards", to: "/cards" },
     { name: "Locations", to: "/locations" },
     { name: "Episodes", to: "/episodes" },
+    { name: "Users", to: "/users" },
     { name: login, to: "/profile" },
   ];
 

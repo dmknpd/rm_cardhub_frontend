@@ -9,6 +9,7 @@ import { AppToaster } from "./components/atoms/Toaster";
 import { NotFoundPage } from "./components/templates/NotFoundPage";
 import { LocationTablePage } from "./components/pages/card/location/LocationTablePage";
 import { EpisodeTablePage } from "./components/pages/card/episode/EpisodeTablePage";
+import { UserTablePage } from "./components/pages/user/UserTablePage";
 
 function App() {
   useInitAuth();
@@ -22,6 +23,7 @@ function App() {
           {/* --- User --- */}
           <Route path="/profile" element={<UserPage />} />
           <Route path="/users/:id" element={<UserPage />} />
+          <Route path="/users" element={<UserTablePage />} />
 
           {/* --- Card --- */}
           <Route path="/cards/:id" element={<CardPage />} />

@@ -24,7 +24,7 @@ export const LocationTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Cards" />;
+    return <NotFoundPage entity="Location" />;
   }
 
   const locations = data.data;

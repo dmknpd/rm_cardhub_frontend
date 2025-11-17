@@ -24,7 +24,7 @@ export const EpisodeTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Cards" />;
+    return <NotFoundPage entity="Episode" />;
   }
 
   const episodes = data.data;

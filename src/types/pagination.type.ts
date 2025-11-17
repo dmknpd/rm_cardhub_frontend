@@ -4,3 +4,8 @@ export interface Pagination {
   totalPages: number;
   limit: number;
 }
+
+export interface GetPaginatedParams {
+  page?: number;
+  limit?: number;
+}
