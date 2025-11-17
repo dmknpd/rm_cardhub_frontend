@@ -41,11 +41,7 @@ export const EditLocationForm = ({
   });
 
   const onSubmit = async (editLocationData: EditLocationFormData) => {
-    const nothingChanged = isNothingChanged(location, editLocationData, [
-      "name",
-      "type",
-      "dimension",
-    ]);
+    const nothingChanged = isNothingChanged(location, editLocationData);
 
     if (nothingChanged) {
       closeModal();

@@ -37,10 +37,7 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
   });
 
   const onSubmit = async (editUserData: EditUserFormData) => {
-    const nothingChanged = isNothingChanged(user, editUserData, [
-      "login",
-      "email",
-    ]);
+    const nothingChanged = isNothingChanged(user, editUserData);
 
     if (nothingChanged) {
       closeModal();

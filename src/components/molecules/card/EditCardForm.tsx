@@ -44,12 +44,7 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
   });
 
   const onSubmit = async (editCardData: EditCardFormData) => {
-    const nothingChanged = isNothingChanged(card, editCardData, [
-      "name",
-      "rarity",
-      "character_type",
-      "image",
-    ]);
+    const nothingChanged = isNothingChanged(card, editCardData);
 
     if (nothingChanged) {
       closeModal();

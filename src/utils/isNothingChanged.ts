@@ -1,7 +1,9 @@
 export const isNothingChanged = <T extends object>(
   original: T,
-  current: Partial<T>,
-  fields: (keyof T)[]
+  current: Partial<T>
 ): boolean => {
-  return fields.every((field) => original[field] === current[field]);
+  return Object.keys(current).every((key) => {
+    const k = key as keyof T;
+    return original[k] === current[k];
+  });
 };
