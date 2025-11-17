@@ -64,7 +64,7 @@ export const EditLocationForm = ({
       register={register}
       errors={errors}
       isLoading={isLoading}
-      title="Edit Episode"
+      title="Edit Location"
       buttonText="Edit"
       onSubmit={handleSubmit(onSubmit)}
     />

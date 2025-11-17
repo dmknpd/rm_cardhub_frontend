@@ -4,8 +4,7 @@ import type {
   ApiResponseWithPagination,
 } from "../../../types/ApiResponse.type";
 import type { Card, CardFullInfo } from "../../../types/card/card.type";
-import type { EditCardFormData } from "../../validation/card/edit-card.schema";
-import type { CreateCardFormData } from "../../validation/card/create-card.schema";
+import type { CardFormData } from "../../validation/card/card.schema";
 import type { GetPaginatedParams } from "../../../types/pagination.type";
 
 const cardApi = baseApi.injectEndpoints({
@@ -28,7 +27,7 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
-    createCard: builder.mutation<ApiResponse<Card>, CreateCardFormData>({
+    createCard: builder.mutation<ApiResponse<Card>, CardFormData>({
       query: (data) => ({
         url: "/cards",
         method: "POST",
@@ -38,7 +37,7 @@ const cardApi = baseApi.injectEndpoints({
     }),
     updateCard: builder.mutation<
       ApiResponse<Card>,
-      { id: number; data: EditCardFormData }
+      { id: number; data: CardFormData }
     >({
       query: ({ id, data }) => ({
         url: `/cards/${id}`,

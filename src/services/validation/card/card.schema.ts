@@ -4,7 +4,7 @@ import {
   CharacterTypeEnum,
 } from "../../../types/card/card.type";
 
-export const createCardSchema = z.object({
+export const cardSchema = z.object({
   name: z
     .string()
     .min(3, { message: "Name must be at least 3 characters" })
@@ -17,4 +17,4 @@ export const createCardSchema = z.object({
     .or(z.literal("").transform(() => null)),
 });
 
-export type CreateCardFormData = z.infer<typeof createCardSchema>;
+export type CardFormData = z.infer<typeof cardSchema>;

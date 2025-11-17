@@ -1,25 +1,16 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import { FormField } from "../FormField";
-import { handleApiFormError } from "../../../utils/handleApiFormError";
-import { Button } from "../../atoms/Button";
-import { FormContainer } from "../FormContainer";
-import { ErrorMessage } from "../../atoms/ErrorMessage";
-import {
-  CardRarityEnum,
-  CharacterTypeEnum,
-  type Card,
-} from "../../../types/card/card.type";
-import {
-  editCardSchema,
-  type EditCardFormData,
-} from "../../../services/validation/card/edit-card.schema";
-import { useUpdateCardMutation } from "../../../services/api/card/card.api";
-import { SelectField } from "../SelectField";
-import { isNothingChanged } from "../../../utils/isNothingChanged";
 import toast from "react-hot-toast";
+import { handleApiFormError } from "../../../utils/handleApiFormError";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
 import type { CloseModalProp } from "../Modal";
+import type { Card } from "../../../types/card/card.type";
+import { useUpdateCardMutation } from "../../../services/api/card/card.api";
+import {
+  cardSchema,
+  type CardFormData,
+} from "../../../services/validation/card/card.schema";
+import { CardForm } from "./CardForm";
 
 interface EditCardFormProps extends CloseModalProp {
   card: Card;
@@ -31,10 +22,10 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
   const {
     register,
     handleSubmit,
-    setError,
     formState: { errors },
-  } = useForm<EditCardFormData>({
-    resolver: zodResolver(editCardSchema),
+    setError,
+  } = useForm<CardFormData>({
+    resolver: zodResolver(cardSchema),
     defaultValues: {
       name: card.name,
       rarity: card.rarity,
@@ -43,7 +34,7 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
     },
   });
 
-  const onSubmit = async (editCardData: EditCardFormData) => {
+  const onSubmit = async (editCardData: CardFormData) => {
     const nothingChanged = isNothingChanged(card, editCardData);
 
     if (nothingChanged) {
@@ -52,53 +43,28 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
     }
 
     try {
-      await updateCard({
+      const { data } = await updateCard({
         id: card.id,
         data: editCardData,
       }).unwrap();
 
-      closeModal();
-      toast.success(`Card "${card.name}" updated successfully!`);
+      if (data) {
+        closeModal();
+        toast.success(`Card "${data.name}" updated successfully!`);
+      }
     } catch (error) {
-      handleApiFormError<EditCardFormData>(error, setError);
+      handleApiFormError(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Edit Card" isLoading={isLoading}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <FormField
-          label="Name"
-          type="text"
-          error={errors.name}
-          {...register("name")}
-        />
-
-        <FormField
-          label="image"
-          type="text"
-          error={errors.image}
-          {...register("image")}
-        />
-
-        <SelectField
-          label="Rarity"
-          options={CardRarityEnum}
-          {...register("rarity")}
-        />
-
-        <SelectField
-          label="Character Type"
-          options={CharacterTypeEnum}
-          {...register("character_type")}
-        />
-
-        {errors.root && <ErrorMessage message={errors.root.message} />}
-
-        <div>
-          <Button disabled={isLoading}>Edit</Button>
-        </div>
-      </form>
-    </FormContainer>
+    <CardForm
+      register={register}
+      errors={errors}
+      isLoading={isLoading}
+      title="Edit Card"
+      buttonText="Edit"
+      onSubmit={handleSubmit(onSubmit)}
+    />
   );
 };
