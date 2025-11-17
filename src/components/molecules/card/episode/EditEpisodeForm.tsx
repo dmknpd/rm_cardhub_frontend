@@ -32,7 +32,7 @@ export const EditEpisodeForm = ({
     defaultValues: {
       name: episode.name,
       episode: episode.episode,
-      air_date: episode.air_date,
+      air_date: episode.air_date.split("T")[0],
     },
   });
 

@@ -26,7 +26,7 @@ export interface Episode {
   id: number;
   name: string;
   episode: string;
-  air_date: Date;
+  air_date: string;
   created_at: Date;
 }
 
