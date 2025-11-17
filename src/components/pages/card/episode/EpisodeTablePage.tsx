@@ -6,6 +6,7 @@ import { SectionHeader } from "../../../atoms/SectionHeader";
 import { useAuth } from "../../../../hooks/auth/useAuth";
 import { useGetEpisodesPaginatedQuery } from "../../../../services/api/card/episode/episode.api";
 import { EpisodeTable } from "../../../organisms/card/episode/EpisodeTable";
+import { CreateEpisodeModal } from "../../../organisms/card/episode/CreateEpisodeModal";
 
 export const EpisodeTablePage = () => {
   const { isAdmin } = useAuth();
@@ -32,7 +33,7 @@ export const EpisodeTablePage = () => {
   return (
     <Layout>
       <SectionHeader title="All Episodes">
-        {/* {isAdmin && <CreateLocationModal />} */}
+        {isAdmin && <CreateEpisodeModal />}
       </SectionHeader>
       <EpisodeTable
         episodes={episodes}

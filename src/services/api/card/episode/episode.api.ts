@@ -3,8 +3,7 @@ import type {
   ApiResponseWithPagination,
 } from "../../../../types/ApiResponse.type";
 import type { Episode } from "../../../../types/card/card.type";
-import type { CreateEpisodeFormData } from "../../../validation/card/episode/create-episode.schema";
-import type { EditEpisodeFormData } from "../../../validation/card/episode/edit-episode.schema";
+import type { EpisodeFormData } from "../../../validation/card/episode/episode.schema";
 import { baseApi } from "../../api";
 import type { GetPaginatedParams } from "../card.api";
 
@@ -21,10 +20,7 @@ const episodeApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Episode"],
     }),
-    createEpisode: builder.mutation<
-      ApiResponse<Episode>,
-      CreateEpisodeFormData
-    >({
+    createEpisode: builder.mutation<ApiResponse<Episode>, EpisodeFormData>({
       query: (data) => ({
         url: "/episodes",
         method: "POST",
@@ -34,7 +30,7 @@ const episodeApi = baseApi.injectEndpoints({
     }),
     updateEpisode: builder.mutation<
       ApiResponse<Episode>,
-      { id: number; data: EditEpisodeFormData }
+      { id: number; data: EpisodeFormData }
     >({
       query: ({ id, data }) => ({
         url: `/episodes/${id}`,

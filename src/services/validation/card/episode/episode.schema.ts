@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createEpisodeSchema = z.object({
+export const episodeSchema = z.object({
   name: z.string().max(255, { message: "Name must be at most 255 characters" }),
   episode: z
     .string()
@@ -11,4 +11,4 @@ export const createEpisodeSchema = z.object({
   air_date: z.date({ message: "Air date must be a valid date" }),
 });
 
-export type CreateEpisodeFormData = z.infer<typeof createEpisodeSchema>;
+export type EpisodeFormData = z.infer<typeof episodeSchema>;

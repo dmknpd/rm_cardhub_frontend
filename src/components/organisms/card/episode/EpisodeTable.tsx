@@ -2,6 +2,7 @@ import type { Episode } from "../../../../types/card/card.type";
 import { Pagination } from "../../../molecules/Pagination";
 
 import { Table } from "../../Table";
+import { EditEpisodeModal } from "./EditEpisodeModal";
 
 interface EpisodeTable {
   episodes: Episode[];
@@ -31,10 +32,10 @@ export const EpisodeTable = ({
             <td>{episode.episode}</td>
             <td>{new Date(episode.air_date).toLocaleDateString()}</td>
 
-            {/* <td>
-              <EditLocationModal location={location} />
-            </td>
             <td>
+              <EditEpisodeModal episode={episode} />
+            </td>
+            {/* <td>
               <DeleteLocationModal location={location} />
             </td> */}
           </tr>
