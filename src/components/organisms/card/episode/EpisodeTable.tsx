@@ -2,6 +2,7 @@ import type { Episode } from "../../../../types/card/card.type";
 import { Pagination } from "../../../molecules/Pagination";
 
 import { Table } from "../../Table";
+import { DeleteEpisodeModal } from "./DeleteEpisodeModal";
 import { EditEpisodeModal } from "./EditEpisodeModal";
 
 interface EpisodeTable {
@@ -35,9 +36,9 @@ export const EpisodeTable = ({
             <td>
               <EditEpisodeModal episode={episode} />
             </td>
-            {/* <td>
-              <DeleteLocationModal location={location} />
-            </td> */}
+            <td>
+              <DeleteEpisodeModal episode={episode} />
+            </td>
           </tr>
         ))}
       </Table>

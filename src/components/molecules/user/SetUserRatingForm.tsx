@@ -40,7 +40,7 @@ export const SetUserRatingForm = ({
   });
 
   const onSubmit = async (ratingData: SetUserRatingFormData) => {
-    const nothingChanged = isNothingChanged({ rating }, ratingData, ["rating"]);
+    const nothingChanged = isNothingChanged({ rating }, ratingData);
 
     if (nothingChanged) {
       closeModal();

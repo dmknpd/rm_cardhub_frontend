@@ -41,7 +41,7 @@ export const SetUserRoleForm = ({
   });
 
   const onSubmit = async (roleData: SetUserRoleFormData) => {
-    const nothingChanged = isNothingChanged({ role }, roleData, ["role"]);
+    const nothingChanged = isNothingChanged({ role }, roleData);
 
     if (nothingChanged) {
       closeModal();

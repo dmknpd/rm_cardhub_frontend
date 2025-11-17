@@ -16,7 +16,7 @@ const episodeApi = baseApi.injectEndpoints({
       query: ({ page = 1, limit = 20 }) => ({
         url: "/episodes",
         method: "GET",
-        params: { page, limit, orderBy: "created_at" },
+        params: { page, limit },
       }),
       providesTags: ["Episode"],
     }),
