@@ -1,12 +1,12 @@
 import { useRef } from "react";
 
 import { Modal, type ModalRef } from "../molecules/Modal";
+import type { ButtonVariant } from "../atoms/Button";
 
-interface ActionModalProps<T> {
+export interface ActionModalProps<T> extends ButtonVariant {
   title: string | React.ReactNode;
   ActionComponent: React.ComponentType<T & { closeModal: () => void }>;
   actionProps?: Partial<T>;
-  variant?: "accent" | "header" | "danger" | "neutral";
   className?: string;
 }
 

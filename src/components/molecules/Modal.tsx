@@ -1,10 +1,9 @@
 import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
-import { Button } from "../atoms/Button";
+import { Button, type ButtonVariant } from "../atoms/Button";
 
-interface ModalProps extends ChildrenProps {
+interface ModalProps extends ChildrenProps, ButtonVariant {
   title?: string | ReactNode;
-  variant?: "accent" | "header" | "danger" | "neutral";
   className?: string;
 }
 
