@@ -14,6 +14,7 @@ import {
 } from "../../../services/validation/card/set-card-location.schema";
 import type { Location } from "../../../types/card/card.type";
 import { LocationAutocomplete } from "./location/LocationAutoComplete";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
 
 interface SetCardLocationFormProps extends CloseModalProp {
   cardId: number;
@@ -28,7 +29,7 @@ export const SetCardLocationForm = ({
   const [setCardLocation, { isLoading }] = useSetCardLocationMutation();
 
   const {
-    register,
+    control,
     handleSubmit,
     setError,
     formState: { errors },
@@ -38,20 +39,22 @@ export const SetCardLocationForm = ({
   });
 
   const onSubmit = async (cardLocationData: SetCardLocationFormData) => {
-    console.log(cardLocationData);
-    // const nothingChanged = isNothingChanged({ location.id }, cardLocationData);
+    const nothingChanged = isNothingChanged(
+      { locationId: location?.id },
+      cardLocationData
+    );
 
-    // if (nothingChanged) {
-    //   closeModal();
-    //   return;
-    // }
+    if (nothingChanged) {
+      closeModal();
+      return;
+    }
 
     try {
-      const { data } = await setCardLocation({
+      await setCardLocation({
         id: cardId,
-        locationId: cardLocationData.locationId,
+        data: cardLocationData,
       }).unwrap();
-      console.log(data);
+
       closeModal();
       toast.success("Card Location updated successfully!");
     } catch (error) {
@@ -63,8 +66,9 @@ export const SetCardLocationForm = ({
     <FormContainer title="Set Card Location" isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <LocationAutocomplete
-          error={errors.locationId}
-          {...register("locationId", { valueAsNumber: true })}
+          control={control}
+          name="locationId"
+          initialLocation={location}
         />
 
         {errors.root && <ErrorMessage message={errors.root.message} />}

@@ -3,31 +3,25 @@ import { useState, useRef, useEffect } from "react";
 import type { FieldError } from "react-hook-form";
 import { Loader } from "../atoms/Loader";
 
-interface AutocompleteProps {
-  options: string[];
+interface AutocompleteProps<T> {
+  options: T[];
   label: string;
   error?: FieldError;
-  required?: boolean;
-  className?: string;
-  onSelect?: (value: string) => void;
-  onInputChange: (value: string) => void;
   value?: string;
+  onChange: (value: string) => void;
+  onSelect: (value: T) => void;
   isLoading?: boolean;
 }
 
-export const Autocomplete = ({
+export const Autocomplete = <T extends { name: string }>({
   options,
   label,
   error,
-  required,
-  className,
-  onSelect,
-  onInputChange,
   value,
+  onChange,
+  onSelect,
   isLoading,
-  ...props
-}: AutocompleteProps) => {
-  const [query, setQuery] = useState(value);
+}: AutocompleteProps<T>) => {
   const [isOpen, setIsOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -47,16 +41,15 @@ export const Autocomplete = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleSelect = (option: string) => {
-    setQuery(option);
-    onSelect?.(option);
-    setIsOpen(false);
+  const handleInputChange = (val: string) => {
+    onChange(val);
+    setIsOpen(true);
   };
 
-  const handleOnChange = (value: string) => {
-    setQuery(value);
-    onInputChange(value);
-    setIsOpen(true);
+  const handleSelect = (option: T) => {
+    onSelect(option);
+    setIsOpen(false);
+    inputRef.current?.blur();
   };
 
   return (
@@ -66,45 +59,43 @@ export const Autocomplete = ({
 
         <input
           ref={inputRef}
-          {...props}
           type="text"
-          value={query}
+          value={value}
           placeholder={label}
-          required={required}
-          onChange={(e) => {
-            handleOnChange(e.target.value);
-          }}
+          onChange={(e) => handleInputChange(e.target.value)}
+          onClick={() => options.length > 0 && setIsOpen(true)}
           className={clsx(
             "input input-md w-full outline-0 border bg-gray-800 pr-10",
             error
               ? "border-red-500 focus:border-red-600"
-              : "focus:border-turquoise-500 focus:border-2",
-            className
+              : "focus:border-turquoise-500 focus:border-2"
           )}
         />
-
-        {/* Dropdown */}
-        {isOpen && options.length > 0 && (
-          <div
-            ref={dropdownRef}
-            className="relative top-full mt-1 w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50 max-h-30 overflow-auto"
-          >
-            {isLoading ? (
-              <Loader className="p-4" variant="button" />
-            ) : (
-              options.map((option, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => handleSelect(option)}
-                  className="px-4 py-2 cursor-pointer hover:bg-gray-700"
-                >
-                  {option}
-                </div>
-              ))
-            )}
-          </div>
-        )}
       </label>
+
+      {/* Dropdown */}
+      {isOpen && (options.length > 0 || isLoading) && (
+        <div
+          ref={dropdownRef}
+          className="relative top-full w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50 max-h-30 overflow-auto"
+        >
+          {isLoading ? (
+            <div className="p-4 flex justify-center">
+              <Loader variant="button" />
+            </div>
+          ) : (
+            options.map((option, idx) => (
+              <div
+                key={idx}
+                onClick={() => handleSelect(option)}
+                className="px-4 py-2 cursor-pointer hover:bg-gray-700"
+              >
+                {option.name}
+              </div>
+            ))
+          )}
+        </div>
+      )}
 
       {error && <p className="text-xs text-red-500">{error.message}</p>}
     </div>

@@ -6,6 +6,7 @@ import type {
 import type { Card, CardFullInfo } from "../../../types/card/card.type";
 import type { CardFormData } from "../../validation/card/card.schema";
 import type { GetPaginatedParams } from "../../../types/pagination.type";
+import type { SetCardLocationFormData } from "../../validation/card/set-card-location.schema";
 
 const cardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -56,12 +57,12 @@ const cardApi = baseApi.injectEndpoints({
     // SetLocation
     setCardLocation: builder.mutation<
       ApiResponse<Card>,
-      { id: number; locationId: number }
+      { id: number; data: SetCardLocationFormData }
     >({
-      query: ({ id, locationId }) => ({
+      query: ({ id, data }) => ({
         url: `/cards/${id}/location`,
         method: "POST",
-        body: locationId,
+        body: data,
       }),
       invalidatesTags: ["Card"],
     }),

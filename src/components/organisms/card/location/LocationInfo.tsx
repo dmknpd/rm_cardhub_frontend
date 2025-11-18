@@ -8,21 +8,29 @@ interface LocationInfoProps {
   location?: Location;
 }
 
-export const LocationInfo = ({ cardId, location }: LocationInfoProps) => (
-  <InfoContainer
-    title="Location"
-    actions={location && <SetCardLocationModal cardId={cardId} />}
-  >
-    {location ? (
-      <div className="space-y-4">
-        <InfoField label="Name" value={location.name} />
+export const LocationInfo = ({ cardId, location }: LocationInfoProps) => {
+  return (
+    <InfoContainer
+      title="Location"
+      actions={
+        location && <SetCardLocationModal cardId={cardId} location={location} />
+      }
+    >
+      {location ? (
+        <div className="space-y-4">
+          <InfoField label="Name" value={location.name} />
 
-        <InfoField label="Type" value={location.type} />
+          <InfoField label="Type" value={location.type} />
 
-        <InfoField label="Dimension" value={location.dimension} />
-      </div>
-    ) : (
-      <SetCardLocationModal variant="accent" cardId={cardId} />
-    )}
-  </InfoContainer>
-);
+          <InfoField label="Dimension" value={location.dimension} />
+        </div>
+      ) : (
+        <SetCardLocationModal
+          variant="accent"
+          cardId={cardId}
+          location={location}
+        />
+      )}
+    </InfoContainer>
+  );
+};

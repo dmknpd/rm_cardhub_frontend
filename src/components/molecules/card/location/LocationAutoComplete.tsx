@@ -1,45 +1,52 @@
 import { useState } from "react";
+import { useController, type Control } from "react-hook-form";
 import { Autocomplete } from "../../AutoComplete";
-import { type FieldError } from "react-hook-form";
 import { useGetLocationsPaginatedQuery } from "../../../../services/api/card/location/location.api";
+import { type Location } from "../../../../types/card/card.type";
+import { type SetCardLocationFormData } from "../../../../services/validation/card/set-card-location.schema";
 
 interface LocationAutocompleteProps {
-  error?: FieldError;
+  control: Control<SetCardLocationFormData>;
+  name: "locationId";
+  initialLocation?: Location;
 }
 
 export const LocationAutocomplete = ({
-  error,
-  ...props
+  control,
+  name,
+  initialLocation,
 }: LocationAutocompleteProps) => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [inputValue, setInputValue] = useState(initialLocation?.name || "");
+
+  const {
+    field: { onChange },
+    fieldState: { error },
+  } = useController({
+    name,
+    control,
+  });
 
   const { data, isFetching } = useGetLocationsPaginatedQuery(
-    { search: searchQuery },
-    {
-      skip: searchQuery.length < 3,
-    }
+    { search: inputValue },
+    { skip: inputValue.length < 2 }
   );
 
   const locations = data?.data || [];
 
-  const locationOptions = locations.map((location) => location.name);
-
-  const handleSelect = (name: string) => {
-    const location = locations.find((l) => l.name === name);
-    if (location) {
-      setSearchQuery(name);
-    }
+  const handleSelect = (location: Location) => {
+    setInputValue(location.name);
+    onChange(location.id);
   };
 
   return (
     <Autocomplete
       label="Location"
-      options={locationOptions}
-      error={error}
+      value={inputValue}
+      options={locations}
+      onChange={setInputValue}
       onSelect={handleSelect}
-      onInputChange={setSearchQuery}
       isLoading={isFetching}
-      {...props}
+      error={error}
     />
   );
 };
