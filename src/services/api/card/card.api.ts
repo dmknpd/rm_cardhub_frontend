@@ -53,6 +53,18 @@ const cardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Card"],
     }),
+    // SetLocation
+    setCardLocation: builder.mutation<
+      ApiResponse<Card>,
+      { id: number; locationId: number }
+    >({
+      query: ({ id, locationId }) => ({
+        url: `/cards/${id}/location`,
+        method: "POST",
+        body: locationId,
+      }),
+      invalidatesTags: ["Card"],
+    }),
   }),
 });
 
@@ -62,4 +74,5 @@ export const {
   useCreateCardMutation,
   useUpdateCardMutation,
   useDeleteCardMutation,
+  useSetCardLocationMutation,
 } = cardApi;

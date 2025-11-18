@@ -1,14 +1,18 @@
 import { InfoField } from "../../../atoms/InfoField";
 import type { Location } from "../../../../types/card/card.type";
-import { Button } from "../../../atoms/Button";
 import { InfoContainer } from "../../../molecules/InfoContainer";
+import { SetCardLocationModal } from "../SetCardLocationModal";
 
 interface LocationInfoProps {
+  cardId: number;
   location?: Location;
 }
 
-export const LocationInfo = ({ location }: LocationInfoProps) => (
-  <InfoContainer title="Location">
+export const LocationInfo = ({ cardId, location }: LocationInfoProps) => (
+  <InfoContainer
+    title="Location"
+    actions={location && <SetCardLocationModal cardId={cardId} />}
+  >
     {location ? (
       <div className="space-y-4">
         <InfoField label="Name" value={location.name} />
@@ -18,7 +22,7 @@ export const LocationInfo = ({ location }: LocationInfoProps) => (
         <InfoField label="Dimension" value={location.dimension} />
       </div>
     ) : (
-      <Button>Add Location</Button>
+      <SetCardLocationModal variant="accent" cardId={cardId} />
     )}
   </InfoContainer>
 );

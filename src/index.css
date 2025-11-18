@@ -19,8 +19,8 @@
 }
 
 .button_loader {
-  width: 25px;
-  padding: 4px;
+  width: 40px;
+  padding: 6px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--accent-color);
