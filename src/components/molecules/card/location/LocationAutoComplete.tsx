@@ -16,7 +16,7 @@ export const LocationAutocomplete = ({
   name,
   initialLocation,
 }: LocationAutocompleteProps) => {
-  const [inputValue, setInputValue] = useState(initialLocation?.name || "");
+  const [search, setSearch] = useState(initialLocation?.name || "");
 
   const {
     field: { onChange },
@@ -27,23 +27,23 @@ export const LocationAutocomplete = ({
   });
 
   const { data, isFetching } = useGetLocationsPaginatedQuery(
-    { search: inputValue },
-    { skip: inputValue.length < 2 }
+    { search: search },
+    { skip: search.length < 2 }
   );
 
   const locations = data?.data || [];
 
   const handleSelect = (location: Location) => {
-    setInputValue(location.name);
+    setSearch(location.name);
     onChange(location.id);
   };
 
   return (
     <Autocomplete
       label="Location"
-      value={inputValue}
+      search={search}
       options={locations}
-      onChange={setInputValue}
+      onChange={setSearch}
       onSelect={handleSelect}
       isLoading={isFetching}
       error={error}

@@ -12,7 +12,9 @@ export const EpisodeInfo = ({ cardId, episodes }: EpisodeInfoProps) => (
   <InfoContainer
     title="Episodes"
     actions={
-      location && <SetCardEpisodesModal cardId={cardId} episodes={episodes} />
+      !!episodes?.length && (
+        <SetCardEpisodesModal cardId={cardId} episodes={episodes} />
+      )
     }
   >
     {episodes && episodes.length > 0 ? (

@@ -1,13 +1,13 @@
 import clsx from "clsx";
 import { useState, useRef, useEffect } from "react";
 import type { FieldError } from "react-hook-form";
-import { Loader } from "../atoms/Loader";
+import { Dropdown } from "../atoms/Dropdown";
 
 interface AutocompleteProps<T> {
   options: T[];
   label: string;
   error?: FieldError;
-  value?: string;
+  search: string;
   onChange: (value: string) => void;
   onSelect: (value: T) => void;
   isLoading?: boolean;
@@ -17,7 +17,7 @@ export const Autocomplete = <T extends { name: string }>({
   options,
   label,
   error,
-  value,
+  search,
   onChange,
   onSelect,
   isLoading,
@@ -60,7 +60,7 @@ export const Autocomplete = <T extends { name: string }>({
         <input
           ref={inputRef}
           type="text"
-          value={value}
+          value={search}
           placeholder={label}
           onChange={(e) => handleInputChange(e.target.value)}
           onClick={() => options.length > 0 && setIsOpen(true)}
@@ -74,27 +74,13 @@ export const Autocomplete = <T extends { name: string }>({
       </label>
 
       {/* Dropdown */}
-      {isOpen && (options.length > 0 || isLoading) && (
-        <div
-          ref={dropdownRef}
-          className="relative top-full w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50 max-h-30 overflow-auto"
-        >
-          {isLoading ? (
-            <div className="p-4 flex justify-center">
-              <Loader variant="button" />
-            </div>
-          ) : (
-            options.map((option, idx) => (
-              <div
-                key={idx}
-                onClick={() => handleSelect(option)}
-                className="px-4 py-2 cursor-pointer hover:bg-gray-700"
-              >
-                {option.name}
-              </div>
-            ))
-          )}
-        </div>
+      {isOpen && (search.length > 2 || isLoading) && (
+        <Dropdown
+          options={options}
+          onSelect={handleSelect}
+          isLoading={isLoading}
+          optionName="name"
+        />
       )}
 
       {error && <p className="text-xs text-red-500">{error.message}</p>}
