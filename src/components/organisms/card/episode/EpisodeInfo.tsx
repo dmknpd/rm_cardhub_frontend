@@ -1,14 +1,20 @@
 import type { Episode } from "../../../../types/card/card.type";
-import { Button } from "../../../atoms/Button";
 import { InfoField } from "../../../atoms/InfoField";
 import { InfoContainer } from "../../../molecules/InfoContainer";
+import { SetCardEpisodesModal } from "../SetCardEpisodesModal";
 
 interface EpisodeInfoProps {
+  cardId: number;
   episodes?: Episode[];
 }
 
-export const EpisodeInfo = ({ episodes }: EpisodeInfoProps) => (
-  <InfoContainer title="Episodes">
+export const EpisodeInfo = ({ cardId, episodes }: EpisodeInfoProps) => (
+  <InfoContainer
+    title="Episodes"
+    actions={
+      location && <SetCardEpisodesModal cardId={cardId} episodes={episodes} />
+    }
+  >
     {episodes && episodes.length > 0 ? (
       <div className="space-y-4">
         {episodes.map((episode) => (
@@ -20,7 +26,11 @@ export const EpisodeInfo = ({ episodes }: EpisodeInfoProps) => (
         ))}
       </div>
     ) : (
-      <Button>Add Episodes</Button>
+      <SetCardEpisodesModal
+        variant="accent"
+        cardId={cardId}
+        episodes={episodes}
+      />
     )}
   </InfoContainer>
 );

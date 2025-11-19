@@ -16,7 +16,7 @@ export const CardInfoBlock = ({ card, isAdmin }: CardInfoBlockProps) => {
     <div className="space-y-6 flex flex-col items-center">
       <CardInfo card={card} isAdmin={isAdmin} />
       <LocationInfo cardId={card.id} location={location} />
-      <EpisodeInfo episodes={episodes} />
+      <EpisodeInfo cardId={card.id} episodes={episodes} />
     </div>
   );
 };

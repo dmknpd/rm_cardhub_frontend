@@ -3,11 +3,11 @@ import { Cog6ToothIcon } from "@heroicons/react/24/outline";
 import { ActionModal } from "../ActionModal";
 import { SetCardLocationForm } from "../../molecules/card/SetCardLocationForm";
 import type { Location } from "../../../types/card/card.type";
+import type { ButtonVariant } from "../../atoms/Button";
 
-interface SetCardLocationModalProps {
+interface SetCardLocationModalProps extends ButtonVariant {
   cardId: number;
   location?: Location;
-  variant?: "accent" | "header" | "danger" | "neutral";
 }
 
 export const SetCardLocationModal = ({

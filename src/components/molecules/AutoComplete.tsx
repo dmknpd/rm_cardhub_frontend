@@ -65,10 +65,10 @@ export const Autocomplete = <T extends { name: string }>({
           onChange={(e) => handleInputChange(e.target.value)}
           onClick={() => options.length > 0 && setIsOpen(true)}
           className={clsx(
-            "input input-md w-full outline-0 border bg-gray-800 pr-10",
+            "input input-md w-full outline-0 border bg-gray-800",
             error
               ? "border-red-500 focus:border-red-600"
-              : "focus:border-turquoise-500 focus:border-2"
+              : " focus:border-turquoise-500 focus:border-2"
           )}
         />
       </label>

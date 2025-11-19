@@ -89,4 +89,5 @@ export const {
   useUpdateCardMutation,
   useDeleteCardMutation,
   useSetCardLocationMutation,
+  useSetCardEpisodesMutation,
 } = cardApi;
