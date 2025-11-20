@@ -27,7 +27,7 @@ export const LocationAutocomplete = ({
   });
 
   const { data, isFetching } = useGetLocationsPaginatedQuery(
-    { search: search },
+    { search, orderDir: "ASC" },
     { skip: search.length < 2 }
   );
 

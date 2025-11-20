@@ -27,7 +27,7 @@ export const EpisodesChipsAutocomplete = ({
   });
 
   const { data, isFetching } = useGetEpisodesPaginatedQuery(
-    { search },
+    { search, orderDir: "ASC" },
     { skip: search.length < 2 }
   );
 
