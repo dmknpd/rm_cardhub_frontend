@@ -23,7 +23,6 @@ function App() {
         <Route element={<RouteGuard type="protected" />}>
           {/* --- UserCard --- */}
           <Route path="/profile/cards" element={<UserCardListPage />} />
-
           <Route path="/users/:id/cards" element={<UserCardListPage />} />
 
           {/* --- User --- */}

@@ -6,6 +6,7 @@ import { useGetUserQuery } from "../../../services/api/user/user.api";
 import { UserInfoBlock } from "../../organisms/user/UserInfoBlock";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
+import { UserLinksBlock } from "../../organisms/user/UserLinksBlock";
 
 export const UserPage = () => {
   const { id } = useParams();
@@ -38,11 +39,15 @@ export const UserPage = () => {
 
   return (
     <Layout>
-      <UserInfoBlock
-        user={user}
-        isAdmin={isAdmin}
-        isProfilePage={isProfilePage}
-      />
+      <div className="space-y-6">
+        <UserInfoBlock
+          user={user}
+          isAdmin={isAdmin}
+          isProfilePage={isProfilePage}
+        />
+
+        <UserLinksBlock userId={user.id} />
+      </div>
     </Layout>
   );
 };

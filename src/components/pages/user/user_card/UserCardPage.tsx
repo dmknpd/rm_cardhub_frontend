@@ -43,7 +43,10 @@ export const UserCardListPage = () => {
   }
   const user = data.data.user;
   const userCards = data.data.userCards;
-  const cards = userCards.map((userCard) => userCard.card);
+  const cards = userCards.map((userCard) => ({
+    ...userCard.card,
+    created_at: userCard.obtained_at,
+  }));
   const totalPages = data.pagination.totalPages;
 
   return (
