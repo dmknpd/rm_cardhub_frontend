@@ -12,6 +12,8 @@ export const Pagination = ({
   totalPages,
   onPageChange,
 }: PaginationProps) => {
+  if (totalPages <= 1) return null;
+
   const pages = pageCounter(currentPage, totalPages);
 
   return (
