@@ -55,7 +55,7 @@ export const UserCardListPage = () => {
   return (
     <Layout>
       <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
-        {isAdmin && <AddUserCardModal />}
+        {isAdmin && <AddUserCardModal userId={targetId!} />}
       </SectionHeader>
       {cards.length > 0 ? (
         <CardList
