@@ -4,11 +4,14 @@ import { NotFoundPage } from "../../../templates/NotFoundPage";
 import { SectionHeader } from "../../../atoms/SectionHeader";
 import { Layout } from "../../../templates/Layout";
 import { CardList } from "../../../organisms/card/CardList";
-import { useGetUserCardsPaginatedQuery } from "../../../../services/api/user/user_card/user-card.api";
+import { useGetUserCardsPaginatedQuery } from "../../../../services/api/user/user-card/user-card.api";
 import { useAuth } from "../../../../hooks/auth/useAuth";
 import { Navigate, useLocation, useParams } from "react-router-dom";
+import { AddUserCardModal } from "../../../organisms/user/user-card/AddUserCardModal";
 
 export const UserCardListPage = () => {
+  const { isAdmin } = useAuth();
+
   const { id } = useParams();
   const { userId } = useAuth();
   const { pathname } = useLocation();
@@ -39,7 +42,7 @@ export const UserCardListPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Cards" />;
+    return <NotFoundPage entity="User cards" />;
   }
   const user = data.data.user;
   const userCards = data.data.userCards;
@@ -51,15 +54,23 @@ export const UserCardListPage = () => {
 
   return (
     <Layout>
-      <SectionHeader
-        title={isProfilePage ? "My Cards" : `${user.login} Cards`}
-      />
-      <CardList
-        cards={cards}
-        currentPage={page}
-        totalPages={totalPages}
-        onPageChange={setPage}
-      />
+      <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
+        {isAdmin && <AddUserCardModal />}
+      </SectionHeader>
+      {cards.length > 0 ? (
+        <CardList
+          cards={cards}
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+        />
+      ) : (
+        <div className="flex flex-col items-center justify-center flex-1">
+          <h2 className="text-xl sm:text-2xl font-semibold text-center">
+            {isProfilePage ? "You do" : "User does"} not have any cards yet.
+          </h2>
+        </div>
+      )}
     </Layout>
   );
 };

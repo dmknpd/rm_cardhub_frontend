@@ -10,7 +10,7 @@ import { NotFoundPage } from "./components/templates/NotFoundPage";
 import { LocationTablePage } from "./components/pages/card/location/LocationTablePage";
 import { EpisodeTablePage } from "./components/pages/card/episode/EpisodeTablePage";
 import { UserTablePage } from "./components/pages/user/UserTablePage";
-import { UserCardListPage } from "./components/pages/user/user_card/UserCardPage";
+import { UserCardListPage } from "./components/pages/user/user-card/UserCardPage";
 
 function App() {
   useInitAuth();
