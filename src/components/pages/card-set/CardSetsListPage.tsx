@@ -4,7 +4,7 @@ import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
 import { useAuth } from "../../../hooks/auth/useAuth";
-import { CardSetList } from "../../organisms/card-set/CardSetList";
+import { CardSetTable } from "../../organisms/card-set/CardSetTable";
 import { useGetCardSetsPaginatedQuery } from "../../../services/api/card-set/card-set.api";
 
 export const CardSetsListPage = () => {
@@ -34,8 +34,9 @@ export const CardSetsListPage = () => {
       <SectionHeader title="All Card Sets">
         {/* {isAdmin && <CreateCardModal />} */}
       </SectionHeader>
-      <CardSetList
+      <CardSetTable
         cardSets={cardSets}
+        isAdmin={isAdmin}
         currentPage={page}
         totalPages={totalPages}
         onPageChange={setPage}
