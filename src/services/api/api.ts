@@ -30,7 +30,7 @@ export const baseQueryWithReauth: BaseQueryFn<
 
   if (result.error && result.error.status === 401) {
     const refreshResult = (await baseQuery(
-      "/auth/refresh",
+      { method: "POST", url: "/auth/refresh" },
       api,
       extraOptions
     )) as ApiResponse<{ accessToken: string }>;
