@@ -3,6 +3,7 @@ import { Pagination } from "../../molecules/Pagination";
 import type { CardSet } from "../../../types/card-set/card-set.type";
 
 import { Table } from "../Table";
+import { DeleteCardSetModal } from "./DeleteCardSetModal";
 
 interface CardSetTable extends BaseTable {
   cardSets: CardSet[];
@@ -31,16 +32,16 @@ export const CardSetTable = ({
             <td>{cardSet.name}</td>
             <td>{cardSet.bonus_rating}</td>
 
-            {/* {isAdmin && (
+            {isAdmin && (
               <>
-                <td>
+                {/* <td>
                   <EditLocationModal location={location} />
-                </td>
+                </td> */}
                 <td>
-                  <DeleteLocationModal location={location} />
+                  <DeleteCardSetModal cardSet={cardSet} />
                 </td>
               </>
-            )} */}
+            )}
           </tr>
         ))}
       </Table>
