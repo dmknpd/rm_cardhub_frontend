@@ -6,5 +6,5 @@ export interface CardSet {
   image: string | null;
   bonus_rating: number;
   created_at: Date;
-  cards?: Card[];
+  cards: Card[];
 }
