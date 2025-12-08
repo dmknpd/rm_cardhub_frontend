@@ -17,6 +17,7 @@ interface ChipsAutocompleteFieldProps {
   onSelect: (value: Chip[]) => void;
   error?: FieldError;
   isLoading?: boolean;
+  chipCols?: number;
 }
 
 export const ChipsAutocompleteField = ({
@@ -28,6 +29,7 @@ export const ChipsAutocompleteField = ({
   onSelect,
   error,
   isLoading,
+  chipCols = 4,
 }: ChipsAutocompleteFieldProps) => {
   const [chips, setChips] = useState<Chip[]>(selectedChips);
 
@@ -81,7 +83,7 @@ export const ChipsAutocompleteField = ({
               : "border-gray-700 focus-within:border-turquoise-500"
           )}
         >
-          <div className="grid grid-cols-4 gap-2 w-fit">
+          <div className={`grid grid-cols-${chipCols} gap-2 w-fit`}>
             {chips.map((chip) => (
               <div
                 key={chip.id}
@@ -112,7 +114,7 @@ export const ChipsAutocompleteField = ({
       </label>
 
       {/* Dropdown */}
-      {isOpen && (search.length > 2 || isLoading) && (
+      {isOpen && search.length > 2 && (
         <Dropdown
           options={filteredOptions}
           onSelect={handleAddChip}

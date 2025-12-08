@@ -74,7 +74,7 @@ export const Autocomplete = <T extends { name: string }>({
       </label>
 
       {/* Dropdown */}
-      {isOpen && (search.length > 2 || isLoading) && (
+      {isOpen && search.length > 2 && (
         <Dropdown
           options={options}
           onSelect={handleSelect}
