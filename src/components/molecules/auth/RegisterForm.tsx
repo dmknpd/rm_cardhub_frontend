@@ -1,6 +1,5 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router-dom";
 
 import { FormField } from "../FormField";
 import {
@@ -14,9 +13,13 @@ import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
+import toast from "react-hot-toast";
 
-export const RegisterForm = () => {
-  const navigate = useNavigate();
+interface RegisterFormProps {
+  closeModal: () => void;
+}
+
+export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
   const dispatch = useAppDispatch();
 
   const [registerUser, { isLoading }] = useRegisterUserMutation();
@@ -36,9 +39,9 @@ export const RegisterForm = () => {
 
       if (data) {
         dispatch(setAccessToken(data.accessToken));
-
-        navigate("/");
       }
+      closeModal();
+      toast.success("Account created successfully!");
     } catch (error) {
       handleApiFormError<RegisterFormData>(error, setError);
     }

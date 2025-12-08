@@ -1,8 +1,8 @@
 import { TrashIcon } from "@heroicons/react/24/outline";
 
 import { ActionModal } from "../ActionModal";
-import type { Card } from "../../../types/card/card.type";
 import { DeleteCardAction } from "../../molecules/card/DeleteCardAction";
+import type { Card } from "../../../types/card/card.type";
 
 interface DeleteCardModalProps {
   card: Card;

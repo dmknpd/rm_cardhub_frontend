@@ -1,7 +1,7 @@
 export interface Card {
   id: number;
   name: string;
-  image: string;
+  image: string | null;
   rarity: CardRarityType;
   character_type: CharacterType;
   active?: boolean;
@@ -26,6 +26,7 @@ export interface Episode {
   id: number;
   name: string;
   episode: string;
+  air_date: string;
   created_at: Date;
 }
 

@@ -6,6 +6,11 @@ import { useInitAuth } from "./hooks/auth/useInitAuth";
 import { CardListPage } from "./components/pages/card/CardListPage";
 import { CardPage } from "./components/pages/card/CardPage";
 import { AppToaster } from "./components/atoms/Toaster";
+import { NotFoundPage } from "./components/templates/NotFoundPage";
+import { LocationTablePage } from "./components/pages/card/location/LocationTablePage";
+import { EpisodeTablePage } from "./components/pages/card/episode/EpisodeTablePage";
+import { UserTablePage } from "./components/pages/user/UserTablePage";
+import { UserCardListPage } from "./components/pages/user/user_card/UserCardPage";
 
 function App() {
   useInitAuth();
@@ -16,16 +21,31 @@ function App() {
       <Routes>
         {/* --- Auth only --- */}
         <Route element={<RouteGuard type="protected" />}>
+          {/* --- UserCard --- */}
+          <Route path="/profile/cards" element={<UserCardListPage />} />
+          <Route path="/users/:id/cards" element={<UserCardListPage />} />
+
           {/* --- User --- */}
           <Route path="/profile" element={<UserPage />} />
           <Route path="/users/:id" element={<UserPage />} />
+          <Route path="/users" element={<UserTablePage />} />
 
           {/* --- Card --- */}
           <Route path="/cards/:id" element={<CardPage />} />
           <Route path="/cards" element={<CardListPage />} />
+
+          {/* --- Location --- */}
+          <Route path="/locations" element={<LocationTablePage />} />
+
+          {/* --- Episode --- */}
+          <Route path="/episodes" element={<EpisodeTablePage />} />
         </Route>
 
+        {/* --- Public --- */}
         <Route path="/" element={<CardListPage />} />
+
+        {/* --- Not Found --- */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

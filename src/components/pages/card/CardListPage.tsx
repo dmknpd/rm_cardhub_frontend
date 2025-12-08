@@ -9,8 +9,7 @@ import { CreateCardModal } from "../../organisms/card/CreateCardModal";
 import { useAuth } from "../../../hooks/auth/useAuth";
 
 export const CardListPage = () => {
-  const { role } = useAuth();
-  const isAdmin = role === "admin";
+  const { isAdmin } = useAuth();
 
   const [page, setPage] = useState(1);
   const limit = 20;

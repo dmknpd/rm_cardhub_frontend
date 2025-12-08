@@ -1,7 +1,7 @@
 import card_placeholder from "../../../assets/img/card_placeholder.jpeg";
 
 interface CardImageProps {
-  src: string;
+  src: string | null;
   alt: string;
 }
 

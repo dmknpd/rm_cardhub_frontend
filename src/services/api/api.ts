@@ -11,6 +11,16 @@ import type { RootState } from "../../store/store";
 import { clearAuth, setAccessToken } from "../../store/auth/auth.slice";
 import type { ApiResponse } from "../../types/ApiResponse.type";
 
+const baseQuery = fetchBaseQuery({
+  baseUrl: BACKEND_HOST,
+  credentials: "include",
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.accessToken;
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+    return headers;
+  },
+});
+
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
   unknown,
@@ -37,19 +47,9 @@ export const baseQueryWithReauth: BaseQueryFn<
   return result;
 };
 
-const baseQuery = fetchBaseQuery({
-  baseUrl: BACKEND_HOST,
-  credentials: "include",
-  prepareHeaders: (headers, { getState }) => {
-    const token = (getState() as RootState).auth.accessToken;
-    if (token) headers.set("Authorization", `Bearer ${token}`);
-    return headers;
-  },
-});
-
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Auth", "User", "Card"],
+  tagTypes: ["Auth", "User", "Card", "Location", "Episode", "UserCard"],
   endpoints: () => ({}),
 });

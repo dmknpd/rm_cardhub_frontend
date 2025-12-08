@@ -1,0 +1,60 @@
+import type { Location } from "../../../../types/card/card.type";
+import type { BaseTable } from "../../../../types/Table.type";
+import { Pagination } from "../../../molecules/Pagination";
+
+import { Table } from "../../Table";
+import { DeleteLocationModal } from "./DeleteLocationModal";
+import { EditLocationModal } from "./EditLocationModal";
+
+interface LocationTable extends BaseTable {
+  locations: Location[];
+}
+
+export const LocationTable = ({
+  locations,
+  isAdmin,
+  currentPage,
+  totalPages,
+  onPageChange,
+}: LocationTable) => {
+  return (
+    <div className="flex flex-col gap-4">
+      <Table
+        columns={["Id", "Name", "Type", "Dimension"]}
+        isAdmin={isAdmin}
+        withActions
+      >
+        {locations.map((location) => (
+          <tr
+            key={location.id}
+            className="hover:bg-turquoise-500/10 transition-colors duration-200"
+          >
+            <td>{location.id}</td>
+            <td>{location.name}</td>
+            <td>{location.type}</td>
+            <td>{location.dimension}</td>
+
+            {isAdmin && (
+              <>
+                <td>
+                  <EditLocationModal location={location} />
+                </td>
+                <td>
+                  <DeleteLocationModal location={location} />
+                </td>
+              </>
+            )}
+          </tr>
+        ))}
+      </Table>
+
+      <div className="flex justify-center mt-2">
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={onPageChange}
+        />
+      </div>
+    </div>
+  );
+};

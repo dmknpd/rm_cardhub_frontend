@@ -1,7 +1,7 @@
 import type { CardFullInfo } from "../../../types/card/card.type";
 import { CardInfo } from "./CardInfo";
-import { EpisodeInfo } from "./EpisodeInfo";
-import { LocationInfo } from "./LocationInfo";
+import { EpisodeInfo } from "./episode/EpisodeInfo";
+import { LocationInfo } from "./location/LocationInfo";
 
 interface CardInfoBlockProps {
   card: CardFullInfo;
@@ -15,8 +15,8 @@ export const CardInfoBlock = ({ card, isAdmin }: CardInfoBlockProps) => {
   return (
     <div className="space-y-6 flex flex-col items-center">
       <CardInfo card={card} isAdmin={isAdmin} />
-      <LocationInfo location={location} />
-      <EpisodeInfo episodes={episodes} />
+      <LocationInfo cardId={card.id} location={location} />
+      <EpisodeInfo cardId={card.id} episodes={episodes} />
     </div>
   );
 };

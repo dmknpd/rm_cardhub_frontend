@@ -5,6 +5,7 @@ import { useAppDispatch } from "../../../store/hooks";
 import { useLogoutUserMutation } from "../../../services/api/auth/auth.api";
 import { clearAuth } from "../../../store/auth/auth.slice";
 import { baseApi } from "../../../services/api/api";
+import toast from "react-hot-toast";
 
 export const LogoutButton = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ export const LogoutButton = () => {
       dispatch(clearAuth());
       dispatch(baseApi.util.resetApiState());
       navigate("/");
+      toast.success("Logged out successfully!");
     }
   };
 

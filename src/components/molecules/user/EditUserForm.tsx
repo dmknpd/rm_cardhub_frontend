@@ -13,10 +13,11 @@ import type { User } from "../../../types/user/user.type";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
+import { isNothingChanged } from "../../../utils/isNothingChanged";
+import type { CloseModalProp } from "../Modal";
 
-interface EditUserFormProps {
+interface EditUserFormProps extends CloseModalProp {
   user: User;
-  closeModal: () => void;
 }
 
 export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
@@ -36,6 +37,13 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
   });
 
   const onSubmit = async (editUserData: EditUserFormData) => {
+    const nothingChanged = isNothingChanged(user, editUserData);
+
+    if (nothingChanged) {
+      closeModal();
+      return;
+    }
+
     try {
       await updateUser({
         id: user.id,

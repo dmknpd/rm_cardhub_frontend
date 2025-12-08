@@ -4,3 +4,10 @@ export interface Pagination {
   totalPages: number;
   limit: number;
 }
+
+export interface GetPaginatedParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  orderDir?: "ASC" | "DESC";
+}

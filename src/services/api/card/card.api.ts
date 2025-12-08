@@ -4,19 +4,16 @@ import type {
   ApiResponseWithPagination,
 } from "../../../types/ApiResponse.type";
 import type { Card, CardFullInfo } from "../../../types/card/card.type";
-import type { EditCardFormData } from "../../validation/card/edit-card.schema";
-import type { CreateCardFormData } from "../../validation/card/create-card.schema";
-
-interface GetCardsParams {
-  page?: number;
-  limit?: number;
-}
+import type { CardFormData } from "../../validation/card/card.schema";
+import type { GetPaginatedParams } from "../../../types/pagination.type";
+import type { SetCardLocationFormData } from "../../validation/card/set-card-location.schema";
+import type { SetCardEpisodesFormData } from "../../validation/card/set-card-episodes.schema";
 
 const cardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getCardsPaginated: builder.query<
       ApiResponseWithPagination<Card[]>,
-      GetCardsParams
+      GetPaginatedParams
     >({
       query: ({ page = 1, limit = 20 }) => ({
         url: "/cards",
@@ -32,7 +29,7 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
-    createCard: builder.mutation<ApiResponse<Card>, CreateCardFormData>({
+    createCard: builder.mutation<ApiResponse<Card>, CardFormData>({
       query: (data) => ({
         url: "/cards",
         method: "POST",
@@ -42,7 +39,7 @@ const cardApi = baseApi.injectEndpoints({
     }),
     updateCard: builder.mutation<
       ApiResponse<Card>,
-      { id: number; data: EditCardFormData }
+      { id: number; data: CardFormData }
     >({
       query: ({ id, data }) => ({
         url: `/cards/${id}`,
@@ -58,6 +55,30 @@ const cardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Card"],
     }),
+    // Location
+    setCardLocation: builder.mutation<
+      ApiResponse<Card>,
+      { id: number; data: SetCardLocationFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/cards/${id}/location`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Card"],
+    }),
+    // Episodes
+    setCardEpisodes: builder.mutation<
+      ApiResponse<Card>,
+      { id: number; data: SetCardEpisodesFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/cards/${id}/episodes`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Card"],
+    }),
   }),
 });
 
@@ -67,4 +88,6 @@ export const {
   useCreateCardMutation,
   useUpdateCardMutation,
   useDeleteCardMutation,
+  useSetCardLocationMutation,
+  useSetCardEpisodesMutation,
 } = cardApi;

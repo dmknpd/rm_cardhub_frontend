@@ -4,6 +4,8 @@ export interface NotFoundMessageProps {
 
 export const NotFoundMessage = ({ entity = "Page" }: NotFoundMessageProps) => {
   return (
-    <h1 className="text-2xl font-semibold text-center">{entity} not found</h1>
+    <h2 className="text-xl sm:text-2xl font-semibold text-center">
+      {entity} not found
+    </h2>
   );
 };

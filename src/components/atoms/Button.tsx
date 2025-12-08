@@ -1,12 +1,15 @@
 import clsx from "clsx";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
-interface ButtonProps extends ChildrenProps {
-  variant?: "accent" | "header" | "danger" | "neutral";
+interface ButtonProps extends ChildrenProps, ButtonVariant {
   isLoading?: boolean;
   disabled?: boolean;
   className?: string;
   onClick?: () => void;
+}
+
+export interface ButtonVariant {
+  variant?: "accent" | "header" | "danger" | "neutral";
 }
 
 export const Button = ({

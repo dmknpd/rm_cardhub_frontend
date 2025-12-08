@@ -1,6 +1,5 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router-dom";
 
 import { FormField } from "../FormField";
 import {
@@ -14,9 +13,13 @@ import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
+import toast from "react-hot-toast";
 
-export const LoginForm = () => {
-  const navigate = useNavigate();
+interface LoginFormProps {
+  closeModal: () => void;
+}
+
+export const LoginForm = ({ closeModal }: LoginFormProps) => {
   const dispatch = useAppDispatch();
 
   const [loginUser, { isLoading }] = useLoginUserMutation();
@@ -36,9 +39,10 @@ export const LoginForm = () => {
 
       if (data) {
         dispatch(setAccessToken(data.accessToken));
-
-        navigate("/");
       }
+
+      closeModal();
+      toast.success("Logged in successfully!");
     } catch (error) {
       handleApiFormError<LoginFormData>(error, setError);
     }
