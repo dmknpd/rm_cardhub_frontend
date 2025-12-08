@@ -4,6 +4,7 @@ import type { CardSet } from "../../../types/card-set/card-set.type";
 
 import { Table } from "../Table";
 import { DeleteCardSetModal } from "./DeleteCardSetModal";
+import { EditCardSetModal } from "./EditCardSetModal";
 
 interface CardSetTable extends BaseTable {
   cardSets: CardSet[];
@@ -34,9 +35,9 @@ export const CardSetTable = ({
 
             {isAdmin && (
               <>
-                {/* <td>
-                  <EditLocationModal location={location} />
-                </td> */}
+                <td>
+                  <EditCardSetModal cardSet={cardSet} />
+                </td>
                 <td>
                   <DeleteCardSetModal cardSet={cardSet} />
                 </td>

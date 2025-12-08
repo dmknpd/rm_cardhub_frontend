@@ -105,7 +105,7 @@ export const ChipsAutocompleteField = ({
             name="chip"
             type="text"
             value={search}
-            placeholder={chips.length === 0 ? label : "Enter episode"}
+            placeholder={`Enter ${label.toLowerCase()}`}
             className="flex-1 bg-transparent outline-none text-white placeholder-gray-400"
             onChange={(e) => onSearchChange(e.target.value)}
             onClick={() => setIsOpen(true)}

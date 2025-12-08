@@ -42,7 +42,7 @@ export const UserCardListPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="User cards" />;
+    return <NotFoundPage entity="User Cards" />;
   }
   const user = data.data.user;
   const userCards = data.data.userCards;
