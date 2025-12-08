@@ -1,0 +1,65 @@
+import { baseApi } from "../api";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
+import type { GetPaginatedParams } from "../../../types/pagination.type";
+import type { CardSet } from "../../../types/card-set/card-set.type";
+import type { CardSetFormData } from "../../validation/card-set/card-set.schema";
+
+const cardSetApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getCardSetsPaginated: builder.query<
+      ApiResponseWithPagination<CardSet[]>,
+      GetPaginatedParams
+    >({
+      query: ({ page = 1, limit = 20, search }) => ({
+        url: "/card-sets",
+        method: "GET",
+        params: { page, limit, search },
+      }),
+      providesTags: ["CardSet"],
+    }),
+    getCardSetById: builder.query<ApiResponse<CardSet>, number>({
+      query: (id) => ({
+        url: `/card-sets/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["CardSet"],
+    }),
+    createCardSet: builder.mutation<ApiResponse<CardSet>, CardSetFormData>({
+      query: (data) => ({
+        url: "/card-sets",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["CardSet"],
+    }),
+    updateCardSet: builder.mutation<
+      ApiResponse<CardSet>,
+      { id: number; data: CardSetFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/card-sets/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["CardSet"],
+    }),
+    deleteCardSet: builder.mutation<ApiResponse<CardSet>, number>({
+      query: (id) => ({
+        url: `/card-sets/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["CardSet"],
+    }),
+  }),
+});
+
+export const {
+  useGetCardSetsPaginatedQuery,
+  useGetCardSetByIdQuery,
+  useCreateCardSetMutation,
+  useUpdateCardSetMutation,
+  useDeleteCardSetMutation,
+} = cardSetApi;
