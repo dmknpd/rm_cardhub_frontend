@@ -6,6 +6,7 @@ export interface Card {
   character_type: CharacterType;
   active?: boolean;
   source?: CardSourceType;
+  isCollected?: boolean;
   created_at: Date;
 }
 

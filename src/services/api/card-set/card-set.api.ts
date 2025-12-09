@@ -22,7 +22,7 @@ const cardSetApi = baseApi.injectEndpoints({
     }),
     getCardSetById: builder.query<ApiResponse<CardSet>, number>({
       query: (id) => ({
-        url: `/card-sets/${id}`,
+        url: `/card-sets/${id}/cards`,
         method: "GET",
       }),
       providesTags: ["CardSet"],

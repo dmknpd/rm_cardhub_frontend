@@ -5,6 +5,7 @@ import type { CardSet } from "../../../types/card-set/card-set.type";
 import { Table } from "../Table";
 import { DeleteCardSetModal } from "./DeleteCardSetModal";
 import { EditCardSetModal } from "./EditCardSetModal";
+import { useNavigate } from "react-router-dom";
 
 interface CardSetTable extends BaseTable {
   cardSets: CardSet[];
@@ -17,6 +18,12 @@ export const CardSetTable = ({
   totalPages,
   onPageChange,
 }: CardSetTable) => {
+  const navigate = useNavigate();
+
+  const handleClick = (cardSetId: number) => {
+    navigate(`/card-sets/${cardSetId}`);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <Table
@@ -27,7 +34,8 @@ export const CardSetTable = ({
         {cardSets.map((cardSet) => (
           <tr
             key={cardSet.id}
-            className="hover:bg-turquoise-500/10 transition-colors duration-200"
+            onClick={() => handleClick(cardSet.id)}
+            className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
           >
             <td>{cardSet.id}</td>
             <td>{cardSet.name}</td>

@@ -12,6 +12,7 @@ import { EpisodeTablePage } from "./components/pages/card/episode/EpisodeTablePa
 import { UserTablePage } from "./components/pages/user/UserTablePage";
 import { UserCardListPage } from "./components/pages/user/user-card/UserCardPage";
 import { CardSetTablePage } from "./components/pages/card-set/CardSetTablePage";
+import { CardSetPage } from "./components/pages/card-set/CardSetPage";
 
 function App() {
   useInitAuth();
@@ -43,6 +44,7 @@ function App() {
 
           {/* --- Card Sets --- */}
           <Route path="/card-sets" element={<CardSetTablePage />} />
+          <Route path="/card-sets/:id" element={<CardSetPage />} />
         </Route>
 
         {/* --- Public --- */}
