@@ -9,8 +9,11 @@ export interface CardItemProps {
 }
 
 export const CardItem = ({ card }: CardItemProps) => {
+  const opacityClass =
+    card.isCollected === false ? "grayscale brightness-75 opacity-80" : "";
+
   return (
-    <CardContainer rarity={card.rarity}>
+    <CardContainer rarity={card.rarity} className={opacityClass}>
       <CardImage src={card.image} alt={card.name} />
 
       <div className="card-body gap-6 pt-1 pb-3 px-4 text-center justify-between text-white relative z-10">
