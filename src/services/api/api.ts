@@ -21,6 +21,8 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
+let refreshPromise: Promise<void> | null = null;
+
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
   unknown,
@@ -29,18 +31,31 @@ export const baseQueryWithReauth: BaseQueryFn<
   let result = await baseQuery(args, api, extraOptions);
 
   if (result.error && result.error.status === 401) {
-    const refreshResult = (await baseQuery(
-      { method: "POST", url: "/auth/refresh" },
-      api,
-      extraOptions
-    )) as ApiResponse<{ accessToken: string }>;
+    if (!refreshPromise) {
+      refreshPromise = (async () => {
+        try {
+          const refreshResult = (await baseQuery(
+            { method: "POST", url: "/auth/refresh" },
+            api,
+            extraOptions
+          )) as ApiResponse<{ accessToken: string }>;
 
-    if (refreshResult.data) {
-      api.dispatch(setAccessToken(refreshResult.data.accessToken));
+          if (refreshResult.data) {
+            api.dispatch(setAccessToken(refreshResult.data.accessToken));
+          } else {
+            api.dispatch(clearAuth());
+          }
+        } finally {
+          refreshPromise = null;
+        }
+      })();
+    }
 
+    await refreshPromise;
+
+    const state = api.getState() as RootState;
+    if (state.auth.accessToken) {
       result = await baseQuery(args, api, extraOptions);
-    } else {
-      api.dispatch(clearAuth());
     }
   }
 
