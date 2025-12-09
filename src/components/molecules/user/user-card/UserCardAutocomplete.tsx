@@ -25,7 +25,7 @@ export const UserCardAutocomplete = ({
   });
 
   const { data, isFetching } = useGetCardsPaginatedQuery(
-    { search, orderDir: "ASC" },
+    { search, orderDir: "DESC" },
     { skip: search.length < 2 }
   );
 
