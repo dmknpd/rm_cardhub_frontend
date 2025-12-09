@@ -55,6 +55,7 @@ export const baseQueryWithReauth: BaseQueryFn<
 
     const state = api.getState() as RootState;
     if (state.auth.accessToken) {
+      api.dispatch(baseApi.util.invalidateTags(["Auth"]));
       result = await baseQuery(args, api, extraOptions);
     }
   }
