@@ -14,6 +14,7 @@ import { UserCardListPage } from "./components/pages/user/user-card/UserCardPage
 import { CardSetTablePage } from "./components/pages/card-set/CardSetTablePage";
 import { CardSetPage } from "./components/pages/card-set/CardSetPage";
 import { UserCardSetTablePage } from "./components/pages/card-set/UserCardSetTablePage";
+import { AuctionListPage } from "./components/pages/auction/AuctionListPage";
 
 function App() {
   useInitAuth();
@@ -43,7 +44,7 @@ function App() {
           {/* --- Episode --- */}
           <Route path="/episodes" element={<EpisodeTablePage />} />
 
-          {/* --- Card Sets --- */}
+          {/* --- Card Set --- */}
           <Route path="/card-sets" element={<CardSetTablePage />} />
           <Route path="/profile/card-sets" element={<UserCardSetTablePage />} />
           <Route
@@ -51,6 +52,9 @@ function App() {
             element={<UserCardSetTablePage />}
           />
           <Route path="/card-sets/:id" element={<CardSetPage />} />
+
+          {/* Auction */}
+          <Route path="/auctions" element={<AuctionListPage />} />
         </Route>
 
         {/* --- Public --- */}
