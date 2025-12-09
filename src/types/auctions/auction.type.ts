@@ -10,11 +10,14 @@ export interface Auction {
   extension_seconds: number;
   end_time: Date;
   active: boolean;
+  userCard: UserCard;
   created_at: Date;
   updated_at: Date;
-  createdBy?: User;
-  userCard: UserCard;
+}
+
+export interface AuctionFullInfo extends Auction {
   bids: Bid[];
+  createdBy: User;
 }
 
 export interface Bid {

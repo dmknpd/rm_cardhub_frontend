@@ -1,0 +1,56 @@
+import { baseApi } from "../api";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
+import type { GetPaginatedParams } from "../../../types/pagination.type";
+import type {
+  Auction,
+  AuctionFullInfo,
+} from "../../../types/auctions/auction.type";
+import type { AuctionFormData } from "../../validation/auction/auction.schema";
+
+const auctionApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getAuctionsPaginated: builder.query<
+      ApiResponseWithPagination<Auction[]>,
+      GetPaginatedParams
+    >({
+      query: ({ page = 1, limit = 20, search }) => ({
+        url: "/auctions",
+        method: "GET",
+        params: { page, limit, search },
+      }),
+      providesTags: ["Auction"],
+    }),
+    getAuctionById: builder.query<ApiResponse<AuctionFullInfo>, number>({
+      query: (id) => ({
+        url: `/auctions/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["Auction"],
+    }),
+    createAuction: builder.mutation<ApiResponse<Auction>, AuctionFormData>({
+      query: (data) => ({
+        url: "/auctions",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Auction"],
+    }),
+    deleteAuction: builder.mutation<ApiResponse<Auction>, number>({
+      query: (id) => ({
+        url: `/auctions/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Auction"],
+    }),
+  }),
+});
+
+export const {
+  useGetAuctionsPaginatedQuery,
+  useGetAuctionByIdQuery,
+  useCreateAuctionMutation,
+  useDeleteAuctionMutation,
+} = auctionApi;
