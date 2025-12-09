@@ -13,6 +13,7 @@ import { UserTablePage } from "./components/pages/user/UserTablePage";
 import { UserCardListPage } from "./components/pages/user/user-card/UserCardPage";
 import { CardSetTablePage } from "./components/pages/card-set/CardSetTablePage";
 import { CardSetPage } from "./components/pages/card-set/CardSetPage";
+import { UserCardSetTablePage } from "./components/pages/card-set/UserCardSetTablePage";
 
 function App() {
   useInitAuth();
@@ -44,6 +45,11 @@ function App() {
 
           {/* --- Card Sets --- */}
           <Route path="/card-sets" element={<CardSetTablePage />} />
+          <Route path="/profile/card-sets" element={<UserCardSetTablePage />} />
+          <Route
+            path="/users/:id/card-sets"
+            element={<UserCardSetTablePage />}
+          />
           <Route path="/card-sets/:id" element={<CardSetPage />} />
         </Route>
 

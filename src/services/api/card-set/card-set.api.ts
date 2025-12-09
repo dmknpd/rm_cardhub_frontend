@@ -6,6 +6,7 @@ import type {
 import type { GetPaginatedParams } from "../../../types/pagination.type";
 import type { CardSet } from "../../../types/card-set/card-set.type";
 import type { CardSetFormData } from "../../validation/card-set/card-set.schema";
+import type { User } from "../../../types/user/user.type";
 
 const cardSetApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -17,6 +18,16 @@ const cardSetApi = baseApi.injectEndpoints({
         url: "/card-sets",
         method: "GET",
         params: { page, limit, search },
+      }),
+      providesTags: ["CardSet"],
+    }),
+    getCompletedCardSetsByUser: builder.query<
+      ApiResponse<{ cardSets: CardSet[]; user: User }>,
+      number
+    >({
+      query: (id) => ({
+        url: `/card-sets/user/${id}/completed`,
+        method: "GET",
       }),
       providesTags: ["CardSet"],
     }),
@@ -58,6 +69,7 @@ const cardSetApi = baseApi.injectEndpoints({
 
 export const {
   useGetCardSetsPaginatedQuery,
+  useGetCompletedCardSetsByUserQuery,
   useGetCardSetByIdQuery,
   useCreateCardSetMutation,
   useUpdateCardSetMutation,

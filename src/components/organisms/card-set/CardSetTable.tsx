@@ -34,12 +34,13 @@ export const CardSetTable = ({
         {cardSets.map((cardSet) => (
           <tr
             key={cardSet.id}
-            onClick={() => handleClick(cardSet.id)}
             className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
           >
-            <td>{cardSet.id}</td>
-            <td>{cardSet.name}</td>
-            <td>{cardSet.bonus_rating}</td>
+            <td onClick={() => handleClick(cardSet.id)}>{cardSet.id}</td>
+            <td onClick={() => handleClick(cardSet.id)}>{cardSet.name}</td>
+            <td onClick={() => handleClick(cardSet.id)}>
+              {cardSet.bonus_rating}
+            </td>
 
             {isAdmin && (
               <>
