@@ -3,10 +3,12 @@ import { ActionModal } from "../../ActionModal";
 
 export const CreateLocationModal = () => {
   return (
-    <ActionModal
-      title="Create Location"
-      variant="accent"
-      ActionComponent={CreateLocationForm}
-    />
+    <div>
+      <ActionModal
+        title="Create Location"
+        variant="accent"
+        ActionComponent={CreateLocationForm}
+      />
+    </div>
   );
 };

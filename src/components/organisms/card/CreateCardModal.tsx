@@ -3,8 +3,10 @@ import { Modal } from "../../molecules/Modal";
 
 export const CreateCardModal = () => {
   return (
-    <Modal title="Create Card" variant="accent">
-      <CreateCardForm />
-    </Modal>
+    <div>
+      <Modal title="Create Card" variant="accent">
+        <CreateCardForm />
+      </Modal>
+    </div>
   );
 };

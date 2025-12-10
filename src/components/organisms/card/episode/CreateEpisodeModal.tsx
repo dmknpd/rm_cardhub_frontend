@@ -3,10 +3,12 @@ import { ActionModal } from "../../ActionModal";
 
 export const CreateEpisodeModal = () => {
   return (
-    <ActionModal
-      title="Create Episode"
-      variant="accent"
-      ActionComponent={CreateEpisodeForm}
-    />
+    <div>
+      <ActionModal
+        title="Create Episode"
+        variant="accent"
+        ActionComponent={CreateEpisodeForm}
+      />
+    </div>
   );
 };

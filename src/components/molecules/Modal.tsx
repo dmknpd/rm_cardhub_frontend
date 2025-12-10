@@ -29,7 +29,7 @@ export const Modal = forwardRef<ModalRef, ModalProps>(
 
     return (
       <>
-        <div>
+        <div className="w-full">
           <Button onClick={openModal} variant={variant} className={className}>
             {title}
           </Button>

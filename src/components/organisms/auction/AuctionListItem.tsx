@@ -26,10 +26,11 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
         <div className="relative">
           <CardItem card={cardForRender} />
 
+          {/* Countdown */}
           <div
             className={clsx(
               "absolute top-[9px] right-3 badge badge-lg text-sm font-bold",
-              isEnded ? "badge-error" : "badge-success"
+              isEnded ? "badge-error" : "badge-accent"
             )}
           >
             {isEnded ? "Ended" : <Countdown endTime={auction.end_time} />}
