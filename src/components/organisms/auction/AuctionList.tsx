@@ -1,5 +1,6 @@
 import { Pagination } from "../../molecules/Pagination";
 import type { Auction } from "../../../types/auctions/auction.type";
+import { AuctionListItem } from "./AuctionListItem";
 
 interface AuctionListProps {
   auctions: Auction[];
@@ -18,11 +19,9 @@ export const AuctionList = ({
 
   return (
     <div className="space-y-8">
-      <ul className="grid grid-cols-2 max-[480px]:mx-auto max-[480px]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+      <ul className="grid grid-cols-1 max-[480px]:mx-auto max-[480px]:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
         {auctions.map((auction) => (
-          <li key={auction.id}>
-            <div>{auction.userCard.card.name}</div>
-          </li>
+          <AuctionListItem auction={auction} key={auction.id} />
         ))}
       </ul>
 
