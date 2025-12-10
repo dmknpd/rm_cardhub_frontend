@@ -6,7 +6,7 @@ interface BidsInfoProps {
   bids: Bid[];
 }
 
-export const BidsInfo = ({ bids }: BidsInfoProps) => {
+export const BidsHistoryInfo = ({ bids }: BidsInfoProps) => {
   if (!bids || bids.length === 0) {
     return (
       <InfoContainer title="Bids">

@@ -2,7 +2,6 @@ import { NavLink } from "react-router-dom";
 import { CardItem } from "../card/CardItem";
 import type { Auction } from "../../../types/auctions/auction.type";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
 import { getSecondsLeft } from "../../../utils/calculateTimeLeft";
 import { Countdown } from "../../molecules/auction/Countdown";
 
