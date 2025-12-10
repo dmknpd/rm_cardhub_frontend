@@ -4,6 +4,7 @@ import { NotFoundPage } from "../../templates/NotFoundPage";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { CardItem } from "../../organisms/card/CardItem";
 import { useGetAuctionByIdQuery } from "../../../services/api/auction/auction.api";
+import { AuctionInfoBlock } from "../../organisms/auction/AuctionInfoBlock";
 
 export const AuctionPage = () => {
   const { id } = useParams();
@@ -32,7 +33,7 @@ export const AuctionPage = () => {
             </div>
           </div>
 
-          <div>{auction.createdBy.login}</div>
+          <AuctionInfoBlock auction={auction} />
         </div>
       </div>
     </Layout>
