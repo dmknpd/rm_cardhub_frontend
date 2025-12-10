@@ -1,5 +1,6 @@
 import type { AuctionFullInfo } from "../../../types/auctions/auction.type";
 import { CardInfo } from "../card/CardInfo";
+import { AuctionBidPanel } from "./AuctionBidPanel";
 import { AuctionInfo } from "./AuctionInfo";
 import { BidsInfo } from "./BidsInfo";
 
@@ -13,6 +14,7 @@ export const AuctionInfoBlock = ({ auction }: AuctionInfoBlockProps) => {
 
   return (
     <div className="space-y-6 flex flex-col items-center">
+      <AuctionBidPanel auction={auction} />
       <AuctionInfo auction={auction} />
       <BidsInfo bids={bids} />
       <CardInfo card={card} />

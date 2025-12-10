@@ -3,7 +3,8 @@ import { CardItem } from "../card/CardItem";
 import type { Auction } from "../../../types/auctions/auction.type";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
-import { calculateTimeLeft } from "../../../utils/calculateTimeLeft";
+import { getSecondsLeft } from "../../../utils/calculateTimeLeft";
+import { Countdown } from "../../molecules/auction/Countdown";
 
 interface AuctionListItemProps {
   auction: Auction;
@@ -13,17 +14,7 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   const card = auction.userCard.card;
   const seller = auction.createdBy.login;
 
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(auction.end_time));
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(auction.end_time));
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [auction.end_time]);
-
-  const isEnded = timeLeft === "Ended";
+  const isEnded = getSecondsLeft(auction.end_time) === 0;
 
   const cardForRender = {
     ...card,
@@ -36,14 +27,13 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
         <div className="relative">
           <CardItem card={cardForRender} />
 
-          {/* Timer */}
           <div
             className={clsx(
               "absolute top-[9px] right-3 badge badge-lg text-sm font-bold",
-              timeLeft === "Ended" ? "badge-error" : "badge-success"
+              isEnded ? "badge-error" : "badge-success"
             )}
           >
-            {timeLeft}
+            {isEnded ? "Ended" : <Countdown endTime={auction.end_time} />}
           </div>
 
           {/* Seller */}
