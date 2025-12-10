@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { CardItem } from "../card/CardItem";
 import type { Auction } from "../../../types/auctions/auction.type";
 import clsx from "clsx";
+import { useEffect, useState } from "react";
 
 interface AuctionListItemProps {
   auction: Auction;
@@ -9,14 +10,9 @@ interface AuctionListItemProps {
 
 export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   const card = auction.userCard.card;
-  const seller = auction.userCard.user?.login || "unknown";
+  const seller = auction.createdBy.login;
 
-  const cardForRender = {
-    ...card,
-    isCollected: auction.active ? card.isCollected : false,
-  };
-
-  const getTimeLeft = () => {
+  const calculateTimeLeft = () => {
     const diff = new Date(auction.end_time).getTime() - Date.now();
     if (diff <= 0) return "Ended";
 
@@ -31,7 +27,22 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
     return `${seconds}s left`;
   };
 
-  const timeLeft = getTimeLeft();
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [auction.end_time]);
+
+  const isEnded = timeLeft === "Ended";
+
+  const cardForRender = {
+    ...card,
+    isCollected: !isEnded && auction.active ? card.isCollected : false,
+  };
 
   return (
     <li className="list-none transition-all duration-300 hover:scale-105">

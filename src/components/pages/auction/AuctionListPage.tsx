@@ -6,7 +6,7 @@ import { SectionHeader } from "../../atoms/SectionHeader";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { AuctionList } from "../../organisms/auction/AuctionList";
 import { useGetAuctionsPaginatedQuery } from "../../../services/api/auction/auction.api";
-import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModa";
+import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModal";
 
 export const AuctionListPage = () => {
   const { isAdmin } = useAuth();
