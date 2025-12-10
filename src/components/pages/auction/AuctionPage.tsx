@@ -1,0 +1,40 @@
+import { useParams } from "react-router-dom";
+import { Layout } from "../../templates/Layout";
+import { NotFoundPage } from "../../templates/NotFoundPage";
+import { LoadingPage } from "../../templates/LoadingPage";
+import { CardItem } from "../../organisms/card/CardItem";
+import { useGetAuctionByIdQuery } from "../../../services/api/auction/auction.api";
+
+export const AuctionPage = () => {
+  const { id } = useParams();
+  const numId = Number(id);
+
+  const { data, isError, isLoading } = useGetAuctionByIdQuery(numId);
+
+  if (isLoading) {
+    return <LoadingPage />;
+  }
+
+  if (isError || !data?.data) {
+    return <NotFoundPage entity="Card" />;
+  }
+
+  const auction = data.data;
+  const card = auction.userCard.card;
+
+  return (
+    <Layout>
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+          <div className="flex justify-center">
+            <div className="md:w-full max-w-sm h-fit md:sticky md:top-20">
+              <CardItem card={card} />
+            </div>
+          </div>
+
+          <div>{auction.createdBy.login}</div>
+        </div>
+      </div>
+    </Layout>
+  );
+};

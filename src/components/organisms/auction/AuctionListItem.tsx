@@ -3,6 +3,7 @@ import { CardItem } from "../card/CardItem";
 import type { Auction } from "../../../types/auctions/auction.type";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
+import { calculateTimeLeft } from "../../../utils/calculateTimeLeft";
 
 interface AuctionListItemProps {
   auction: Auction;
@@ -12,26 +13,11 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   const card = auction.userCard.card;
   const seller = auction.createdBy.login;
 
-  const calculateTimeLeft = () => {
-    const diff = new Date(auction.end_time).getTime() - Date.now();
-    if (diff <= 0) return "Ended";
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    if (days > 0) return `${days}d ${hours}h left`;
-    if (hours > 0) return `${hours}h ${minutes}m left`;
-    if (minutes > 0) return `${minutes}m ${seconds}s left`;
-    return `${seconds}s left`;
-  };
-
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(auction.end_time));
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      setTimeLeft(calculateTimeLeft(auction.end_time));
     }, 1000);
 
     return () => clearInterval(interval);
