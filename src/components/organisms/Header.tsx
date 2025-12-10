@@ -12,6 +12,7 @@ export const Header = () => {
 
   const navigation = [
     { name: "Cards", to: "/cards" },
+    { name: "Card Sets", to: "/card-sets" },
     { name: "Locations", to: "/locations" },
     { name: "Episodes", to: "/episodes" },
     { name: "Users", to: "/users" },

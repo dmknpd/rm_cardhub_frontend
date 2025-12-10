@@ -2,7 +2,7 @@ import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
 interface TableProps extends ChildrenProps {
   columns: string[];
-  isAdmin: boolean;
+  isAdmin?: boolean;
   withActions?: boolean;
 }
 

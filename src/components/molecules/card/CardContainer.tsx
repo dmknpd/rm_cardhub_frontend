@@ -11,13 +11,15 @@ const rarityColors: Record<CardRarityType, string> = {
 
 interface CardProps extends ChildrenProps {
   rarity: CardRarityType;
+  className?: string;
 }
 
-export const CardContainer = ({ rarity, children }: CardProps) => (
+export const CardContainer = ({ rarity, children, className }: CardProps) => (
   <div
     className={clsx(
       "relative card max-w-fit max-h-fit bg-base-200 border-2 shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:brightness-110",
-      rarityColors[rarity]
+      rarityColors[rarity],
+      className
     )}
   >
     {children}

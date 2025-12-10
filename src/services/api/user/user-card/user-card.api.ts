@@ -1,0 +1,38 @@
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../../types/ApiResponse.type";
+import type { GetPaginatedParams } from "../../../../types/pagination.type";
+import type { User } from "../../../../types/user/user.type";
+import type { UserCard } from "../../../../types/user/user-card/user-card.type";
+import { baseApi } from "../../api";
+import type { AddUserCardFormData } from "../../../validation/user/user-card/add-user-card.schema";
+
+const userCardApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getUserCardsPaginated: builder.query<
+      ApiResponseWithPagination<{ userCards: UserCard[]; user: User }>,
+      { id: number; data: GetPaginatedParams }
+    >({
+      query: ({ id, data }) => ({
+        url: `/users/${id}/cards`,
+        method: "GET",
+        params: { page: data.page, limit: data.limit },
+      }),
+      providesTags: ["UserCard"],
+    }),
+    addUserCard: builder.mutation<
+      ApiResponse<UserCard>,
+      { id: number; data: AddUserCardFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/users/${id}/cards/${data.cardId}`,
+        method: "POST",
+      }),
+      invalidatesTags: ["UserCard"],
+    }),
+  }),
+});
+
+export const { useGetUserCardsPaginatedQuery, useAddUserCardMutation } =
+  userCardApi;

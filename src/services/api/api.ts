@@ -21,6 +21,8 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
+let refreshPromise: Promise<void> | null = null;
+
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
   unknown,
@@ -29,18 +31,32 @@ export const baseQueryWithReauth: BaseQueryFn<
   let result = await baseQuery(args, api, extraOptions);
 
   if (result.error && result.error.status === 401) {
-    const refreshResult = (await baseQuery(
-      "/auth/refresh",
-      api,
-      extraOptions
-    )) as ApiResponse<{ accessToken: string }>;
+    if (!refreshPromise) {
+      refreshPromise = (async () => {
+        try {
+          const refreshResult = (await baseQuery(
+            { method: "POST", url: "/auth/refresh" },
+            api,
+            extraOptions
+          )) as ApiResponse<{ accessToken: string }>;
 
-    if (refreshResult.data) {
-      api.dispatch(setAccessToken(refreshResult.data.accessToken));
+          if (refreshResult.data) {
+            api.dispatch(setAccessToken(refreshResult.data.accessToken));
+          } else {
+            api.dispatch(clearAuth());
+          }
+        } finally {
+          refreshPromise = null;
+        }
+      })();
+    }
 
+    await refreshPromise;
+
+    const state = api.getState() as RootState;
+    if (state.auth.accessToken) {
+      api.dispatch(baseApi.util.invalidateTags(["Auth"]));
       result = await baseQuery(args, api, extraOptions);
-    } else {
-      api.dispatch(clearAuth());
     }
   }
 
@@ -50,6 +66,14 @@ export const baseQueryWithReauth: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Auth", "User", "Card", "Location", "Episode", "UserCard"],
+  tagTypes: [
+    "Auth",
+    "User",
+    "Card",
+    "Location",
+    "Episode",
+    "UserCard",
+    "CardSet",
+  ],
   endpoints: () => ({}),
 });

@@ -10,7 +10,10 @@ import { NotFoundPage } from "./components/templates/NotFoundPage";
 import { LocationTablePage } from "./components/pages/card/location/LocationTablePage";
 import { EpisodeTablePage } from "./components/pages/card/episode/EpisodeTablePage";
 import { UserTablePage } from "./components/pages/user/UserTablePage";
-import { UserCardListPage } from "./components/pages/user/user_card/UserCardPage";
+import { UserCardListPage } from "./components/pages/user/user-card/UserCardPage";
+import { CardSetTablePage } from "./components/pages/card-set/CardSetTablePage";
+import { CardSetPage } from "./components/pages/card-set/CardSetPage";
+import { UserCardSetTablePage } from "./components/pages/card-set/UserCardSetTablePage";
 
 function App() {
   useInitAuth();
@@ -39,6 +42,15 @@ function App() {
 
           {/* --- Episode --- */}
           <Route path="/episodes" element={<EpisodeTablePage />} />
+
+          {/* --- Card Sets --- */}
+          <Route path="/card-sets" element={<CardSetTablePage />} />
+          <Route path="/profile/card-sets" element={<UserCardSetTablePage />} />
+          <Route
+            path="/users/:id/card-sets"
+            element={<UserCardSetTablePage />}
+          />
+          <Route path="/card-sets/:id" element={<CardSetPage />} />
         </Route>
 
         {/* --- Public --- */}
