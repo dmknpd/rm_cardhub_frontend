@@ -1,12 +1,12 @@
-import type { AuctionFullInfo } from "../../../types/auctions/auction.type";
-import { InfoField } from "../../atoms/InfoField";
-import { InfoContainer } from "../../molecules/InfoContainer";
+import type { AuctionFullInfo } from "../../../../types/auctions/auction.type";
+import { InfoField } from "../../../atoms/InfoField";
+import { InfoContainer } from "../../../molecules/InfoContainer";
 
-interface CurrentMaxBidInfoProps {
+interface BidInfoProps {
   auction: AuctionFullInfo;
 }
 
-export const AuctionBidInfo = ({ auction }: CurrentMaxBidInfoProps) => {
+export const BidInfo = ({ auction }: BidInfoProps) => {
   const bids = auction.bids;
 
   if (!bids || bids.length === 0) {

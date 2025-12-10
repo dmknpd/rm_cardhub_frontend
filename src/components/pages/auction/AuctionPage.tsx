@@ -5,7 +5,8 @@ import { LoadingPage } from "../../templates/LoadingPage";
 import { CardItem } from "../../organisms/card/CardItem";
 import { useGetAuctionByIdQuery } from "../../../services/api/auction/auction.api";
 import { AuctionInfoBlock } from "../../organisms/auction/AuctionInfoBlock";
-import { AuctionBidInfo } from "../../organisms/auction/AuctionBidInfo";
+import { BidInfo } from "../../organisms/auction/bid/BidInfo";
+import { AuctionBidPanel } from "../../organisms/auction/AuctionBidPanel";
 
 export const AuctionPage = () => {
   const { id } = useParams();
@@ -31,11 +32,14 @@ export const AuctionPage = () => {
           <div className="flex justify-center">
             <div className="w-full h-fit md:sticky md:top-20 flex flex-col gap-8 items-center">
               <CardItem card={card} />
-              <AuctionBidInfo auction={auction} />
+              <BidInfo auction={auction} />
             </div>
           </div>
 
-          <AuctionInfoBlock auction={auction} />
+          <div className="flex flex-col items-center w-full gap-6">
+            <AuctionBidPanel auction={auction} />
+            <AuctionInfoBlock auction={auction} />
+          </div>
         </div>
       </div>
     </Layout>

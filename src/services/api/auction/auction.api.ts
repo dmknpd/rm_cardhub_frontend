@@ -7,8 +7,10 @@ import type { GetPaginatedParams } from "../../../types/pagination.type";
 import type {
   Auction,
   AuctionFullInfo,
+  Bid,
 } from "../../../types/auctions/auction.type";
 import type { AuctionFormData } from "../../validation/auction/auction.schema";
+import type { BidFormData } from "../../validation/auction/bid/bid.schema";
 
 const auctionApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -45,6 +47,19 @@ const auctionApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Auction"],
     }),
+
+    // Bid
+    createBid: builder.mutation<
+      ApiResponse<Bid>,
+      { id: number; data: BidFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `auctions/${id}/bids`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Auction"],
+    }),
   }),
 });
 
@@ -53,4 +68,5 @@ export const {
   useGetAuctionByIdQuery,
   useCreateAuctionMutation,
   useDeleteAuctionMutation,
+  useCreateBidMutation,
 } = auctionApi;
