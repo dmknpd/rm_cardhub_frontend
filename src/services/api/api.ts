@@ -8,7 +8,11 @@ import {
 
 import { BACKEND_HOST } from "../../config/config";
 import type { RootState } from "../../store/store";
-import { clearAuth, setAccessToken } from "../../store/auth/auth.slice";
+import {
+  clearAuth,
+  setAccessToken,
+  setAuthLoading,
+} from "../../store/auth/auth.slice";
 import type { ApiResponse } from "../../types/ApiResponse.type";
 
 const baseQuery = fetchBaseQuery({
@@ -34,6 +38,8 @@ export const baseQueryWithReauth: BaseQueryFn<
     if (!refreshPromise) {
       refreshPromise = (async () => {
         try {
+          api.dispatch(setAuthLoading(true));
+
           const refreshResult = (await baseQuery(
             { method: "POST", url: "/auth/refresh" },
             api,
@@ -46,6 +52,7 @@ export const baseQueryWithReauth: BaseQueryFn<
             api.dispatch(clearAuth());
           }
         } finally {
+          api.dispatch(setAuthLoading(false));
           refreshPromise = null;
         }
       })();
