@@ -71,7 +71,11 @@ export const ChatListPage = () => {
   return (
     <Layout>
       <SectionHeader title="Chats"></SectionHeader>
-      <ChatList chats={chats} />
+      <div className="flex gap-8 flex-1">
+        <ChatList chats={chats} />
+
+        <div className="bg-gray-700 flex-1">chat</div>
+      </div>
     </Layout>
   );
 };

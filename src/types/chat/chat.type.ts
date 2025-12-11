@@ -1,6 +1,7 @@
 export interface Chat {
   id: number;
   users: Sender[];
+  messages?: Message[];
   created_at: Date;
 }
 

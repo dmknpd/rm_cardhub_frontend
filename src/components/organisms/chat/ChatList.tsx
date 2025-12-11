@@ -1,4 +1,5 @@
 import type { Chat } from "../../../types/chat/chat.type";
+import { ChatListItem } from "./ChatListItem";
 
 interface ChatListProps {
   chats: Chat[];
@@ -9,16 +10,10 @@ interface ChatListProps {
 
 export const ChatList = ({ chats }: ChatListProps) => {
   return (
-    <div className="space-y-8">
-      <ul className="flex flex-col gap-8">
-        {chats.map((chat) => (
-          <div className="flex flex-col gap-4">
-            {chat.users.map((user) => (
-              <div>{user.login}</div>
-            ))}
-          </div>
-        ))}
-      </ul>
-    </div>
+    <ul className="flex flex-col gap-4 overflow-y-auto">
+      {chats.map((chat) => (
+        <ChatListItem chat={chat} key={chat.id} />
+      ))}
+    </ul>
   );
 };
