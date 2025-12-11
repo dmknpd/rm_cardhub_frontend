@@ -8,7 +8,7 @@ import { NavItem } from "../molecules/NavItem";
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { login, isAuthLoading } = useAuth();
+  const { login, isAuthLoading, accessToken } = useAuth();
 
   const navigation = [
     { name: "Cards", to: "/cards" },
@@ -17,6 +17,7 @@ export const Header = () => {
     { name: "Episodes", to: "/episodes" },
     { name: "Auctions", to: "/auctions" },
     { name: "Users", to: "/users" },
+    { name: "Chats", to: "/chats" },
     { name: login, to: "/profile" },
   ];
 
@@ -36,7 +37,7 @@ export const Header = () => {
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <AuthButtons isLoggedIn={!!login} />
+            <AuthButtons isLoggedIn={!!accessToken} />
           )}
         </nav>
 
@@ -76,7 +77,7 @@ export const Header = () => {
                 </li>
               ))}
 
-            <AuthButtons isLoggedIn={!!login} />
+            <AuthButtons isLoggedIn={!!accessToken} />
           </ul>
         </div>
       )}
