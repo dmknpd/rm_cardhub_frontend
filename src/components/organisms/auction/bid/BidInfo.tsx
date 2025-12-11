@@ -1,25 +1,23 @@
-import type { AuctionFullInfo } from "../../../../types/auctions/auction.type";
+import type {
+  AuctionFullInfo,
+  Bid,
+} from "../../../../types/auctions/auction.type";
 import { InfoField } from "../../../atoms/InfoField";
 import { InfoContainer } from "../../../molecules/InfoContainer";
 
 interface BidInfoProps {
   auction: AuctionFullInfo;
+  maxBid: Bid | null;
 }
 
-export const BidInfo = ({ auction }: BidInfoProps) => {
-  const bids = auction.bids;
-
-  if (!bids || bids.length === 0) {
+export const BidInfo = ({ auction, maxBid }: BidInfoProps) => {
+  if (!maxBid) {
     return (
       <InfoContainer title="Current Max Bid">
         <div className="text-center">No bids yet</div>
       </InfoContainer>
     );
   }
-
-  const maxBid = bids.reduce((prev, current) =>
-    current.amount > prev.amount ? current : prev
-  );
 
   return (
     <InfoContainer title={auction.active ? "Current Max Bid" : "Winner"}>
@@ -29,7 +27,7 @@ export const BidInfo = ({ auction }: BidInfoProps) => {
           label="Placed at"
           value={new Date(maxBid.created_at).toLocaleString()}
         />
-        {!auction.active && bids.length > 0 && (
+        {!auction.active && maxBid && (
           <InfoField label="Winner" value={maxBid.user.login} />
         )}
       </div>

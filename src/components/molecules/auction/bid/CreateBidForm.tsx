@@ -8,7 +8,10 @@ import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
 import { useCreateBidMutation } from "../../../../services/api/auction/auction.api";
 import { FormField } from "../../FormField";
-import type { AuctionFullInfo } from "../../../../types/auctions/auction.type";
+import type {
+  AuctionFullInfo,
+  Bid,
+} from "../../../../types/auctions/auction.type";
 import {
   bidSchema,
   type BidFormData,
@@ -16,9 +19,14 @@ import {
 
 interface CreateBidFormProps extends CloseModalProp {
   auction: AuctionFullInfo;
+  maxBid: Bid | null;
 }
 
-export const CreateBidForm = ({ auction, closeModal }: CreateBidFormProps) => {
+export const CreateBidForm = ({
+  auction,
+  maxBid,
+  closeModal,
+}: CreateBidFormProps) => {
   const [createBid, { isLoading }] = useCreateBidMutation();
 
   const {
@@ -28,6 +36,11 @@ export const CreateBidForm = ({ auction, closeModal }: CreateBidFormProps) => {
     setError,
   } = useForm<BidFormData>({
     resolver: zodResolver(bidSchema),
+    defaultValues: {
+      amount: maxBid
+        ? maxBid.amount + auction.min_bid_step
+        : auction.start_price + auction.min_bid_step,
+    },
   });
 
   const onSubmit = async (createBidData: BidFormData) => {

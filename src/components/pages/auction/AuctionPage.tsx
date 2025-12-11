@@ -22,8 +22,9 @@ export const AuctionPage = () => {
     return <NotFoundPage entity="Card" />;
   }
 
-  const auction = data.data;
+  const auction = data.data.auction;
   const card = auction.userCard.card;
+  const maxBid = data.data.maxBid;
 
   return (
     <Layout>
@@ -32,12 +33,12 @@ export const AuctionPage = () => {
           <div className="flex justify-center">
             <div className="w-full h-fit md:sticky md:top-20 flex flex-col gap-8 items-center">
               <CardItem card={card} />
-              <BidInfo auction={auction} />
+              <BidInfo auction={auction} maxBid={maxBid} />
             </div>
           </div>
 
           <div className="flex flex-col items-center w-full gap-6">
-            <AuctionBidPanel auction={auction} />
+            <AuctionBidPanel auction={auction} maxBid={maxBid} />
             <AuctionInfoBlock auction={auction} />
           </div>
         </div>

@@ -25,7 +25,10 @@ const auctionApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Auction"],
     }),
-    getAuctionById: builder.query<ApiResponse<AuctionFullInfo>, number>({
+    getAuctionById: builder.query<
+      ApiResponse<{ auction: AuctionFullInfo; maxBid: Bid | null }>,
+      number
+    >({
       query: (id) => ({
         url: `/auctions/${id}`,
         method: "GET",
