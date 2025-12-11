@@ -3,14 +3,11 @@ import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
-import { useAuth } from "../../../hooks/auth/useAuth";
 import { AuctionList } from "../../organisms/auction/AuctionList";
 import { useGetAuctionsPaginatedQuery } from "../../../services/api/auction/auction.api";
 import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModal";
 
 export const AuctionListPage = () => {
-  const { isAdmin } = useAuth();
-
   const [page, setPage] = useState(1);
   const limit = 20;
 
@@ -20,7 +17,7 @@ export const AuctionListPage = () => {
       limit,
     },
     {
-      pollingInterval: 20000,
+      pollingInterval: 10000,
       refetchOnFocus: true,
       refetchOnReconnect: true,
     }
@@ -40,7 +37,7 @@ export const AuctionListPage = () => {
   return (
     <Layout>
       <SectionHeader title="All Auctions">
-        {isAdmin && <CreateAuctionModal />}
+        <CreateAuctionModal />
       </SectionHeader>
       <AuctionList
         auctions={auctions}

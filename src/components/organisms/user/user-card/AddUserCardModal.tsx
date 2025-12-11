@@ -7,11 +7,13 @@ interface AddUserCardModalProps {
 
 export const AddUserCardModal = ({ userId }: AddUserCardModalProps) => {
   return (
-    <ActionModal
-      title="Add User Card"
-      variant="accent"
-      ActionComponent={AddUserCardForm}
-      actionProps={{ userId }}
-    />
+    <div>
+      <ActionModal
+        title="Add User Card"
+        variant="accent"
+        ActionComponent={AddUserCardForm}
+        actionProps={{ userId }}
+      />
+    </div>
   );
 };

@@ -1,3 +1,4 @@
+import { useAuth } from "../../../../hooks/auth/useAuth";
 import type {
   AuctionFullInfo,
   Bid,
@@ -11,6 +12,8 @@ interface BidInfoProps {
 }
 
 export const BidInfo = ({ auction, maxBid }: BidInfoProps) => {
+  const { userId } = useAuth();
+
   if (!maxBid) {
     return (
       <InfoContainer title="Current Max Bid">
@@ -28,7 +31,12 @@ export const BidInfo = ({ auction, maxBid }: BidInfoProps) => {
           value={new Date(maxBid.created_at).toLocaleString()}
         />
         {!auction.active && maxBid && (
-          <InfoField label="Winner" value={maxBid.user.login} />
+          <InfoField
+            label={auction.active ? "Bid owner" : "Winner"}
+            value={`${maxBid.user.login} ${
+              userId === maxBid.user.id && "(you)"
+            }`}
+          />
         )}
       </div>
     </InfoContainer>
