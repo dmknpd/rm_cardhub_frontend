@@ -17,7 +17,7 @@ export const CardItem = ({ card, className }: CardItemProps) => {
   return (
     <CardContainer
       rarity={card.rarity}
-      className={clsx("w-60 shrink-0", opacityClass, className)}
+      className={clsx(opacityClass, className)}
     >
       <CardImage src={card.image} alt={card.name} />
 
