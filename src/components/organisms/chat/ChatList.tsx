@@ -10,7 +10,7 @@ interface ChatListProps {
 
 export const ChatList = ({ chats }: ChatListProps) => {
   return (
-    <ul className="flex flex-col gap-4 overflow-y-auto">
+    <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
       {chats.map((chat) => (
         <ChatListItem chat={chat} key={chat.id} />
       ))}

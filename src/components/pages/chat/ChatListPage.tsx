@@ -66,12 +66,28 @@ export const ChatListPage = () => {
       ],
       created_at: new Date("2025-12-10T14:20:00Z"),
     },
+    {
+      id: 6,
+      users: [
+        { id: 1, login: "alice" },
+        { id: 7, login: "rubick" },
+      ],
+      created_at: new Date("2025-12-10T14:20:00Z"),
+    },
+    {
+      id: 7,
+      users: [
+        { id: 1, login: "alice" },
+        { id: 8, login: "solo" },
+      ],
+      created_at: new Date("2025-12-10T14:20:00Z"),
+    },
   ];
 
   return (
     <Layout>
       <SectionHeader title="Chats"></SectionHeader>
-      <div className="flex gap-8 flex-1">
+      <div className="flex gap-8 max-h-[calc(100vh-200px)]">
         <ChatList chats={chats} />
 
         <div className="bg-gray-700 flex-1">chat</div>
