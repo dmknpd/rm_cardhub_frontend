@@ -14,10 +14,17 @@ export const AuctionListPage = () => {
   const [page, setPage] = useState(1);
   const limit = 20;
 
-  const { data, isLoading, isError } = useGetAuctionsPaginatedQuery({
-    page,
-    limit,
-  });
+  const { data, isLoading, isError } = useGetAuctionsPaginatedQuery(
+    {
+      page,
+      limit,
+    },
+    {
+      pollingInterval: 20000,
+      refetchOnFocus: true,
+      refetchOnReconnect: true,
+    }
+  );
 
   if (isLoading) {
     return <LoadingPage />;

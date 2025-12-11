@@ -12,7 +12,12 @@ export const AuctionPage = () => {
   const { id } = useParams();
   const numId = Number(id);
 
-  const { data, isError, isLoading } = useGetAuctionByIdQuery(numId);
+  const { data, isError, isLoading } = useGetAuctionByIdQuery(numId, {
+    pollingInterval: 4000,
+    skip: !numId || isNaN(numId),
+    refetchOnFocus: true,
+    refetchOnReconnect: true,
+  });
 
   if (isLoading) {
     return <LoadingPage />;
