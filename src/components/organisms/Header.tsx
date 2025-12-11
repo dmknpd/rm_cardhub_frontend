@@ -20,8 +20,6 @@ export const Header = () => {
     { name: login, to: "/profile" },
   ];
 
-  const isLoggedIn = !!login;
-
   return (
     <header className="navbar bg-gray-800 text-gray-200 shadow-md relative">
       <div className="container mx-auto flex items-center justify-between px-4 py-1">
@@ -38,7 +36,7 @@ export const Header = () => {
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <AuthButtons isLoggedIn={isLoggedIn} />
+            <AuthButtons isLoggedIn={!!login} />
           )}
         </nav>
 
@@ -78,7 +76,7 @@ export const Header = () => {
                 </li>
               ))}
 
-            <AuthButtons isLoggedIn={isLoggedIn} />
+            <AuthButtons isLoggedIn={!!login} />
           </ul>
         </div>
       )}
