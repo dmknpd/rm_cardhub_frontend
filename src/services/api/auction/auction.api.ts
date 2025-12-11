@@ -61,7 +61,11 @@ const auctionApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: (result, error, { id }) => [{ type: "Auction", id }],
+      invalidatesTags: (result, error, { id }) => [
+        { type: "Auction", id },
+        "AuctionList",
+        "Balance",
+      ],
     }),
   }),
 });

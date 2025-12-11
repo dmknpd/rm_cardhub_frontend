@@ -80,6 +80,7 @@ export const baseApi = createApi({
   tagTypes: [
     "Auth",
     "User",
+    "Balance",
     "Card",
     "Location",
     "Episode",
