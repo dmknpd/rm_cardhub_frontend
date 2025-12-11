@@ -34,7 +34,11 @@ export const baseQueryWithReauth: BaseQueryFn<
 > = async (args, api, extraOptions) => {
   let result = await baseQuery(args, api, extraOptions);
 
-  if (result.error && result.error.status === 401) {
+  const url = typeof args === "string" ? args : args.url;
+  const isAuthRequest =
+    url.includes("/auth/login") || url.includes("/auth/refresh");
+
+  if (result.error && result.error.status === 401 && !isAuthRequest) {
     if (!refreshPromise) {
       refreshPromise = (async () => {
         try {
