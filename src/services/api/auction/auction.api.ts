@@ -23,7 +23,7 @@ const auctionApi = baseApi.injectEndpoints({
         method: "GET",
         params: { page, limit, search },
       }),
-      providesTags: ["Auction"],
+      providesTags: ["AuctionList"],
     }),
     getAuctionById: builder.query<
       ApiResponse<{ auction: AuctionFullInfo; maxBid: Bid | null }>,
@@ -33,7 +33,7 @@ const auctionApi = baseApi.injectEndpoints({
         url: `/auctions/${id}`,
         method: "GET",
       }),
-      providesTags: ["Auction"],
+      providesTags: (result, error, id) => [{ type: "Auction", id }],
     }),
     createAuction: builder.mutation<ApiResponse<Auction>, AuctionFormData>({
       query: (data) => ({
@@ -41,14 +41,14 @@ const auctionApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Auction"],
+      invalidatesTags: ["AuctionList"],
     }),
     deleteAuction: builder.mutation<ApiResponse<Auction>, number>({
       query: (id) => ({
         url: `/auctions/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Auction"],
+      invalidatesTags: ["AuctionList"],
     }),
 
     // Bid
@@ -61,7 +61,7 @@ const auctionApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Auction"],
+      invalidatesTags: (result, error, { id }) => [{ type: "Auction", id }],
     }),
   }),
 });
