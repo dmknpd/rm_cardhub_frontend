@@ -1,31 +1,11 @@
 import { useState } from "react";
-import { LoadingPage } from "../../templates/LoadingPage";
-import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
-import { AuctionList } from "../../organisms/auction/AuctionList";
-import { useGetAuctionsPaginatedQuery } from "../../../services/api/auction/auction.api";
-import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModal";
 import { ChatList } from "../../organisms/chat/ChatList";
 import { ChatWindow } from "../../organisms/chat/ChatWindow";
 
 export const ChatPage = () => {
   const [chatId, setChatId] = useState<number | null>(null);
-  // const [page, setPage] = useState(1);
-  // const limit = 20;
-
-  // const { data, isLoading, isError } = useGetAuctionsPaginatedQuery({
-  //   page,
-  //   limit,
-  // });
-
-  // if (isLoading) {
-  //   return <LoadingPage />;
-  // }
-
-  // if (isError || !data?.data) {
-  //   return <NotFoundPage entity="Cards" />;
-  // }
 
   const chats = [
     {

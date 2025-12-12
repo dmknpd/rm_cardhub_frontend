@@ -8,10 +8,10 @@ interface RouteGuardProps {
 
 const RouteGuard = ({ type }: RouteGuardProps) => {
   const { accessToken, isAuthLoading, role } = useAuth();
-
-  // if (isAuthLoading) {
-  //   return <LoadingPage />;
-  // }
+  console.log("GUARD TOKEN", accessToken);
+  if (isAuthLoading) {
+    return <LoadingPage />;
+  }
 
   if (type === "protected" && !accessToken) return <Navigate to="/" replace />;
 

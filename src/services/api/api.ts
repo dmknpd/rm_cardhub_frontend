@@ -44,6 +44,7 @@ export const baseQueryWithReauth: BaseQueryFn<
             extraOptions
           )) as ApiResponse<{ accessToken: string }>;
           if (refreshResult.data) {
+            console.log("NEW TOKEN", refreshResult);
             api.dispatch(setAccessToken(refreshResult.data.accessToken));
           } else {
             api.dispatch(clearAuth());
