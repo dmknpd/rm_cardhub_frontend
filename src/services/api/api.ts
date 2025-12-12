@@ -79,6 +79,7 @@ export const baseApi = createApi({
     "CardSet",
     "AuctionList",
     "Auction",
+    "Chat",
   ],
   endpoints: () => ({}),
 });
