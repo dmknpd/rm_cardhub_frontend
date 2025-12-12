@@ -10,13 +10,27 @@ export const ChatListItem = ({ chat }: ChatListItemProps) => {
   const otherUser = chat.users.find((user) => user.id !== userId);
   if (!otherUser) return null;
 
+  const lastMessage =
+    chat.messages && chat.messages.length > 0
+      ? chat.messages[chat.messages.length - 1]
+      : null;
+
   return (
-    <li className="bg-gray-800 w-64 px-4 py-2">
+    <li className="bg-gray-800 w-64 px-4 py-2 cursor-pointer">
       <div className="flex flex-col gap-2">
         <p className="text-xl font-bold">{otherUser.login}</p>
-        <p className="text-sm text-gray-400">
-          {otherUser.login} : "Hello, how are you?"
-        </p>
+
+        {lastMessage && (
+          <p className="text-sm text-gray-400">
+            <span className="font-semibold">
+              {lastMessage.sender.id === userId
+                ? "You"
+                : lastMessage.sender.login}
+            </span>
+            {": "}
+            {lastMessage.content}
+          </p>
+        )}
       </div>
     </li>
   );

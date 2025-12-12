@@ -16,7 +16,7 @@ import { CardSetPage } from "./components/pages/card-set/CardSetPage";
 import { UserCardSetTablePage } from "./components/pages/card-set/UserCardSetTablePage";
 import { AuctionListPage } from "./components/pages/auction/AuctionListPage";
 import { AuctionPage } from "./components/pages/auction/AuctionPage";
-import { ChatListPage } from "./components/pages/chat/ChatListPage";
+import { ChatPage } from "./components/pages/chat/ChatPage";
 
 function App() {
   useInitAuth();
@@ -60,7 +60,7 @@ function App() {
           <Route path="/auctions" element={<AuctionListPage />} />
 
           {/* Chat */}
-          <Route path="/chats" element={<ChatListPage />} />
+          <Route path="/chats" element={<ChatPage />} />
         </Route>
 
         {/* --- Public --- */}
