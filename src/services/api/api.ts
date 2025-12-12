@@ -42,10 +42,9 @@ export const baseQueryWithReauth: BaseQueryFn<
             { method: "POST", url: "/auth/refresh" },
             api,
             extraOptions
-          )) as ApiResponse<{ accessToken: string }>;
-          if (refreshResult.data) {
-            console.log("NEW TOKEN", refreshResult);
-            api.dispatch(setAccessToken(refreshResult.data.accessToken));
+          )) as { data: ApiResponse<{ accessToken: string }> };
+          if (refreshResult.data.data) {
+            api.dispatch(setAccessToken(refreshResult.data.data.accessToken));
           } else {
             api.dispatch(clearAuth());
           }
