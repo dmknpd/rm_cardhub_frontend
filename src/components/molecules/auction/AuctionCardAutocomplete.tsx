@@ -50,6 +50,7 @@ export const AuctionCardAutocomplete = ({
       onSelect={handleSelect}
       isLoading={isFetching}
       error={error}
+      optionKey="name"
     />
   );
 };
