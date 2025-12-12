@@ -39,10 +39,9 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
 
       if (data) {
         dispatch(setAccessToken(data.accessToken));
+        closeModal();
+        toast.success("Logged in successfully!");
       }
-
-      closeModal();
-      toast.success("Logged in successfully!");
     } catch (error) {
       handleApiFormError<LoginFormData>(error, setError);
     }

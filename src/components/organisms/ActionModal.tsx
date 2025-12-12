@@ -8,6 +8,7 @@ export interface ActionModalProps<T> extends ButtonVariant {
   ActionComponent: React.ComponentType<T & { closeModal: () => void }>;
   actionProps?: Partial<T>;
   className?: string;
+  disabled?: boolean;
 }
 
 export const ActionModal = <T,>({
@@ -16,6 +17,7 @@ export const ActionModal = <T,>({
   actionProps,
   variant,
   className,
+  disabled,
 }: ActionModalProps<T>) => {
   const modalControlRef = useRef<ModalRef>(null);
 
@@ -29,6 +31,7 @@ export const ActionModal = <T,>({
       title={title}
       variant={variant}
       className={className}
+      disabled={disabled}
     >
       <ActionComponent {...(actionProps as T)} closeModal={closeModal} />
     </Modal>

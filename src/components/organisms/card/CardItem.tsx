@@ -3,17 +3,22 @@ import { CardContainer } from "../../molecules/card/CardContainer";
 import { CardImage } from "../../molecules/card/CardImage";
 import { CardInfoBadge } from "../../atoms/card/CardInfoBadge";
 import type { Card } from "../../../types/card/card.type";
+import clsx from "clsx";
 
 export interface CardItemProps {
   card: Card;
+  className?: string;
 }
 
-export const CardItem = ({ card }: CardItemProps) => {
+export const CardItem = ({ card, className }: CardItemProps) => {
   const opacityClass =
     card.isCollected === false ? "grayscale brightness-75 opacity-80" : "";
 
   return (
-    <CardContainer rarity={card.rarity} className={opacityClass}>
+    <CardContainer
+      rarity={card.rarity}
+      className={clsx(opacityClass, className)}
+    >
       <CardImage src={card.image} alt={card.name} />
 
       <div className="card-body gap-6 pt-1 pb-3 px-4 text-center justify-between text-white relative z-10">

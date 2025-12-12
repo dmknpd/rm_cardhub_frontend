@@ -1,12 +1,12 @@
 import { InfoField } from "../../atoms/InfoField";
-import type { CardFullInfo } from "../../../types/card/card.type";
+import type { Card, CardFullInfo } from "../../../types/card/card.type";
 import { EditCardModal } from "./EditCardModal";
 import { DeleteCardModal } from "./DeleteCardModal";
 import { InfoContainer } from "../../molecules/InfoContainer";
 
 interface CardInfoProps {
-  card: CardFullInfo;
-  isAdmin: boolean;
+  card: CardFullInfo | Card;
+  isAdmin?: boolean;
 }
 
 export const CardInfo = ({ card, isAdmin }: CardInfoProps) => {

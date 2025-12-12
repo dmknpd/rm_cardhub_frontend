@@ -1,0 +1,79 @@
+import { baseApi } from "../api";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
+import type { GetPaginatedParams } from "../../../types/pagination.type";
+import type {
+  Auction,
+  AuctionFullInfo,
+  Bid,
+} from "../../../types/auctions/auction.type";
+import type { AuctionFormData } from "../../validation/auction/auction.schema";
+import type { BidFormData } from "../../validation/auction/bid/bid.schema";
+
+const auctionApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getAuctionsPaginated: builder.query<
+      ApiResponseWithPagination<Auction[]>,
+      GetPaginatedParams
+    >({
+      query: ({ page = 1, limit = 20, search }) => ({
+        url: "/auctions",
+        method: "GET",
+        params: { page, limit, search },
+      }),
+      providesTags: ["AuctionList"],
+    }),
+    getAuctionById: builder.query<
+      ApiResponse<{ auction: AuctionFullInfo; maxBid: Bid | null }>,
+      number
+    >({
+      query: (id) => ({
+        url: `/auctions/${id}`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => [{ type: "Auction", id }],
+    }),
+    createAuction: builder.mutation<ApiResponse<Auction>, AuctionFormData>({
+      query: (data) => ({
+        url: "/auctions",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["AuctionList"],
+    }),
+    deleteAuction: builder.mutation<ApiResponse<Auction>, number>({
+      query: (id) => ({
+        url: `/auctions/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["AuctionList"],
+    }),
+
+    // Bid
+    createBid: builder.mutation<
+      ApiResponse<Bid>,
+      { id: number; data: BidFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `auctions/${id}/bids`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: (result, error, { id }) => [
+        { type: "Auction", id },
+        "AuctionList",
+        "Balance",
+      ],
+    }),
+  }),
+});
+
+export const {
+  useGetAuctionsPaginatedQuery,
+  useGetAuctionByIdQuery,
+  useCreateAuctionMutation,
+  useDeleteAuctionMutation,
+  useCreateBidMutation,
+} = auctionApi;

@@ -5,6 +5,7 @@ import { Button, type ButtonVariant } from "../atoms/Button";
 interface ModalProps extends ChildrenProps, ButtonVariant {
   title?: string | ReactNode;
   className?: string;
+  disabled?: boolean;
 }
 
 export interface ModalRef extends CloseModalProp {
@@ -16,7 +17,16 @@ export interface CloseModalProp {
 }
 
 export const Modal = forwardRef<ModalRef, ModalProps>(
-  ({ title = "open", variant = "header", className, children }, ref) => {
+  (
+    {
+      title = "open",
+      variant = "header",
+      className,
+      children,
+      disabled = false,
+    },
+    ref
+  ) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     const openModal = () => dialogRef.current?.showModal();
@@ -29,8 +39,13 @@ export const Modal = forwardRef<ModalRef, ModalProps>(
 
     return (
       <>
-        <div>
-          <Button onClick={openModal} variant={variant} className={className}>
+        <div className="w-full">
+          <Button
+            onClick={openModal}
+            variant={variant}
+            className={className}
+            disabled={disabled}
+          >
             {title}
           </Button>
         </div>

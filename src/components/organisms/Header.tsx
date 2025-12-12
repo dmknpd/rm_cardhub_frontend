@@ -8,21 +8,21 @@ import { NavItem } from "../molecules/NavItem";
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { login, isAuthLoading } = useAuth();
+  const { login, isAuthLoading, accessToken } = useAuth();
 
   const navigation = [
     { name: "Cards", to: "/cards" },
     { name: "Card Sets", to: "/card-sets" },
     { name: "Locations", to: "/locations" },
     { name: "Episodes", to: "/episodes" },
+    { name: "Auctions", to: "/auctions" },
     { name: "Users", to: "/users" },
+    { name: "Chats", to: "/chats" },
     { name: login, to: "/profile" },
   ];
 
-  const isLoggedIn = !!login;
-
   return (
-    <header className="navbar bg-gray-800 text-gray-200 shadow-md relative">
+    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 shadow-md z-1000">
       <div className="container mx-auto flex items-center justify-between px-4 py-1">
         <Logo />
 
@@ -37,7 +37,7 @@ export const Header = () => {
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <AuthButtons isLoggedIn={isLoggedIn} />
+            <AuthButtons isLoggedIn={!!accessToken} />
           )}
         </nav>
 
@@ -77,7 +77,7 @@ export const Header = () => {
                 </li>
               ))}
 
-            <AuthButtons isLoggedIn={isLoggedIn} />
+            <AuthButtons isLoggedIn={!!accessToken} />
           </ul>
         </div>
       )}

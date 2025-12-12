@@ -16,7 +16,7 @@ export const Layout = ({ center, children }: LayoutProps) => {
       <Header />
       <main
         className={clsx(
-          "flex-1 w-full mx-auto container px-4 py-8 flex flex-col",
+          "flex-1 w-full mx-auto container p-8 flex flex-col mt-20",
           center && "items-center justify-center"
         )}
       >

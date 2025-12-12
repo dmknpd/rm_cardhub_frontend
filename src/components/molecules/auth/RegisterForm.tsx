@@ -39,9 +39,9 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
 
       if (data) {
         dispatch(setAccessToken(data.accessToken));
+        closeModal();
+        toast.success("Account created successfully!");
       }
-      closeModal();
-      toast.success("Account created successfully!");
     } catch (error) {
       handleApiFormError<RegisterFormData>(error, setError);
     }

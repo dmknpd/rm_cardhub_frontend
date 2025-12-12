@@ -1,0 +1,55 @@
+import { useState } from "react";
+import { useController, type Control } from "react-hook-form";
+import { Autocomplete } from "../AutoComplete";
+import type { AuctionFormData } from "../../../services/validation/auction/auction.schema";
+import { useGetUserCardsPaginatedQuery } from "../../../services/api/user/user-card/user-card.api";
+import { useAuth } from "../../../hooks/auth/useAuth";
+import type { Card } from "../../../types/card/card.type";
+
+interface UserCardAutocompleteProps {
+  control: Control<AuctionFormData>;
+  name: "userCardId";
+}
+
+export const AuctionCardAutocomplete = ({
+  control,
+  name,
+}: UserCardAutocompleteProps) => {
+  const { userId } = useAuth();
+  const [search, setSearch] = useState("");
+
+  const {
+    field: { onChange },
+    fieldState: { error },
+  } = useController({
+    name,
+    control,
+  });
+
+  const { data, isFetching } = useGetUserCardsPaginatedQuery(
+    { id: userId!, data: { search, orderDir: "ASC" } },
+    { skip: search.length < 2 }
+  );
+
+  const userCards = data?.data?.userCards || [];
+  const cards = userCards.map((userCard) => userCard.card);
+
+  const handleSelect = (card: Card) => {
+    setSearch(card.name);
+
+    const userCard = userCards.find((userCard) => userCard.card.id === card.id);
+    onChange(userCard!.id);
+  };
+
+  return (
+    <Autocomplete
+      label="UserCard"
+      search={search}
+      options={cards}
+      onChange={setSearch}
+      onSelect={handleSelect}
+      isLoading={isFetching}
+      error={error}
+    />
+  );
+};
