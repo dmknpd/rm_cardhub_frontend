@@ -4,14 +4,10 @@ import { Loader } from "../../atoms/Loader";
 import { ChatListItem } from "./ChatListItem";
 
 interface ChatListProps {
-  chats: Chat[];
-  currentPage?: number;
-  totalPages?: number;
-  onPageChange?: (page: number) => void;
   setChatId: (value: number) => void;
 }
 
-export const ChatList = ({ chats, setChatId }: ChatListProps) => {
+export const ChatList = ({ setChatId }: ChatListProps) => {
   const { data, isLoading, isError } = useGetAllUserChatsQuery(undefined, {
     skip: false,
     refetchOnMountOrArgChange: false,
@@ -32,6 +28,8 @@ export const ChatList = ({ chats, setChatId }: ChatListProps) => {
       </div>
     );
   }
+
+  const chats = data.data;
 
   return (
     <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
