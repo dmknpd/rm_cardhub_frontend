@@ -1,5 +1,5 @@
-import clsx from "clsx";
 import type { Chat } from "../../../types/chat/chat.type";
+import { MessageBubble } from "../../atoms/chat/MessageBubble";
 
 interface ChatWindowProps {
   chat: Chat | null;
@@ -35,24 +35,10 @@ export const ChatWindow = ({ chat }: ChatWindowProps) => {
       <div className="bg-gray-700 p-4 flex-1 overflow-y-auto">
         <div className="flex flex-col">
           {messages.map((message) => (
-            <div>
-              <div
-                className={clsx(
-                  "px-3 py-2 w-fit rounded-xl flex items-end gap-2",
-                  message.sender.id === userId
-                    ? "bg-gray-600 ml-auto"
-                    : "bg-gray-800"
-                )}
-              >
-                {message.content}
-                <span className="text-xs text-gray-400">
-                  {new Date(message.created_at).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
-              </div>
-            </div>
+            <MessageBubble
+              userIsSender={message.sender.id === userId}
+              message={message}
+            />
           ))}
         </div>
       </div>
