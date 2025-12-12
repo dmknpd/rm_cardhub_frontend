@@ -2,9 +2,10 @@ import type { Chat } from "../../../types/chat/chat.type";
 
 interface ChatListItemProps {
   chat: Chat;
+  setChatId: (value: number) => void;
 }
 
-export const ChatListItem = ({ chat }: ChatListItemProps) => {
+export const ChatListItem = ({ chat, setChatId }: ChatListItemProps) => {
   const userId = 1;
 
   const otherUser = chat.users.find((user) => user.id !== userId);
@@ -16,12 +17,15 @@ export const ChatListItem = ({ chat }: ChatListItemProps) => {
       : null;
 
   return (
-    <li className="bg-gray-800 w-64 px-4 py-2 cursor-pointer">
+    <li
+      className="bg-gray-800 w-64 px-4 py-2 cursor-pointer"
+      onClick={() => setChatId(chat.id)}
+    >
       <div className="flex flex-col gap-2">
         <p className="text-xl font-bold">{otherUser.login}</p>
 
         {lastMessage && (
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-400 truncate">
             <span className="font-semibold">
               {lastMessage.sender.id === userId
                 ? "You"

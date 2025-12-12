@@ -7,8 +7,10 @@ import { AuctionList } from "../../organisms/auction/AuctionList";
 import { useGetAuctionsPaginatedQuery } from "../../../services/api/auction/auction.api";
 import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModal";
 import { ChatList } from "../../organisms/chat/ChatList";
+import { ChatWindow } from "../../organisms/chat/ChatWindow";
 
 export const ChatPage = () => {
+  const [chatId, setChatId] = useState<number | null>(null);
   // const [page, setPage] = useState(1);
   // const limit = 20;
 
@@ -188,13 +190,15 @@ export const ChatPage = () => {
     },
   ];
 
+  const chat = chats.find((chat) => chat.id === chatId) || null;
+
   return (
     <Layout>
       <SectionHeader title="Chats"></SectionHeader>
-      <div className="flex gap-8 max-h-[calc(100vh-200px)]">
-        <ChatList chats={chats} />
+      <div className="flex gap-8 h-[calc(100vh-200px)]">
+        <ChatList chats={chats} setChatId={setChatId} />
 
-        <div className="bg-gray-700 flex-1">chat</div>
+        <ChatWindow chat={chat} />
       </div>
     </Layout>
   );

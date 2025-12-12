@@ -6,13 +6,14 @@ interface ChatListProps {
   currentPage?: number;
   totalPages?: number;
   onPageChange?: (page: number) => void;
+  setChatId: (value: number) => void;
 }
 
-export const ChatList = ({ chats }: ChatListProps) => {
+export const ChatList = ({ chats, setChatId }: ChatListProps) => {
   return (
     <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
       {chats.map((chat) => (
-        <ChatListItem chat={chat} key={chat.id} />
+        <ChatListItem chat={chat} key={chat.id} setChatId={setChatId} />
       ))}
     </ul>
   );

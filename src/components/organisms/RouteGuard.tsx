@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../../hooks/auth/useAuth";
+import { LoadingPage } from "../templates/LoadingPage";
 
 interface RouteGuardProps {
   type: "protected" | "admin";
@@ -8,9 +9,9 @@ interface RouteGuardProps {
 const RouteGuard = ({ type }: RouteGuardProps) => {
   const { accessToken, isAuthLoading, role } = useAuth();
 
-  if (isAuthLoading) {
-    return null;
-  }
+  // if (isAuthLoading) {
+  //   return <LoadingPage />;
+  // }
 
   if (type === "protected" && !accessToken) return <Navigate to="/" replace />;
 
