@@ -3,19 +3,26 @@ import { io, Socket } from "socket.io-client";
 import { BACKEND_HOST } from "../config/config";
 import { useAuth } from "../hooks/auth/useAuth";
 
+interface OnlineUser {
+  userId: number;
+}
+
 interface SocketContextType {
   socket: Socket | null;
   isConnected: boolean;
+  onlineUsers: OnlineUser[];
 }
 
 const SocketContext = createContext<SocketContextType>({
   socket: null,
   isConnected: false,
+  onlineUsers: [],
 });
 
 export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
+  const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
 
   const { accessToken } = useAuth();
 
@@ -25,6 +32,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
         socket.disconnect();
         setSocket(null);
         setIsConnected(false);
+        setOnlineUsers([]);
       }
       return;
     }
@@ -44,8 +52,9 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       setIsConnected(false);
     });
 
-    newSocket.on("onlineUsers", (users) => {
+    newSocket.on("onlineUsers", (users: OnlineUser[]) => {
       console.log("Online users:", users);
+      setOnlineUsers(users);
     });
 
     setSocket(newSocket);
@@ -56,7 +65,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   }, [accessToken]);
 
   return (
-    <SocketContext.Provider value={{ socket, isConnected }}>
+    <SocketContext.Provider value={{ socket, isConnected, onlineUsers }}>
       {children}
     </SocketContext.Provider>
   );
