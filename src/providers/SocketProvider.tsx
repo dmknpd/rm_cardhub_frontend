@@ -39,7 +39,12 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
     const newSocket = io(BACKEND_HOST, {
       withCredentials: true,
-      auth: { token: accessToken },
+      reconnection: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 1000,
+      auth: (cb) => {
+        cb({ token: accessToken });
+      },
     });
 
     newSocket.on("connect", () => {
@@ -53,7 +58,6 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     });
 
     newSocket.on("onlineUsers", (users: OnlineUser[]) => {
-      console.log("Online users:", users);
       setOnlineUsers(users);
     });
 
