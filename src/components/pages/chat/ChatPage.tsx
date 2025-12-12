@@ -5,19 +5,20 @@ import { ChatList } from "../../organisms/chat/ChatList";
 import { ChatWindow } from "../../organisms/chat/ChatWindow";
 import { useSocket } from "../../../hooks/websocket/useSocket";
 import { CreateChatModal } from "../../organisms/chat/CreateChatModal";
+import type { SocketChat } from "../../../types/chat/chat.type";
 
 export const ChatPage = () => {
   const { socket } = useSocket();
   const [chatId, setChatId] = useState<number | null>(null);
-  const [chat, setChat] = useState(null);
+  const [chat, setChat] = useState<SocketChat | null>(null);
 
   useEffect(() => {
     if (socket && chatId) {
-      console.log(chatId);
       socket.emit("joinChat", { chatId });
 
-      socket.on("joinChat", (res) => {
+      socket.on("joinChat", (res: SocketChat) => {
         console.log("joinChat", res);
+        setChat(res);
       });
     }
   }, [socket, chatId]);

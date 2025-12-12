@@ -5,7 +5,7 @@ export const CreateChatModal = () => {
   return (
     <div>
       <ActionModal
-        title="Create Chat"
+        title="Create New Chat"
         variant="accent"
         ActionComponent={CreateChatForm}
       />

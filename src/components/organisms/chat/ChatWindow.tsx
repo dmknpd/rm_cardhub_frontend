@@ -1,11 +1,13 @@
-import type { Chat } from "../../../types/chat/chat.type";
+import { useAuth } from "../../../hooks/auth/useAuth";
+import type { SocketChat } from "../../../types/chat/chat.type";
 import { MessageBubble } from "../../atoms/chat/MessageBubble";
 
 interface ChatWindowProps {
-  chat: Chat | null;
+  chat: SocketChat | null;
 }
 
 export const ChatWindow = ({ chat }: ChatWindowProps) => {
+  const { userId } = useAuth();
   if (!chat)
     return (
       <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold">
@@ -15,16 +17,7 @@ export const ChatWindow = ({ chat }: ChatWindowProps) => {
 
   const messages = chat.messages;
 
-  if (!messages || messages.length === 0)
-    return (
-      <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold">
-        There is no messages yet
-      </div>
-    );
-
-  const userId = 1;
-
-  const otherUser = chat.users.find((user) => user.id !== userId);
+  const otherUser = chat.users.find((u) => u.id !== userId);
   if (!otherUser) return null;
 
   return (
@@ -32,15 +25,23 @@ export const ChatWindow = ({ chat }: ChatWindowProps) => {
       <div className="bg-gray-800 px-6 py-4 font-bold text-xl">
         {otherUser.login}
       </div>
-      <div className="bg-gray-700 p-4 flex-1 overflow-y-auto">
-        <div className="flex flex-col">
-          {messages.map((message) => (
-            <MessageBubble
-              userIsSender={message.sender.id === userId}
-              message={message}
-            />
-          ))}
-        </div>
+
+      <div className="bg-gray-700 p-4 flex-1 overflow-y-auto flex flex-col">
+        {messages.length === 0 ? (
+          <div className="flex-1 flex items-center justify-center font-semibold text-gray-400">
+            There is no messages yet
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                userIsSender={message.sender.id === userId}
+                message={message}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

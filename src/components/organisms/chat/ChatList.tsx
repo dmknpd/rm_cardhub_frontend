@@ -1,5 +1,4 @@
 import { useGetAllUserChatsQuery } from "../../../services/api/chat/chat.api";
-import type { Chat } from "../../../types/chat/chat.type";
 import { Loader } from "../../atoms/Loader";
 import { ChatListItem } from "./ChatListItem";
 

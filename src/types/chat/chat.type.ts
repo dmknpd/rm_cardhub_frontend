@@ -16,3 +16,16 @@ export interface Sender {
   id: number;
   login: string;
 }
+
+export interface SocketChat {
+  chatId: number;
+  users: simplifiedUser[];
+  hasMore: boolean;
+  messages: Message[];
+  total: number;
+}
+
+interface simplifiedUser {
+  id: number;
+  login: string;
+}
