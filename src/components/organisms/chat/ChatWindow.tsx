@@ -2,6 +2,7 @@ import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
 import { MessageBubble } from "../../atoms/chat/MessageBubble";
 import { ChatInput } from "../../molecules/chat/ChatInput";
+import { DeleteChatModal } from "./DeleteChatModal";
 
 interface ChatWindowProps {
   chat: Chat | null;
@@ -24,8 +25,11 @@ export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
 
   return (
     <div className="flex-1 flex flex-col bg-gray-700">
-      <div className="bg-gray-800 px-6 py-4 font-bold text-xl">
-        {otherUser.login}
+      <div className="bg-gray-800 px-6 py-4 flex items-center justify-between">
+        <h3 className="font-bold text-xl">{otherUser.login}</h3>
+        <div>
+          <DeleteChatModal chat={chat} />
+        </div>
       </div>
 
       <div className="p-4 flex-1 overflow-y-auto flex flex-col">

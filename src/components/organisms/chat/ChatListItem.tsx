@@ -19,7 +19,7 @@ export const ChatListItem = ({ chat, setChatId }: ChatListItemProps) => {
 
   return (
     <li
-      className="bg-gray-800 w-64 px-4 py-2 cursor-pointer"
+      className="bg-gray-800 w-64 h-18 px-4 py-2 cursor-pointer"
       onClick={() => setChatId(chat.id)}
     >
       <div className="flex flex-col gap-2">
