@@ -29,7 +29,18 @@ export const ChatList = ({ setChatId }: ChatListProps) => {
     );
   }
 
-  const chats = data.data;
+  const chats = [...data.data].sort((a, b) => {
+    const lastA = a.messages?.[a.messages.length - 1];
+    const lastB = b.messages?.[b.messages.length - 1];
+
+    if (!lastA) return 1;
+    if (!lastB) return -1;
+
+    return (
+      new Date(lastB.created_at).getTime() -
+      new Date(lastA.created_at).getTime()
+    );
+  });
 
   return (
     <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">

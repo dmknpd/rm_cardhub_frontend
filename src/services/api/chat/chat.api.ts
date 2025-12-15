@@ -3,7 +3,7 @@ import type { ApiResponse } from "../../../types/ApiResponse.type";
 import type { Chat } from "../../../types/chat/chat.type";
 import type { ChatFormData } from "../../validation/chat/chat.schema";
 
-const chatApi = baseApi.injectEndpoints({
+export const chatApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getAllUserChats: builder.query<ApiResponse<Chat[]>, void>({
       query: () => ({

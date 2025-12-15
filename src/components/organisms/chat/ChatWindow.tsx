@@ -1,10 +1,10 @@
 import { useAuth } from "../../../hooks/auth/useAuth";
-import type { SocketChat } from "../../../types/chat/chat.type";
+import type { Chat } from "../../../types/chat/chat.type";
 import { MessageBubble } from "../../atoms/chat/MessageBubble";
 import { ChatInput } from "../../molecules/chat/ChatInput";
 
 interface ChatWindowProps {
-  chat: SocketChat | null;
+  chat: Chat | null;
   onSendMessage: (message: string) => void;
 }
 

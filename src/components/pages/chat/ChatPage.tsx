@@ -4,18 +4,22 @@ import { SectionHeader } from "../../atoms/SectionHeader";
 import { ChatList } from "../../organisms/chat/ChatList";
 import { ChatWindow } from "../../organisms/chat/ChatWindow";
 import { useSocket } from "../../../hooks/websocket/useSocket";
-import type { Message, SocketChat } from "../../../types/chat/chat.type";
+import type { Chat, Message } from "../../../types/chat/chat.type";
+import { updateChatLastMessage } from "../../../services/api/chat/chat.api.utils";
+import { useAppDispatch } from "../../../store/hooks";
 
 export const ChatPage = () => {
   const { socket } = useSocket();
   const [chatId, setChatId] = useState<number | null>(null);
-  const [chat, setChat] = useState<SocketChat | null>(null);
+  const [chat, setChat] = useState<Chat | null>(null);
+
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (socket && chatId) {
       socket.emit("joinChat", { chatId });
 
-      socket.on("joinChat", (res: SocketChat) => {
+      socket.on("joinChat", (res: Chat) => {
         setChat(res);
       });
 
@@ -29,6 +33,8 @@ export const ChatPage = () => {
             };
           });
         }
+
+        handleNewMessage(data);
       });
 
       return () => {
@@ -37,6 +43,10 @@ export const ChatPage = () => {
       };
     }
   }, [socket, chatId]);
+
+  const handleNewMessage = (data: { chatId: number; message: Message }) => {
+    updateChatLastMessage(dispatch, data.chatId, data.message);
+  };
 
   const sendMessage = (content: string) => {
     if (socket && chatId && content.trim()) {
