@@ -5,7 +5,7 @@ import { useAuth } from "../hooks/auth/useAuth";
 import { useRefreshTokenMutation } from "../services/api/auth/auth.api";
 import { useAppDispatch } from "../store/hooks";
 import { setAccessToken } from "../store/auth/auth.slice";
-import type { Message } from "../types/chat/chat.type";
+import type { NewMessage } from "../types/chat/chat.type";
 import { updateChatLastMessage } from "../services/api/chat/chat.api.utils";
 import { useNotifications } from "../hooks/notification/useNotification";
 
@@ -99,10 +99,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [accessToken]);
 
-  const handleNewMessageNotification = (data: {
-    chatId: number;
-    message: Message;
-  }) => {
+  const handleNewMessageNotification = (data: NewMessage) => {
     const { chatId, message } = data;
 
     showNewMessageNotification(chatId, message);

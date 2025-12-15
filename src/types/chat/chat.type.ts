@@ -18,3 +18,8 @@ export interface Sender {
   id: number;
   login: string;
 }
+
+export interface NewMessage {
+  chatId: number;
+  message: Message;
+}

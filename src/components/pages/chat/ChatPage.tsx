@@ -4,7 +4,7 @@ import { SectionHeader } from "../../atoms/SectionHeader";
 import { ChatList } from "../../organisms/chat/ChatList";
 import { ChatWindow } from "../../organisms/chat/ChatWindow";
 import { useSocket } from "../../../hooks/websocket/useSocket";
-import type { Chat, Message } from "../../../types/chat/chat.type";
+import type { Chat, NewMessage } from "../../../types/chat/chat.type";
 import { updateChatLastMessage } from "../../../services/api/chat/chat.api.utils";
 import { useAppDispatch } from "../../../store/hooks";
 import { useLocation } from "react-router-dom";
@@ -29,7 +29,7 @@ export const ChatPage = () => {
         setChat(res);
       });
 
-      socket.on("newMessage", (data: { chatId: number; message: Message }) => {
+      socket.on("newMessage", (data: NewMessage) => {
         if (data.chatId === chatId) {
           setChat((prev) => {
             if (!prev) return null;
