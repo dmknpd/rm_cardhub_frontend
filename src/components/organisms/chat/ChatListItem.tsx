@@ -1,3 +1,4 @@
+import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
 
 interface ChatListItemProps {
@@ -6,7 +7,7 @@ interface ChatListItemProps {
 }
 
 export const ChatListItem = ({ chat, setChatId }: ChatListItemProps) => {
-  const userId = 1;
+  const { userId } = useAuth();
 
   const otherUser = chat.users.find((user) => user.id !== userId);
   if (!otherUser) return null;
@@ -15,7 +16,7 @@ export const ChatListItem = ({ chat, setChatId }: ChatListItemProps) => {
     chat.messages && chat.messages.length > 0
       ? chat.messages[chat.messages.length - 1]
       : null;
-
+  console.log(chat);
   return (
     <li
       className="bg-gray-800 w-64 px-4 py-2 cursor-pointer"

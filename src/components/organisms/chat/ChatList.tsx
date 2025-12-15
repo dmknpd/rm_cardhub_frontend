@@ -1,6 +1,7 @@
 import { useGetAllUserChatsQuery } from "../../../services/api/chat/chat.api";
 import { Loader } from "../../atoms/Loader";
 import { ChatListItem } from "./ChatListItem";
+import { CreateChatModal } from "./CreateChatModal";
 
 interface ChatListProps {
   setChatId: (value: number) => void;
@@ -35,6 +36,9 @@ export const ChatList = ({ setChatId }: ChatListProps) => {
       {chats.map((chat) => (
         <ChatListItem chat={chat} key={chat.id} setChatId={setChatId} />
       ))}
+      <li>
+        <CreateChatModal />
+      </li>
     </ul>
   );
 };

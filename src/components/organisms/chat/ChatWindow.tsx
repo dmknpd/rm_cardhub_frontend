@@ -1,12 +1,14 @@
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { SocketChat } from "../../../types/chat/chat.type";
 import { MessageBubble } from "../../atoms/chat/MessageBubble";
+import { ChatInput } from "../../molecules/chat/ChatInput";
 
 interface ChatWindowProps {
   chat: SocketChat | null;
+  onSendMessage: (message: string) => void;
 }
 
-export const ChatWindow = ({ chat }: ChatWindowProps) => {
+export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
   const { userId } = useAuth();
   if (!chat)
     return (
@@ -21,12 +23,12 @@ export const ChatWindow = ({ chat }: ChatWindowProps) => {
   if (!otherUser) return null;
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="flex-1 flex flex-col bg-gray-700">
       <div className="bg-gray-800 px-6 py-4 font-bold text-xl">
         {otherUser.login}
       </div>
 
-      <div className="bg-gray-700 p-4 flex-1 overflow-y-auto flex flex-col">
+      <div className="p-4 flex-1 overflow-y-auto flex flex-col">
         {messages.length === 0 ? (
           <div className="flex-1 flex items-center justify-center font-semibold text-gray-400">
             There is no messages yet
@@ -43,6 +45,7 @@ export const ChatWindow = ({ chat }: ChatWindowProps) => {
           </div>
         )}
       </div>
+      <ChatInput onSendMessage={onSendMessage} disabled={!chat} />
     </div>
   );
 };

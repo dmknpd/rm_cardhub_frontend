@@ -28,7 +28,7 @@ export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
   const onSubmit = async (createChatData: ChatFormData) => {
     try {
       const { data } = await createChat(createChatData).unwrap();
-      console.log(data);
+
       if (data) {
         closeModal();
         toast.success(`Chat created successfully!`);
