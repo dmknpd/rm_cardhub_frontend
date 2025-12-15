@@ -40,7 +40,7 @@ export const ChatPage = () => {
           });
         }
 
-        handleNewMessage(data);
+        updateChatLastMessage(dispatch, data.chatId, data.message);
       });
 
       return () => {
@@ -49,10 +49,6 @@ export const ChatPage = () => {
       };
     }
   }, [socket, chatId]);
-
-  const handleNewMessage = (data: { chatId: number; message: Message }) => {
-    updateChatLastMessage(dispatch, data.chatId, data.message);
-  };
 
   const sendMessage = (content: string) => {
     if (socket && chatId && content.trim()) {

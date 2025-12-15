@@ -6,7 +6,8 @@ import { useRefreshTokenMutation } from "../services/api/auth/auth.api";
 import { useAppDispatch } from "../store/hooks";
 import { setAccessToken } from "../store/auth/auth.slice";
 import type { Message } from "../types/chat/chat.type";
-import toast from "react-hot-toast";
+import { updateChatLastMessage } from "../services/api/chat/chat.api.utils";
+import { useNotifications } from "../hooks/notification/useNotification";
 
 interface OnlineUser {
   userId: number;
@@ -33,6 +34,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [refreshToken] = useRefreshTokenMutation();
 
   const { accessToken } = useAuth();
+  const { showNewMessageNotification } = useNotifications();
 
   useEffect(() => {
     if (!accessToken) {
@@ -88,22 +90,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       setOnlineUsers(users);
     });
 
-    newSocket.on(
-      "newMessageNotification",
-      (data: { chatId: number; message: Message }) => {
-        console.log(data);
-
-        toast((t) => (
-          <div
-            onClick={() => toast.dismiss(t.id)}
-            className="flex flex-col gap-2 p-4"
-          >
-            <p>{data.message.sender.login}</p>
-            <p>{data.message.content}</p>
-          </div>
-        ));
-      }
-    );
+    newSocket.on("newMessageNotification", handleNewMessageNotification);
 
     setSocket(newSocket);
 
@@ -112,12 +99,16 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [accessToken]);
 
-  toast((t) => (
-    <div onClick={() => toast.dismiss(t.id)} className="flex flex-col gap-2">
-      <p>Jora</p>
-      <p>Hello how are you?</p>
-    </div>
-  ));
+  const handleNewMessageNotification = (data: {
+    chatId: number;
+    message: Message;
+  }) => {
+    const { chatId, message } = data;
+
+    showNewMessageNotification(chatId, message);
+
+    updateChatLastMessage(dispatch, chatId, message);
+  };
 
   return (
     <SocketContext.Provider value={{ socket, isConnected, onlineUsers }}>
