@@ -44,6 +44,7 @@ export const ChatPage = () => {
       });
 
       return () => {
+        socket.emit("leaveChat", { chatId });
         socket.off("joinChat");
         socket.off("newMessage");
       };
