@@ -5,6 +5,8 @@ import { useAuth } from "../hooks/auth/useAuth";
 import { useRefreshTokenMutation } from "../services/api/auth/auth.api";
 import { useAppDispatch } from "../store/hooks";
 import { setAccessToken } from "../store/auth/auth.slice";
+import type { Message } from "../types/chat/chat.type";
+import toast from "react-hot-toast";
 
 interface OnlineUser {
   userId: number;
@@ -86,12 +88,36 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       setOnlineUsers(users);
     });
 
+    newSocket.on(
+      "newMessageNotification",
+      (data: { chatId: number; message: Message }) => {
+        console.log(data);
+
+        toast((t) => (
+          <div
+            onClick={() => toast.dismiss(t.id)}
+            className="flex flex-col gap-2 p-4"
+          >
+            <p>{data.message.sender.login}</p>
+            <p>{data.message.content}</p>
+          </div>
+        ));
+      }
+    );
+
     setSocket(newSocket);
 
     return () => {
       newSocket.disconnect();
     };
   }, [accessToken]);
+
+  toast((t) => (
+    <div onClick={() => toast.dismiss(t.id)} className="flex flex-col gap-2">
+      <p>Jora</p>
+      <p>Hello how are you?</p>
+    </div>
+  ));
 
   return (
     <SocketContext.Provider value={{ socket, isConnected, onlineUsers }}>
