@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
 import { MessageBubble } from "../../atoms/chat/MessageBubble";
@@ -11,6 +12,17 @@ interface ChatWindowProps {
 
 export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
   const { userId } = useAuth();
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!messagesEndRef.current) return;
+
+    const parent = messagesEndRef.current.parentElement;
+    if (parent) {
+      parent.scrollTop = parent.scrollHeight;
+    }
+  }, [chat?.messages]);
+
   if (!chat)
     return (
       <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold rounded-sm">
@@ -48,6 +60,8 @@ export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
             ))}
           </div>
         )}
+
+        <div ref={messagesEndRef} />
       </div>
       <ChatInput onSendMessage={onSendMessage} disabled={!chat} />
     </div>
