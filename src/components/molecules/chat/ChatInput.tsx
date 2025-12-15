@@ -24,7 +24,7 @@ export const ChatInput = ({ onSendMessage, disabled }: ChatInputProps) => {
   };
 
   return (
-    <div className="bg-gray-800 px-6 py-4 font-bold text-xl relative">
+    <div className="bg-gray-800 px-6 py-4 rounded-b-sm relative">
       <Input
         placeholder="Enter your message"
         className="pr-12"

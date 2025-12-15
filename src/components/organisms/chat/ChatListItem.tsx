@@ -1,12 +1,18 @@
+import clsx from "clsx";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
 
 interface ChatListItemProps {
   chat: Chat;
   setChatId: (value: number) => void;
+  selectedChatId?: number;
 }
 
-export const ChatListItem = ({ chat, setChatId }: ChatListItemProps) => {
+export const ChatListItem = ({
+  chat,
+  setChatId,
+  selectedChatId,
+}: ChatListItemProps) => {
   const { userId } = useAuth();
 
   const otherUser = chat.users.find((user) => user.id !== userId);
@@ -19,10 +25,13 @@ export const ChatListItem = ({ chat, setChatId }: ChatListItemProps) => {
 
   return (
     <li
-      className="bg-gray-800 w-64 h-18 px-4 py-2 cursor-pointer"
+      className={clsx(
+        "bg-gray-800 w-64 min-h-18 px-4 py-2 cursor-pointer rounded-sm",
+        selectedChatId === chat.id && "border-accent border-2"
+      )}
       onClick={() => setChatId(chat.id)}
     >
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 justify-between">
         <p className="text-xl font-bold">{otherUser.login}</p>
 
         {lastMessage && (

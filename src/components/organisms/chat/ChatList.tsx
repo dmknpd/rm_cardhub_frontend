@@ -5,9 +5,10 @@ import { CreateChatModal } from "./CreateChatModal";
 
 interface ChatListProps {
   setChatId: (value: number) => void;
+  selectedChatId?: number;
 }
 
-export const ChatList = ({ setChatId }: ChatListProps) => {
+export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
   const { data, isLoading, isError } = useGetAllUserChatsQuery(undefined, {
     skip: false,
     refetchOnMountOrArgChange: false,
@@ -45,7 +46,12 @@ export const ChatList = ({ setChatId }: ChatListProps) => {
   return (
     <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
       {chats.map((chat) => (
-        <ChatListItem chat={chat} key={chat.id} setChatId={setChatId} />
+        <ChatListItem
+          chat={chat}
+          key={chat.id}
+          setChatId={setChatId}
+          selectedChatId={selectedChatId}
+        />
       ))}
       <li>
         <CreateChatModal />

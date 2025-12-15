@@ -13,7 +13,7 @@ export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
   const { userId } = useAuth();
   if (!chat)
     return (
-      <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold">
+      <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold rounded-sm">
         Select Chat
       </div>
     );
@@ -24,7 +24,7 @@ export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
   if (!otherUser) return null;
 
   return (
-    <div className="flex-1 flex flex-col bg-gray-700">
+    <div className="flex-1 flex flex-col bg-gray-700 rounded-sm">
       <div className="bg-gray-800 px-6 py-4 flex items-center justify-between">
         <h3 className="font-bold text-xl">{otherUser.login}</h3>
         <div>

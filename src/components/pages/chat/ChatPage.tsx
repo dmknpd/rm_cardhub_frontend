@@ -7,13 +7,19 @@ import { useSocket } from "../../../hooks/websocket/useSocket";
 import type { Chat, Message } from "../../../types/chat/chat.type";
 import { updateChatLastMessage } from "../../../services/api/chat/chat.api.utils";
 import { useAppDispatch } from "../../../store/hooks";
+import { useLocation } from "react-router-dom";
 
 export const ChatPage = () => {
   const { socket } = useSocket();
-  const [chatId, setChatId] = useState<number | null>(null);
-  const [chat, setChat] = useState<Chat | null>(null);
-
   const dispatch = useAppDispatch();
+  const location = useLocation();
+
+  const initialChatId =
+    (location.state as { chatId: number | undefined } | undefined)?.chatId ||
+    null;
+
+  const [chatId, setChatId] = useState<number | null>(initialChatId);
+  const [chat, setChat] = useState<Chat | null>(null);
 
   useEffect(() => {
     if (socket && chatId) {
@@ -58,7 +64,7 @@ export const ChatPage = () => {
     <Layout>
       <SectionHeader title="Chats" />
       <div className="flex gap-8 h-[calc(100vh-220px)]">
-        <ChatList setChatId={setChatId} />
+        <ChatList setChatId={setChatId} selectedChatId={chat?.id} />
 
         <ChatWindow chat={chat} onSendMessage={sendMessage} />
       </div>
