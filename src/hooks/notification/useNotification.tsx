@@ -2,9 +2,12 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { NotificationToast } from "../../components/atoms/NotificationToast";
 import type { Message } from "../../types/chat/chat.type";
+import notificationSound from "../../assets/sounds/notification.mp3";
 
 export const useNotifications = () => {
   const navigate = useNavigate();
+  const notificationAudio = new Audio(notificationSound);
+  // TODO: FIX AUDIO
 
   const showNewMessageNotification = (chatId: number, message: Message) => {
     const sender = message.sender.login;
@@ -13,6 +16,9 @@ export const useNotifications = () => {
     const handleClick = () => {
       navigate("/chats", { state: { chatId } });
     };
+
+    notificationAudio.currentTime = 0;
+    notificationAudio.play().catch(() => {});
 
     toast((t) => (
       <NotificationToast
