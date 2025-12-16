@@ -13,7 +13,7 @@ export const ChatPage = () => {
     null;
 
   const [chatId, setChatId] = useState<number | null>(initialChatId);
-  const { chat, sendMessage, deleteMessage, editMessage } =
+  const { chat, sendMessage, deleteMessage, editMessage, loadMoreMessages } =
     useChatSocket(chatId);
 
   return (
@@ -27,6 +27,7 @@ export const ChatPage = () => {
           onSendMessage={sendMessage}
           onDeleteMessage={deleteMessage}
           onEditMessage={editMessage}
+          loadMoreMessages={loadMoreMessages}
         />
       </div>
     </Layout>

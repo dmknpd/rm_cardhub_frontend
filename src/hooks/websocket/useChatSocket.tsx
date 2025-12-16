@@ -27,6 +27,26 @@ export const useChatSocket = (chatId: number | null) => {
       }
     };
 
+    const handleLoadMoreMessage = ({
+      id: chatIdResponse,
+      messages: olderMessages,
+      total,
+      hasMore,
+    }: Chat) => {
+      if (chatIdResponse === chatId) {
+        setChat((prev) =>
+          prev
+            ? {
+                ...prev,
+                messages: [...olderMessages, ...prev.messages],
+                total,
+                hasMore,
+              }
+            : null
+        );
+      }
+    };
+
     const handleMessageDeleted = ({
       chatId: id,
       messageId,
@@ -76,6 +96,7 @@ export const useChatSocket = (chatId: number | null) => {
     socket.on("newMessage", handleNewMessage);
     socket.on("messageDeleted", handleMessageDeleted);
     socket.on("messageUpdated", handleMessageUpdated);
+    socket.on("loadMoreMessages", handleLoadMoreMessage);
 
     return () => {
       socket.emit("leaveChat", { chatId });
@@ -83,9 +104,11 @@ export const useChatSocket = (chatId: number | null) => {
       socket.off("newMessage", handleNewMessage);
       socket.off("messageDeleted", handleMessageDeleted);
       socket.off("messageUpdated", handleMessageUpdated);
+      socket.off("loadMoreMessages", handleLoadMoreMessage);
     };
   }, [socket, chatId, dispatch]);
 
+  // Actions
   const sendMessage = (content: string) => {
     if (socket && chatId && content.trim()) {
       socket.emit("sendMessage", { chatId, content });
@@ -104,5 +127,13 @@ export const useChatSocket = (chatId: number | null) => {
     }
   };
 
-  return { chat, sendMessage, deleteMessage, editMessage };
+  const loadMoreMessages = () => {
+    if (socket && chatId && chat && chat.hasMore) {
+      const currentSkip = chat.messages.length;
+
+      socket.emit("loadMoreMessages", { chatId, skip: currentSkip });
+    }
+  };
+
+  return { chat, sendMessage, deleteMessage, editMessage, loadMoreMessages };
 };

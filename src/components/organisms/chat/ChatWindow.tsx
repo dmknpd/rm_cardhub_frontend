@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
 import { ChatInput } from "../../molecules/chat/ChatInput";
@@ -10,6 +10,7 @@ interface ChatWindowProps {
   onSendMessage: (message: string) => void;
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, content: string) => void;
+  loadMoreMessages: () => void;
 }
 
 export const ChatWindow = ({
@@ -17,6 +18,7 @@ export const ChatWindow = ({
   onSendMessage,
   onDeleteMessage,
   onEditMessage,
+  loadMoreMessages,
 }: ChatWindowProps) => {
   const { userId } = useAuth();
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -25,14 +27,40 @@ export const ChatWindow = ({
     content: string;
   } | null>(null);
 
-  useEffect(() => {
-    if (!messagesEndRef.current) return;
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const prevScrollHeightRef = useRef<number>(0);
 
-    const parent = messagesEndRef.current.parentElement;
-    if (parent) {
-      parent.scrollTop = parent.scrollHeight;
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop =
+        scrollContainerRef.current.scrollHeight;
+    }
+  }, [chat?.id]);
+
+  useLayoutEffect(() => {
+    if (!scrollContainerRef.current || !chat) return;
+
+    const currentScrollHeight = scrollContainerRef.current.scrollHeight;
+    const prevScrollHeight = prevScrollHeightRef.current;
+
+    if (prevScrollHeight > 0 && currentScrollHeight > prevScrollHeight) {
+      scrollContainerRef.current.scrollTop =
+        currentScrollHeight - prevScrollHeight;
+
+      prevScrollHeightRef.current = 0;
     }
   }, [chat?.messages]);
+
+  const handleScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container || !chat) return;
+
+    if (container.scrollTop === 0 && chat.hasMore) {
+      prevScrollHeightRef.current = container.scrollHeight;
+
+      loadMoreMessages();
+    }
+  };
 
   if (!chat)
     return (
@@ -55,7 +83,11 @@ export const ChatWindow = ({
         </div>
       </div>
 
-      <div className="p-4 flex-1 overflow-y-auto flex flex-col">
+      <div
+        className="p-4 flex-1 overflow-y-auto flex flex-col"
+        ref={scrollContainerRef}
+        onScroll={handleScroll}
+      >
         {messages.length === 0 ? (
           <div className="flex-1 flex items-center justify-center font-semibold text-gray-400">
             There is no messages yet
