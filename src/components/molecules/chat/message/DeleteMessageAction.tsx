@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { Button } from "../../../atoms/Button";
 import { FormContainer } from "../../FormContainer";
 import type { CloseModalProp } from "../../Modal";
@@ -13,6 +14,8 @@ export const DeleteMessageAction = ({
   const handleDelete = () => {
     handleDeleteMessage();
     closeModal();
+
+    toast.success("Message successfully deleted!");
   };
 
   return (
