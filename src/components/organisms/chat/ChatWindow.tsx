@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
 import { ChatInput } from "../../molecules/chat/ChatInput";
@@ -9,15 +9,21 @@ interface ChatWindowProps {
   chat: Chat | null;
   onSendMessage: (message: string) => void;
   onDeleteMessage: (messageId: number) => void;
+  onEditMessage: (messageId: number, content: string) => void;
 }
 
 export const ChatWindow = ({
   chat,
   onSendMessage,
   onDeleteMessage,
+  onEditMessage,
 }: ChatWindowProps) => {
   const { userId } = useAuth();
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [editingMessage, setEditingMessage] = useState<{
+    id: number;
+    content: string;
+  } | null>(null);
 
   useEffect(() => {
     if (!messagesEndRef.current) return;
@@ -61,6 +67,9 @@ export const ChatWindow = ({
                 message={message}
                 userId={userId!}
                 onDeleteMessage={onDeleteMessage}
+                onEditMessage={(id, content) =>
+                  setEditingMessage({ id, content })
+                }
                 key={message.id}
               />
             ))}
@@ -69,7 +78,15 @@ export const ChatWindow = ({
 
         <div ref={messagesEndRef} />
       </div>
-      <ChatInput onSendMessage={onSendMessage} disabled={!chat} />
+      <div>
+        <ChatInput
+          onSendMessage={onSendMessage}
+          onEditMessage={onEditMessage}
+          editingMessage={editingMessage}
+          clearEditing={() => setEditingMessage(null)}
+          disabled={!chat}
+        />
+      </div>
     </div>
   );
 };
