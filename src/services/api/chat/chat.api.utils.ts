@@ -35,3 +35,23 @@ export const removeChatMessageAndUpdateLast = (
     })
   );
 };
+
+export const updateChatMessageAndLast = (
+  dispatch: AppDispatch,
+  chatId: number,
+  updatedMessage: Message
+) => {
+  dispatch(
+    chatApi.util.updateQueryData("getAllUserChats", undefined, (draft) => {
+      if (!draft?.data) return;
+
+      const chat = draft.data.find((c) => c.id === chatId);
+      if (!chat?.messages) return;
+
+      const index = chat.messages.findIndex((m) => m.id === updatedMessage.id);
+      if (index === -1) return;
+
+      chat.messages[index] = updatedMessage;
+    })
+  );
+};

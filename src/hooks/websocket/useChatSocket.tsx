@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useSocket } from "../websocket/useSocket";
-import type { Chat, NewMessage } from "../../types/chat/chat.type";
+import type { Chat, Message, NewMessage } from "../../types/chat/chat.type";
 import {
   removeChatMessageAndUpdateLast,
   updateChatLastMessage,
+  updateChatMessageAndLast,
 } from "../../services/api/chat/chat.api.utils";
 import { useAppDispatch } from "../../store/hooks";
 
@@ -46,17 +47,42 @@ export const useChatSocket = (chatId: number | null) => {
       }
     };
 
+    const handleMessageUpdated = ({
+      chatId: id,
+      message,
+    }: {
+      chatId: number;
+      message: Message;
+    }) => {
+      if (id === chatId) {
+        setChat((prev) =>
+          prev
+            ? {
+                ...prev,
+                messages: prev.messages.map((m) =>
+                  m.id === message.id ? message : m
+                ),
+              }
+            : null
+        );
+
+        updateChatMessageAndLast(dispatch, id, message);
+      }
+    };
+
     socket.emit("joinChat", { chatId });
 
     socket.on("joinChat", handleJoin);
     socket.on("newMessage", handleNewMessage);
     socket.on("messageDeleted", handleMessageDeleted);
+    socket.on("messageUpdated", handleMessageUpdated);
 
     return () => {
       socket.emit("leaveChat", { chatId });
       socket.off("joinChat", handleJoin);
       socket.off("newMessage", handleNewMessage);
       socket.off("messageDeleted", handleMessageDeleted);
+      socket.off("messageUpdated", handleMessageUpdated);
     };
   }, [socket, chatId, dispatch]);
 
@@ -72,5 +98,11 @@ export const useChatSocket = (chatId: number | null) => {
     }
   };
 
-  return { chat, sendMessage, deleteMessage };
+  const editMessage = (messageId: number, content: string) => {
+    if (socket && chatId && content.trim()) {
+      socket.emit("updateMessage", { chatId, messageId, content });
+    }
+  };
+
+  return { chat, sendMessage, deleteMessage, editMessage };
 };
