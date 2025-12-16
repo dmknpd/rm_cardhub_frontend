@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import type { CloseModalProp } from "../Modal";
 import type { Chat } from "../../../types/chat/chat.type";
 import { useDeleteChatMutation } from "../../../services/api/chat/chat.api";
+import { useNavigate } from "react-router-dom";
 
 interface DeleteChatActionProps extends CloseModalProp {
   chat: Chat;
@@ -17,6 +18,7 @@ export const DeleteChatAction = ({
 }: DeleteChatActionProps) => {
   const [error, setError] = useState<string | null>(null);
   const [deleteChat, { isLoading }] = useDeleteChatMutation();
+  const navigate = useNavigate();
 
   const handleDelete = async () => {
     try {
@@ -24,6 +26,8 @@ export const DeleteChatAction = ({
 
       closeModal();
       toast.success(`Chat deleted successfully!`);
+
+      navigate("/chats", { state: { chatId: null } });
     } catch (error) {
       if (typeof error === "object" && error && "data" in error) {
         const err = error as { data?: { message?: string } };

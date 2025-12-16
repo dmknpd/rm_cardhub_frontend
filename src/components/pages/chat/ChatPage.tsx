@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
 import { ChatList } from "../../organisms/chat/ChatList";
@@ -8,13 +8,16 @@ import { useChatSocket } from "../../../hooks/websocket/useChatSocket";
 
 export const ChatPage = () => {
   const location = useLocation();
-  const initialChatId =
-    (location.state as { chatId: number | undefined } | undefined)?.chatId ||
-    null;
 
-  const [chatId, setChatId] = useState<number | null>(initialChatId);
+  const [chatId, setChatId] = useState<number | null>(null);
   const { chat, sendMessage, deleteMessage, editMessage, loadMoreMessages } =
     useChatSocket(chatId);
+
+  useEffect(() => {
+    const newChatId =
+      (location.state as { chatId?: number | null })?.chatId ?? null;
+    setChatId(newChatId);
+  }, [location.state]);
 
   return (
     <Layout>

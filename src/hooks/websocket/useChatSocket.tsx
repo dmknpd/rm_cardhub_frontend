@@ -14,7 +14,10 @@ export const useChatSocket = (chatId: number | null) => {
   const [chat, setChat] = useState<Chat | null>(null);
 
   useEffect(() => {
-    if (!socket || !chatId) return;
+    if (!socket || !chatId) {
+      setChat(null);
+      return;
+    }
 
     const handleJoin = (res: Chat) => setChat(res);
 
