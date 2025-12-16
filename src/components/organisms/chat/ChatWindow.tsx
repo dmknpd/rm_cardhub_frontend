@@ -1,16 +1,21 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
-import { MessageBubble } from "../../atoms/chat/MessageBubble";
 import { ChatInput } from "../../molecules/chat/ChatInput";
 import { DeleteChatModal } from "./DeleteChatModal";
+import { MessageBlock } from "../../molecules/chat/message/MessageBlock";
 
 interface ChatWindowProps {
   chat: Chat | null;
   onSendMessage: (message: string) => void;
+  onDeleteMessage: (messageId: number) => void;
 }
 
-export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
+export const ChatWindow = ({
+  chat,
+  onSendMessage,
+  onDeleteMessage,
+}: ChatWindowProps) => {
   const { userId } = useAuth();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -52,10 +57,11 @@ export const ChatWindow = ({ chat, onSendMessage }: ChatWindowProps) => {
         ) : (
           <div className="flex flex-col gap-2">
             {messages.map((message) => (
-              <MessageBubble
-                key={message.id}
-                userIsSender={message.sender.id === userId}
+              <MessageBlock
                 message={message}
+                userId={userId!}
+                onDeleteMessage={onDeleteMessage}
+                key={message.id}
               />
             ))}
           </div>

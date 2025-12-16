@@ -1,61 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
 import { ChatList } from "../../organisms/chat/ChatList";
 import { ChatWindow } from "../../organisms/chat/ChatWindow";
-import { useSocket } from "../../../hooks/websocket/useSocket";
-import type { Chat, NewMessage } from "../../../types/chat/chat.type";
-import { updateChatLastMessage } from "../../../services/api/chat/chat.api.utils";
-import { useAppDispatch } from "../../../store/hooks";
 import { useLocation } from "react-router-dom";
+import { useChatSocket } from "../../../hooks/websocket/useChatSocket";
 
 export const ChatPage = () => {
-  const { socket } = useSocket();
-  const dispatch = useAppDispatch();
   const location = useLocation();
-
   const initialChatId =
     (location.state as { chatId: number | undefined } | undefined)?.chatId ||
     null;
 
   const [chatId, setChatId] = useState<number | null>(initialChatId);
-  const [chat, setChat] = useState<Chat | null>(null);
-
-  useEffect(() => {
-    if (socket && chatId) {
-      socket.emit("joinChat", { chatId });
-
-      socket.on("joinChat", (res: Chat) => {
-        setChat(res);
-      });
-
-      socket.on("newMessage", (data: NewMessage) => {
-        if (data.chatId === chatId) {
-          setChat((prev) => {
-            if (!prev) return null;
-            return {
-              ...prev,
-              messages: [...prev.messages, data.message],
-            };
-          });
-        }
-
-        updateChatLastMessage(dispatch, data.chatId, data.message);
-      });
-
-      return () => {
-        socket.emit("leaveChat", { chatId });
-        socket.off("joinChat");
-        socket.off("newMessage");
-      };
-    }
-  }, [socket, chatId]);
-
-  const sendMessage = (content: string) => {
-    if (socket && chatId && content.trim()) {
-      socket.emit("sendMessage", { chatId, content });
-    }
-  };
+  const { chat, sendMessage, deleteMessage } = useChatSocket(chatId);
 
   return (
     <Layout>
@@ -63,7 +21,11 @@ export const ChatPage = () => {
       <div className="flex gap-8 h-[calc(100vh-220px)]">
         <ChatList setChatId={setChatId} selectedChatId={chat?.id} />
 
-        <ChatWindow chat={chat} onSendMessage={sendMessage} />
+        <ChatWindow
+          chat={chat}
+          onSendMessage={sendMessage}
+          onDeleteMessage={deleteMessage}
+        />
       </div>
     </Layout>
   );
