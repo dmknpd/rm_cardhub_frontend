@@ -11,7 +11,7 @@ export const DeleteMessageModal = ({
   handleDeleteMessage,
 }: DeleteMessageModalProps) => (
   <ActionModal
-    title={<TrashIcon className="size-4" />}
+    title={<TrashIcon className="size-3.5" />}
     ActionComponent={DeleteMessageAction}
     actionProps={{ handleDeleteMessage }}
   />
