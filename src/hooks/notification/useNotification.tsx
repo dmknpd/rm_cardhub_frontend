@@ -3,6 +3,7 @@ import { toast } from "react-hot-toast";
 import { NotificationToast } from "../../components/atoms/NotificationToast";
 import type { Message } from "../../types/chat/chat.type";
 import notificationSound from "../../assets/sounds/notification.mp3";
+import type { Card } from "../../types/card/card.type";
 
 export const useNotifications = () => {
   const navigate = useNavigate();
@@ -17,8 +18,7 @@ export const useNotifications = () => {
       navigate("/chats", { state: { chatId } });
     };
 
-    notificationAudio.currentTime = 0;
-    notificationAudio.play().catch(() => {});
+    playNotificationAudio();
 
     toast((t) => (
       <NotificationToast
@@ -30,7 +30,30 @@ export const useNotifications = () => {
     ));
   };
 
+  const showNewCardNotification = (card: Card) => {
+    const handleClick = () => {
+      navigate(`/cards/${card.id}`);
+    };
+
+    playNotificationAudio();
+
+    toast((t) => (
+      <NotificationToast
+        title="New Card Acquired"
+        content={card.name}
+        onClick={handleClick}
+        onDismiss={() => toast.dismiss(t.id)}
+      />
+    ));
+  };
+
+  const playNotificationAudio = () => {
+    notificationAudio.currentTime = 0;
+    notificationAudio.play().catch(() => {});
+  };
+
   return {
     showNewMessageNotification,
+    showNewCardNotification,
   };
 };

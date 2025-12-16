@@ -8,6 +8,7 @@ import { setAccessToken } from "../store/auth/auth.slice";
 import type { NewMessage } from "../types/chat/chat.type";
 import { updateChatLastMessage } from "../services/api/chat/chat.api.utils";
 import { useNotifications } from "../hooks/notification/useNotification";
+import type { Card } from "../types/card/card.type";
 
 interface OnlineUser {
   userId: number;
@@ -34,7 +35,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [refreshToken] = useRefreshTokenMutation();
 
   const { accessToken } = useAuth();
-  const { showNewMessageNotification } = useNotifications();
+  const { showNewMessageNotification, showNewCardNotification } =
+    useNotifications();
 
   useEffect(() => {
     if (!accessToken) {
@@ -97,6 +99,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     newSocket.on("onlineUsers", handleOnlineUsers);
     newSocket.on("newMessageNotification", handleNewMessageNotification);
 
+    newSocket.on("cardAcquiredNotification", handleNewCardNotification);
+
     setSocket(newSocket);
 
     return () => {
@@ -117,6 +121,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showNewMessageNotification(chatId, message);
 
     updateChatLastMessage(dispatch, chatId, message);
+  };
+
+  const handleNewCardNotification = (data: Card) => {
+    showNewCardNotification(data);
   };
 
   return (
