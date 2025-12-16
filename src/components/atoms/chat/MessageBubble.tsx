@@ -13,7 +13,7 @@ export const MessageBubble = ({
   return (
     <div
       className={clsx(
-        "px-3 py-2 w-fit rounded-xl flex items-end gap-2",
+        "px-3 py-2 pr-4 w-fit rounded-xl flex items-end gap-2",
         userIsSender ? "bg-gray-600 ml-auto" : "bg-gray-800"
       )}
     >
