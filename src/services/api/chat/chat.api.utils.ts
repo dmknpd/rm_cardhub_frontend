@@ -18,3 +18,20 @@ export const updateChatLastMessage = (
     })
   );
 };
+
+export const removeChatMessageAndUpdateLast = (
+  dispatch: AppDispatch,
+  chatId: number,
+  messageId: number
+) => {
+  dispatch(
+    chatApi.util.updateQueryData("getAllUserChats", undefined, (draft) => {
+      if (!draft?.data) return;
+
+      const chat = draft.data.find((c) => c.id === chatId);
+      if (!chat || !chat.messages?.length) return;
+
+      chat.messages = chat.messages.filter((m) => m.id !== messageId);
+    })
+  );
+};

@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { useSocket } from "../websocket/useSocket";
 import type { Chat, NewMessage } from "../../types/chat/chat.type";
-import { updateChatLastMessage } from "../../services/api/chat/chat.api.utils";
+import {
+  removeChatMessageAndUpdateLast,
+  updateChatLastMessage,
+} from "../../services/api/chat/chat.api.utils";
 import { useAppDispatch } from "../../store/hooks";
 
 export const useChatSocket = (chatId: number | null) => {
@@ -19,8 +22,8 @@ export const useChatSocket = (chatId: number | null) => {
         setChat((prev) =>
           prev ? { ...prev, messages: [...prev.messages, data.message] } : null
         );
+        updateChatLastMessage(dispatch, data.chatId, data.message);
       }
-      updateChatLastMessage(dispatch, data.chatId, data.message);
     };
 
     const handleMessageDeleted = ({
@@ -39,6 +42,7 @@ export const useChatSocket = (chatId: number | null) => {
               }
             : null
         );
+        removeChatMessageAndUpdateLast(dispatch, id, messageId);
       }
     };
 
