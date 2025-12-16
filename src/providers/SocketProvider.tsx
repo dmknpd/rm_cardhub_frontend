@@ -57,17 +57,17 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       },
     });
 
-    newSocket.on("connect", () => {
+    const onConnect = () => {
       console.log("Socket connected:", newSocket.id);
       setIsConnected(true);
-    });
+    };
 
-    newSocket.on("disconnect", () => {
+    const onDisconnect = () => {
       console.log("Socket disconnected");
       setIsConnected(false);
-    });
+    };
 
-    newSocket.on("exception", async (message: string) => {
+    const onException = async (message: string) => {
       if (
         message &&
         (message === "Invalid or expired token" || message === "Unauthorized")
@@ -84,17 +84,29 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
           console.error("Socket refresh failed:", error);
         }
       }
-    });
+    };
 
-    newSocket.on("onlineUsers", (users: OnlineUser[]) => {
+    const handleOnlineUsers = (users: OnlineUser[]) => {
       setOnlineUsers(users);
-    });
+    };
 
+    newSocket.on("connect", onConnect);
+    newSocket.on("disconnect", onDisconnect);
+    newSocket.on("exception", onException);
+
+    newSocket.on("onlineUsers", handleOnlineUsers);
     newSocket.on("newMessageNotification", handleNewMessageNotification);
 
     setSocket(newSocket);
 
     return () => {
+      newSocket.off("connect", onConnect);
+      newSocket.off("disconnect", onDisconnect);
+      newSocket.off("exception", onException);
+
+      newSocket.off("onlineUsers", handleOnlineUsers);
+      newSocket.off("newMessageNotification", handleNewMessageNotification);
+
       newSocket.disconnect();
     };
   }, [accessToken]);

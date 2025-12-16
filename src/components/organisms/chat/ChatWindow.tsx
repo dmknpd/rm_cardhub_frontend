@@ -21,7 +21,6 @@ export const ChatWindow = ({
   loadMoreMessages,
 }: ChatWindowProps) => {
   const { userId } = useAuth();
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [editingMessage, setEditingMessage] = useState<{
     id: number;
     content: string;
@@ -107,8 +106,6 @@ export const ChatWindow = ({
             ))}
           </div>
         )}
-
-        <div ref={messagesEndRef} />
       </div>
       <div>
         <ChatInput
