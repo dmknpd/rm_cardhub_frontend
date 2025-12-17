@@ -39,7 +39,7 @@ export const Modal = forwardRef<ModalRef, ModalProps>(
 
     return (
       <>
-        <div className="w-full">
+        <div className="w-full text-sm lg:text-base flex">
           <Button
             onClick={openModal}
             variant={variant}

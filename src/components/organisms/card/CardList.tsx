@@ -19,7 +19,7 @@ export const CardList = ({
 
   return (
     <div className="space-y-8">
-      <ul className="grid grid-cols-2 max-[480px]:mx-auto max-[480px]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+      <ul className="grid grid-cols-2 max-[540px]:mx-auto max-[540px]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
         {cards.map((card) => (
           <CardListItem card={card} key={card.id} />
         ))}
