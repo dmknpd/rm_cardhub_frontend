@@ -18,6 +18,8 @@ import { AuctionListPage } from "./components/pages/auction/AuctionListPage";
 import { AuctionPage } from "./components/pages/auction/AuctionPage";
 import { ChatPage } from "./components/pages/chat/ChatPage";
 import { SocketProvider } from "./providers/SocketProvider";
+import { PaymentSuccessPage } from "./components/pages/payment/PaymentSuccessPage";
+import { PaymentCancelPage } from "./components/pages/payment/PaymentCancelPage";
 
 function App() {
   useInitAuth();
@@ -65,6 +67,10 @@ function App() {
 
             {/* Chat */}
             <Route path="/chats" element={<ChatPage />} />
+
+            {/* Payments */}
+            <Route path="/payment/success" element={<PaymentSuccessPage />} />
+            <Route path="/payment/cancel" element={<PaymentCancelPage />} />
           </Route>
 
           {/* --- Public --- */}
