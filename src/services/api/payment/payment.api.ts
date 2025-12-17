@@ -5,6 +5,13 @@ import type { PaymentFormData } from "../../validation/payment/payment.schema";
 
 const paymentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getPaymentByReference: builder.query<ApiResponse<Payment>, string>({
+      query: (reference) => ({
+        url: `/payments/${reference}`,
+        method: "GET",
+      }),
+      providesTags: ["Payment"],
+    }),
     createStripePayment: builder.mutation<
       ApiResponse<Payment>,
       PaymentFormData
@@ -31,6 +38,7 @@ const paymentApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useGetPaymentByReferenceQuery,
   useCreateStripePaymentMutation,
   useCreatePaypalPaymentMutation,
 } = paymentApi;
