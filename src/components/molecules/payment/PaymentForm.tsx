@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
-import { useNavigate } from "react-router-dom";
 import { FormContainer } from "../FormContainer";
 import { FormField } from "../FormField";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
@@ -23,13 +22,14 @@ export const PaymentForm = () => {
   } = useForm<PaymentFormData>({
     resolver: zodResolver(paymentSchema),
   });
-  const navigate = useNavigate();
 
   const onSubmit = async (paymentData: PaymentFormData) => {
     try {
       const { data } = await createStripePayment(paymentData).unwrap();
 
-      // TODO
+      if (data) {
+        window.location.href = data.checkoutUrl;
+      }
     } catch (error) {
       handleApiFormError(error, setError);
     }
@@ -42,7 +42,9 @@ export const PaymentForm = () => {
           label="Name"
           type="number"
           error={errors.quantity}
-          {...register("quantity")}
+          {...register("quantity", {
+            valueAsNumber: true,
+          })}
         />
 
         {errors.root && <ErrorMessage message={errors.root.message} />}

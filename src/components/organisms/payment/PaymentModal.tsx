@@ -1,11 +1,12 @@
-import { CreateCardForm } from "../../molecules/card/CreateCardForm";
+import type { ChildrenProps } from "../../../types/ChildrenProps.types";
 import { Modal } from "../../molecules/Modal";
+import { PaymentForm } from "../../molecules/payment/PaymentForm";
 
-export const PaymentModal = () => {
+export const PaymentModal = ({ children }: ChildrenProps) => {
   return (
     <div>
-      <Modal title="Get CP" variant="accent">
-        <CreateCardForm />
+      <Modal title={children} variant="header">
+        <PaymentForm />
       </Modal>
     </div>
   );
