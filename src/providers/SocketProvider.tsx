@@ -9,6 +9,8 @@ import type { NewMessage } from "../types/chat/chat.type";
 import { updateChatLastMessage } from "../services/api/chat/chat.api.utils";
 import { useNotifications } from "../hooks/notification/useNotification";
 import type { Card } from "../types/card/card.type";
+import type { CardSet } from "../types/card-set/card-set.type";
+import { baseApi } from "../services/api/api";
 
 interface OnlineUser {
   userId: number;
@@ -35,8 +37,13 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [refreshToken] = useRefreshTokenMutation();
 
   const { accessToken } = useAuth();
-  const { showNewMessageNotification, showNewCardNotification } =
-    useNotifications();
+  const {
+    showNewMessageNotification,
+    showCardAcquiredNotification,
+    showCardRemovedNotification,
+    showCardSetCompletedNotification,
+    showCardSetBrokenNotification,
+  } = useNotifications();
 
   useEffect(() => {
     if (!accessToken) {
@@ -99,7 +106,11 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     newSocket.on("onlineUsers", handleOnlineUsers);
     newSocket.on("newMessageNotification", handleNewMessageNotification);
 
-    newSocket.on("cardAcquiredNotification", handleNewCardNotification);
+    newSocket.on("cardAcquiredNotification", handleCardAcquiredNotification);
+    newSocket.on("cardRemovedNotification", handleCardRemovedNotification);
+
+    newSocket.on("cardSetCompleted", handleCardSetCompletedNotification);
+    newSocket.on("cardSetBroken", handleCardSetBrokenNotification);
 
     setSocket(newSocket);
 
@@ -111,10 +122,17 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       newSocket.off("onlineUsers", handleOnlineUsers);
       newSocket.off("newMessageNotification", handleNewMessageNotification);
 
+      newSocket.off("cardAcquiredNotification", handleCardAcquiredNotification);
+      newSocket.off("cardRemovedNotification", handleCardRemovedNotification);
+
+      newSocket.off("cardSetCompleted", handleCardSetCompletedNotification);
+      newSocket.off("cardSetBroken", handleCardSetBrokenNotification);
+
       newSocket.disconnect();
     };
   }, [accessToken]);
 
+  // Message
   const handleNewMessageNotification = (data: NewMessage) => {
     const { chatId, message } = data;
 
@@ -123,8 +141,30 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     updateChatLastMessage(dispatch, chatId, message);
   };
 
-  const handleNewCardNotification = (data: Card) => {
-    showNewCardNotification(data);
+  // Card
+  const handleCardAcquiredNotification = (data: Card) => {
+    showCardAcquiredNotification(data);
+
+    dispatch(baseApi.util.invalidateTags(["UserCard"]));
+  };
+
+  const handleCardRemovedNotification = (data: Card) => {
+    showCardRemovedNotification(data);
+
+    dispatch(baseApi.util.invalidateTags(["UserCard"]));
+  };
+
+  // Card Set
+  const handleCardSetCompletedNotification = (data: CardSet) => {
+    showCardSetCompletedNotification(data);
+
+    dispatch(baseApi.util.invalidateTags(["CardSet"]));
+  };
+
+  const handleCardSetBrokenNotification = (data: CardSet) => {
+    showCardSetBrokenNotification(data);
+
+    dispatch(baseApi.util.invalidateTags(["CardSet"]));
   };
 
   return (

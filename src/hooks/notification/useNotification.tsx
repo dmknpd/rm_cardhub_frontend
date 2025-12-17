@@ -4,12 +4,13 @@ import { NotificationToast } from "../../components/atoms/NotificationToast";
 import type { Message } from "../../types/chat/chat.type";
 import notificationSound from "../../assets/sounds/notification.mp3";
 import type { Card } from "../../types/card/card.type";
+import type { CardSet } from "../../types/card-set/card-set.type";
 
 export const useNotifications = () => {
   const navigate = useNavigate();
   const notificationAudio = new Audio(notificationSound);
-  // TODO: FIX AUDIO
 
+  // Message
   const showNewMessageNotification = (chatId: number, message: Message) => {
     const sender = message.sender.login;
     const content = message.content;
@@ -30,7 +31,8 @@ export const useNotifications = () => {
     ));
   };
 
-  const showNewCardNotification = (card: Card) => {
+  // Card
+  const showCardAcquiredNotification = (card: Card) => {
     const handleClick = () => {
       navigate(`/cards/${card.id}`);
     };
@@ -39,8 +41,60 @@ export const useNotifications = () => {
 
     toast((t) => (
       <NotificationToast
-        title="New Card Acquired"
+        title="New Card Acquired!"
         content={card.name}
+        onClick={handleClick}
+        onDismiss={() => toast.dismiss(t.id)}
+      />
+    ));
+  };
+
+  const showCardRemovedNotification = (card: Card) => {
+    const handleClick = () => {
+      navigate(`/cards/${card.id}`);
+    };
+
+    playNotificationAudio();
+
+    toast((t) => (
+      <NotificationToast
+        title="Card Removed!"
+        content={card.name}
+        onClick={handleClick}
+        onDismiss={() => toast.dismiss(t.id)}
+      />
+    ));
+  };
+
+  // Card Set
+  const showCardSetCompletedNotification = (cardSet: CardSet) => {
+    const handleClick = () => {
+      navigate(`/card-sets/${cardSet.id}`);
+    };
+
+    playNotificationAudio();
+
+    toast((t) => (
+      <NotificationToast
+        title="Card Set Completed!"
+        content={cardSet.name}
+        onClick={handleClick}
+        onDismiss={() => toast.dismiss(t.id)}
+      />
+    ));
+  };
+
+  const showCardSetBrokenNotification = (cardSet: CardSet) => {
+    const handleClick = () => {
+      navigate(`/card-sets/${cardSet.id}`);
+    };
+
+    playNotificationAudio();
+
+    toast((t) => (
+      <NotificationToast
+        title="Card Set Broken!"
+        content={cardSet.name}
         onClick={handleClick}
         onDismiss={() => toast.dismiss(t.id)}
       />
@@ -54,6 +108,9 @@ export const useNotifications = () => {
 
   return {
     showNewMessageNotification,
-    showNewCardNotification,
+    showCardAcquiredNotification,
+    showCardRemovedNotification,
+    showCardSetCompletedNotification,
+    showCardSetBrokenNotification,
   };
 };
