@@ -34,7 +34,7 @@ export const BidInfo = ({ auction, maxBid }: BidInfoProps) => {
           <InfoField
             label={auction.active ? "Bid owner" : "Winner"}
             value={`${maxBid.user.login} ${
-              userId === maxBid.user.id && "(you)"
+              userId === maxBid.user.id ? "(you)" : ""
             }`}
           />
         )}
