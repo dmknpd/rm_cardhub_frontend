@@ -9,13 +9,11 @@ interface NavDropdownProps {
 export const NavDropdown = ({ title, to, items }: NavDropdownProps) => {
   return (
     <div className="relative group h-full flex items-center">
-      {/* Главная ссылка категории */}
       <NavItem
         to={to}
         className="group-hover:bg-white/10 flex items-center gap-1"
       >
         {title}
-        {/* Маленькая стрелочка вниз для визуализации */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
@@ -30,7 +28,6 @@ export const NavDropdown = ({ title, to, items }: NavDropdownProps) => {
         </svg>
       </NavItem>
 
-      {/* Выпадающий список */}
       <div className="absolute left-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50">
         <div className="bg-gray-800 border border-gray-700 rounded-md shadow-xl overflow-hidden flex flex-col py-1">
           {items.map((subItem) => (
