@@ -50,6 +50,7 @@ export const Header = () => {
         { name: "Profile", to: "/profile" },
         { name: "My Cards", to: "/profile/cards" },
         { name: "My Card Sets", to: "/profile/card-sets" },
+        { name: "My Transactions", to: "/profile/transactions" },
         { name: "Users", to: "/users" },
       ],
     },

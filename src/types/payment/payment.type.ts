@@ -18,7 +18,6 @@ export type PaymentStatusType = "pending" | "completed" | "failed";
 export interface Transaction {
   id: number;
   cp: number;
-  price?: number;
   type: TransactionType;
   created_at: Date;
   fromUser?: User;
