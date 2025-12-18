@@ -68,20 +68,12 @@ export const UserCardListPage = () => {
         <div className="max-w-md">
           <SearchInput search={search} setSearch={setSearch} />
         </div>
-        {cards.length > 0 ? (
-          <CardList
-            cards={cards}
-            currentPage={page}
-            totalPages={totalPages}
-            onPageChange={setPage}
-          />
-        ) : (
-          <div className="flex flex-col items-center justify-center flex-1">
-            <h2 className="text-xl sm:text-2xl font-semibold text-center">
-              {isProfilePage ? "You do" : "User does"} not have any cards yet.
-            </h2>
-          </div>
-        )}
+        <CardList
+          cards={cards}
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+        />
       </div>
     </Layout>
   );
