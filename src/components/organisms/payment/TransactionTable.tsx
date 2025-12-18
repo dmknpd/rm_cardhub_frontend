@@ -50,6 +50,7 @@ export const TransactionTable = ({
                   onClick={() =>
                     navigate(`/auctions/${transaction.auction?.id}`)
                   }
+                  className="underline"
                 >
                   {transaction.type}
                 </td>

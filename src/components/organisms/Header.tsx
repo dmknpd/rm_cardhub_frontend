@@ -22,9 +22,9 @@ export const Header = () => {
 
   const mobileNavigation = [
     { name: "Cards", to: "/cards" },
-    { name: "Card Sets", to: "/card-sets" },
     { name: "Locations", to: "/locations" },
     { name: "Episodes", to: "/episodes" },
+    { name: "Card Sets", to: "/card-sets" },
     { name: "Auctions", to: "/auctions" },
     { name: "Users", to: "/users" },
     { name: "Chats", to: "/chats" },
@@ -118,7 +118,7 @@ export const Header = () => {
                   <NavItem
                     to={item.to}
                     onClick={() => setMenuOpen(false)}
-                    className="block py-4 text-xl text-center"
+                    className="block py-2 text-xl text-center"
                   >
                     {item.name}
                   </NavItem>
