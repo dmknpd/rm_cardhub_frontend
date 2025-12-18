@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Layout } from "../../templates/Layout";
@@ -7,17 +7,24 @@ import { useAuth } from "../../../hooks/auth/useAuth";
 import { CardSetTable } from "../../organisms/card-set/CardSetTable";
 import { useGetCardSetsPaginatedQuery } from "../../../services/api/card-set/card-set.api";
 import { CreateCardSetModal } from "../../organisms/card-set/CreateCardSetModal";
+import { SearchInput } from "../../molecules/SearchInput";
 
 export const CardSetTablePage = () => {
   const { isAdmin } = useAuth();
 
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const limit = 20;
 
   const { data, isLoading, isError } = useGetCardSetsPaginatedQuery({
     page,
     limit,
+    search,
   });
+
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
 
   if (isLoading) {
     return <LoadingPage />;
@@ -35,13 +42,19 @@ export const CardSetTablePage = () => {
       <SectionHeader title="All Card Sets">
         {isAdmin && <CreateCardSetModal />}
       </SectionHeader>
-      <CardSetTable
-        cardSets={cardSets}
-        isAdmin={isAdmin}
-        currentPage={page}
-        totalPages={totalPages}
-        onPageChange={setPage}
-      />
+
+      <div className="space-y-6">
+        <div className="max-w-md">
+          <SearchInput search={search} setSearch={setSearch} />
+        </div>
+        <CardSetTable
+          cardSets={cardSets}
+          isAdmin={isAdmin}
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+        />
+      </div>
     </Layout>
   );
 };
