@@ -21,31 +21,47 @@ export const TransactionTable = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Table columns={["Id", "CP", "Type", "From", "To", "Created At"]}>
+      <Table
+        columns={["Id", "CP", "Type", "From", "To", "Status", "Created At"]}
+      >
         {transactions.map((transaction) => {
+          const isFailed =
+            transaction.type === "deposit" &&
+            transaction.payment?.status === "failed";
+
+          const isPending =
+            transaction.type === "deposit" &&
+            transaction.payment?.status === "pending";
+
           const isNegative =
-            transaction.type === "auction_bid" ||
-            (transaction.type === "auction_payment" &&
-              transaction.fromUser?.id === userId);
+            transaction.type === "auction_payment" &&
+            transaction.fromUser?.id === userId;
 
-          const rowClass = isNegative ? "text-red-500" : "text-green-500";
+          const statusClass = clsx({
+            "text-red-500": isFailed,
+            "text-yellow-500": isPending,
+            "text-green-500": !isFailed && !isPending,
+          });
 
-          const isDeposit = transaction.type === "deposit";
+          const isAuction = transaction.type !== "deposit";
+
+          const status = transaction.payment?.status || "completed";
 
           return (
             <tr
               key={transaction.id}
               className={clsx(
                 "hover:bg-turquoise-500/10 transition-colors duration-200",
-                rowClass,
-                !isDeposit && "cursor-pointer"
+                isAuction && "cursor-pointer"
               )}
             >
               <td>{transaction.id}</td>
-              <td>{transaction.cp}</td>
-              {isDeposit ? (
-                <td>{transaction.type}</td>
-              ) : (
+              <td>
+                {status === "completed" && transaction.type !== "auction_bid"
+                  ? `${isNegative ? "-" : "+"} ${transaction.cp}`
+                  : transaction.cp}
+              </td>
+              {isAuction ? (
                 <td
                   onClick={() =>
                     navigate(`/auctions/${transaction.auction?.id}`)
@@ -54,9 +70,12 @@ export const TransactionTable = ({
                 >
                   {transaction.type}
                 </td>
+              ) : (
+                <td>{transaction.type}</td>
               )}
               <td>{transaction.fromUser?.login || ""}</td>
               <td>{transaction.toUser?.login || ""}</td>
+              <td className={clsx("uppercase", statusClass)}>{status}</td>
               <td>{`${new Date(
                 transaction.created_at
               ).toLocaleTimeString()} ${new Date(
