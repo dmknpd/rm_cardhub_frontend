@@ -10,8 +10,12 @@ import {
   type PaymentFormData,
 } from "../../../services/validation/payment/payment.schema";
 import { useCreateStripePaymentMutation } from "../../../services/api/payment/payment.api";
+import { PaymentMethodTabs } from "./PaymentMethodTabs";
+import { useState } from "react";
+import type { PaymentMethodType } from "../../../types/payment/payment.type";
 
 export const PaymentForm = () => {
+  const [method, setMethod] = useState<PaymentMethodType>("stripe");
   const [createStripePayment, { isLoading }] = useCreateStripePaymentMutation();
 
   const {
@@ -37,20 +41,26 @@ export const PaymentForm = () => {
 
   return (
     <FormContainer title="Get CP" isLoading={isLoading}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <FormField
-          label="Name"
-          type="number"
-          error={errors.quantity}
-          {...register("quantity", {
-            valueAsNumber: true,
-          })}
-        />
+      <div className="flex flex-col gap-6">
+        <div className="w-1/2 mx-auto">
+          <PaymentMethodTabs method={method} setMethod={setMethod} />
+        </div>
 
-        {errors.root && <ErrorMessage message={errors.root.message} />}
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+          <FormField
+            label="CP quantity"
+            type="number"
+            error={errors.quantity}
+            {...register("quantity", {
+              valueAsNumber: true,
+            })}
+          />
 
-        <Button disabled={isLoading}>Get CP</Button>
-      </form>
+          {errors.root && <ErrorMessage message={errors.root.message} />}
+
+          <Button disabled={isLoading}>Get CP</Button>
+        </form>
+      </div>
     </FormContainer>
   );
 };
