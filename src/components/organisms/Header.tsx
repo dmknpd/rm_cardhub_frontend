@@ -29,6 +29,7 @@ export const Header = () => {
     { name: "Users", to: "/users" },
     { name: "Chats", to: "/chats" },
     { name: login, to: "/profile" },
+    { name: "My Transactions", to: "/profile/transactions" },
   ];
 
   const navigation: menuItem[] = [
