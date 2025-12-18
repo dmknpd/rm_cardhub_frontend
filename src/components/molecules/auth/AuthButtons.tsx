@@ -5,17 +5,18 @@ import { LogoutButton } from "./LogoutButton";
 
 interface AuthButtonsProps {
   isLoggedIn: boolean;
+  className?: string;
 }
 
-export const AuthButtons = ({ isLoggedIn }: AuthButtonsProps) =>
+export const AuthButtons = ({ isLoggedIn, className }: AuthButtonsProps) =>
   isLoggedIn ? (
     <>
-      <UserBalance />
-      <LogoutButton />
+      <UserBalance className={className} />
+      <LogoutButton className={className} />
     </>
   ) : (
     <>
-      <LoginModal />
-      <RegisterModal />
+      <LoginModal className={className} />
+      <RegisterModal className={className} />
     </>
   );

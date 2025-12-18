@@ -11,9 +11,11 @@ interface AutocompleteProps<T> {
   onChange: (value: string) => void;
   onSelect: (value: T) => void;
   isLoading?: boolean;
+
+  optionKey: keyof T;
 }
 
-export const Autocomplete = <T extends { name: string }>({
+export const Autocomplete = <T,>({
   options,
   label,
   error,
@@ -21,6 +23,7 @@ export const Autocomplete = <T extends { name: string }>({
   onChange,
   onSelect,
   isLoading,
+  optionKey,
 }: AutocompleteProps<T>) => {
   const [isOpen, setIsOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -79,7 +82,7 @@ export const Autocomplete = <T extends { name: string }>({
           options={options}
           onSelect={handleSelect}
           isLoading={isLoading}
-          optionName="name"
+          optionName={optionKey}
         />
       )}
 

@@ -47,6 +47,7 @@ export const LocationAutocomplete = ({
       onSelect={handleSelect}
       isLoading={isFetching}
       error={error}
+      optionKey="name"
     />
   );
 };

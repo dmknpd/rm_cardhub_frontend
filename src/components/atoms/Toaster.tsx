@@ -9,6 +9,7 @@ export const AppToaster = () => (
         background: "oklch(37.3% 0.034 259.733)",
         color: "#fff",
         borderRadius: "6px",
+        width: "300px",
       },
       success: { iconTheme: { primary: "#22c55e", secondary: "#1f2937" } },
       error: { iconTheme: { primary: "#ef4444", secondary: "#1f2937" } },

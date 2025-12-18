@@ -45,6 +45,7 @@ export const UserCardAutocomplete = ({
       onSelect={handleSelect}
       isLoading={isFetching}
       error={error}
+      optionKey="name"
     />
   );
 };

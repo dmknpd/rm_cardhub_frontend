@@ -16,59 +16,64 @@ import { CardSetPage } from "./components/pages/card-set/CardSetPage";
 import { UserCardSetTablePage } from "./components/pages/card-set/UserCardSetTablePage";
 import { AuctionListPage } from "./components/pages/auction/AuctionListPage";
 import { AuctionPage } from "./components/pages/auction/AuctionPage";
-import { ChatListPage } from "./components/pages/chat/ChatListPage";
+import { ChatPage } from "./components/pages/chat/ChatPage";
+import { SocketProvider } from "./providers/SocketProvider";
 
 function App() {
   useInitAuth();
   return (
     <BrowserRouter>
       <AppToaster />
+      <SocketProvider>
+        <Routes>
+          {/* --- Auth only --- */}
+          <Route element={<RouteGuard type="protected" />}>
+            {/* --- UserCard --- */}
+            <Route path="/profile/cards" element={<UserCardListPage />} />
+            <Route path="/users/:id/cards" element={<UserCardListPage />} />
 
-      <Routes>
-        {/* --- Auth only --- */}
-        <Route element={<RouteGuard type="protected" />}>
-          {/* --- UserCard --- */}
-          <Route path="/profile/cards" element={<UserCardListPage />} />
-          <Route path="/users/:id/cards" element={<UserCardListPage />} />
+            {/* --- User --- */}
+            <Route path="/profile" element={<UserPage />} />
+            <Route path="/users/:id" element={<UserPage />} />
+            <Route path="/users" element={<UserTablePage />} />
 
-          {/* --- User --- */}
-          <Route path="/profile" element={<UserPage />} />
-          <Route path="/users/:id" element={<UserPage />} />
-          <Route path="/users" element={<UserTablePage />} />
+            {/* --- Card --- */}
+            <Route path="/cards/:id" element={<CardPage />} />
+            <Route path="/cards" element={<CardListPage />} />
 
-          {/* --- Card --- */}
-          <Route path="/cards/:id" element={<CardPage />} />
-          <Route path="/cards" element={<CardListPage />} />
+            {/* --- Location --- */}
+            <Route path="/locations" element={<LocationTablePage />} />
 
-          {/* --- Location --- */}
-          <Route path="/locations" element={<LocationTablePage />} />
+            {/* --- Episode --- */}
+            <Route path="/episodes" element={<EpisodeTablePage />} />
 
-          {/* --- Episode --- */}
-          <Route path="/episodes" element={<EpisodeTablePage />} />
+            {/* --- Card Set --- */}
+            <Route path="/card-sets" element={<CardSetTablePage />} />
+            <Route
+              path="/profile/card-sets"
+              element={<UserCardSetTablePage />}
+            />
+            <Route
+              path="/users/:id/card-sets"
+              element={<UserCardSetTablePage />}
+            />
+            <Route path="/card-sets/:id" element={<CardSetPage />} />
 
-          {/* --- Card Set --- */}
-          <Route path="/card-sets" element={<CardSetTablePage />} />
-          <Route path="/profile/card-sets" element={<UserCardSetTablePage />} />
-          <Route
-            path="/users/:id/card-sets"
-            element={<UserCardSetTablePage />}
-          />
-          <Route path="/card-sets/:id" element={<CardSetPage />} />
+            {/* Auction */}
+            <Route path="/auctions/:id" element={<AuctionPage />} />
+            <Route path="/auctions" element={<AuctionListPage />} />
 
-          {/* Auction */}
-          <Route path="/auctions/:id" element={<AuctionPage />} />
-          <Route path="/auctions" element={<AuctionListPage />} />
+            {/* Chat */}
+            <Route path="/chats" element={<ChatPage />} />
+          </Route>
 
-          {/* Chat */}
-          <Route path="/chats" element={<ChatListPage />} />
-        </Route>
+          {/* --- Public --- */}
+          <Route path="/" element={<CardListPage />} />
 
-        {/* --- Public --- */}
-        <Route path="/" element={<CardListPage />} />
-
-        {/* --- Not Found --- */}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+          {/* --- Not Found --- */}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </SocketProvider>
     </BrowserRouter>
   );
 }

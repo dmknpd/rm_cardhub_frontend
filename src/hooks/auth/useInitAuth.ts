@@ -23,6 +23,8 @@ export const useInitAuth = () => {
         }
       } catch {
         dispatch(clearAuth());
+      } finally {
+        dispatch(setAuthLoading(false));
       }
     };
 

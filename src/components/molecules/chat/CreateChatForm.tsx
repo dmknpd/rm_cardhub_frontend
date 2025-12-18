@@ -1,0 +1,54 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import toast from "react-hot-toast";
+import { handleApiFormError } from "../../../utils/handleApiFormError";
+import type { CloseModalProp } from "../Modal";
+import { FormContainer } from "../FormContainer";
+import { ErrorMessage } from "../../atoms/ErrorMessage";
+import { Button } from "../../atoms/Button";
+import { useCreateChatMutation } from "../../../services/api/chat/chat.api";
+import {
+  chatSchema,
+  type ChatFormData,
+} from "../../../services/validation/chat/chat.schema";
+import { UserChatAutocomplete } from "./UserChatAutocomplete";
+
+export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
+  const [createChat, { isLoading }] = useCreateChatMutation();
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    setError,
+  } = useForm<ChatFormData>({
+    resolver: zodResolver(chatSchema),
+  });
+
+  const onSubmit = async (createChatData: ChatFormData) => {
+    try {
+      const { data } = await createChat(createChatData).unwrap();
+
+      if (data) {
+        closeModal();
+        toast.success(`Chat created successfully!`);
+      }
+    } catch (error) {
+      handleApiFormError(error, setError);
+    }
+  };
+
+  return (
+    <FormContainer title="Add User Card" isLoading={isLoading}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <UserChatAutocomplete control={control} name="targetUserId" />
+
+        {errors.root && <ErrorMessage message={errors.root.message} />}
+
+        <div>
+          <Button disabled={isLoading}>Set</Button>
+        </div>
+      </form>
+    </FormContainer>
+  );
+};

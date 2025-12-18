@@ -1,6 +1,17 @@
+import clsx from "clsx";
 import { LoginForm } from "../../molecules/auth/LoginForm";
 import { ActionModal } from "../ActionModal";
 
-export const LoginModal = () => {
-  return <ActionModal title="Login" ActionComponent={LoginForm} />;
+interface LoginModalProps {
+  className?: string;
+}
+
+export const LoginModal = ({ className }: LoginModalProps) => {
+  return (
+    <ActionModal
+      title="Login"
+      ActionComponent={LoginForm}
+      className={clsx("mx-auto", className)}
+    />
+  );
 };

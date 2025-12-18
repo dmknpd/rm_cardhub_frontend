@@ -8,11 +8,7 @@ import {
 
 import { BACKEND_HOST } from "../../config/config";
 import type { RootState } from "../../store/store";
-import {
-  clearAuth,
-  setAccessToken,
-  setAuthLoading,
-} from "../../store/auth/auth.slice";
+import { clearAuth, setAccessToken } from "../../store/auth/auth.slice";
 import type { ApiResponse } from "../../types/ApiResponse.type";
 
 const baseQuery = fetchBaseQuery({
@@ -42,20 +38,17 @@ export const baseQueryWithReauth: BaseQueryFn<
     if (!refreshPromise) {
       refreshPromise = (async () => {
         try {
-          api.dispatch(setAuthLoading(true));
-
           const refreshResult = (await baseQuery(
             { method: "POST", url: "/auth/refresh" },
             api,
             extraOptions
-          )) as ApiResponse<{ accessToken: string }>;
-          if (refreshResult.data) {
-            api.dispatch(setAccessToken(refreshResult.data.accessToken));
+          )) as { data: ApiResponse<{ accessToken: string }> };
+          if (refreshResult.data.data) {
+            api.dispatch(setAccessToken(refreshResult.data.data.accessToken));
           } else {
             api.dispatch(clearAuth());
           }
         } finally {
-          api.dispatch(setAuthLoading(false));
           refreshPromise = null;
         }
       })();
@@ -65,7 +58,6 @@ export const baseQueryWithReauth: BaseQueryFn<
 
     const state = api.getState() as RootState;
     if (state.auth.accessToken) {
-      api.dispatch(baseApi.util.invalidateTags(["Auth"]));
       result = await baseQuery(args, api, extraOptions);
     }
   }
@@ -87,6 +79,7 @@ export const baseApi = createApi({
     "CardSet",
     "AuctionList",
     "Auction",
+    "Chat",
   ],
   endpoints: () => ({}),
 });

@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import type { ChangeEventHandler, KeyboardEventHandler } from "react";
 import type React from "react";
 import type { FieldError } from "react-hook-form";
 
@@ -9,6 +10,9 @@ export interface InputProps {
   required?: boolean;
   className?: string;
   id?: string;
+  value?: string;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
 }
 
 export const Input: React.FC<InputProps> = ({

@@ -6,8 +6,13 @@ import { useLogoutUserMutation } from "../../../services/api/auth/auth.api";
 import { clearAuth } from "../../../store/auth/auth.slice";
 import { baseApi } from "../../../services/api/api";
 import toast from "react-hot-toast";
+import clsx from "clsx";
 
-export const LogoutButton = () => {
+interface LogoutButtonProps {
+  className?: string;
+}
+
+export const LogoutButton = ({ className }: LogoutButtonProps) => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
@@ -27,7 +32,11 @@ export const LogoutButton = () => {
   };
 
   return (
-    <Button variant="header" className="text-base" onClick={handleLogout}>
+    <Button
+      variant="header"
+      className={clsx("text-sm lg:text-base", className)}
+      onClick={handleLogout}
+    >
       Logout
     </Button>
   );

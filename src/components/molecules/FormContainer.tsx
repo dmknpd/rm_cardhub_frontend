@@ -2,7 +2,7 @@ import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
 interface FormContainer extends ChildrenProps {
   title: string;
-  isLoading: boolean;
+  isLoading?: boolean;
 }
 
 export const FormContainer = ({

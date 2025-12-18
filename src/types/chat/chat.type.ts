@@ -1,8 +1,10 @@
 export interface Chat {
   id: number;
   users: Sender[];
-  messages?: Message[];
+  messages: Message[];
   created_at: Date;
+  hasMore?: boolean;
+  total?: number;
 }
 
 export interface Message {
@@ -15,4 +17,9 @@ export interface Message {
 export interface Sender {
   id: number;
   login: string;
+}
+
+export interface NewMessage {
+  chatId: number;
+  message: Message;
 }
