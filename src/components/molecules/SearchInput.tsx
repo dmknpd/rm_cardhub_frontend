@@ -23,7 +23,7 @@ export const SearchInput = ({ search, setSearch }: SearchInputProps) => {
         }
       />
       {search && (
-        <div className="absolute top-1.5 right-2 z-50 flex gap-2 items-center">
+        <div className="absolute top-1.5 right-2 z-50">
           <button onClick={handleClear}>
             <XMarkIcon className="w-6 h-6 hover:text-accent cursor-pointer" />
           </button>
