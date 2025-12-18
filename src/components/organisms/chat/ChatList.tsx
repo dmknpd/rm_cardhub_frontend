@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useGetAllUserChatsQuery } from "../../../services/api/chat/chat.api";
 import { Loader } from "../../atoms/Loader";
 import { ChatListItem } from "./ChatListItem";
 import { CreateChatModal } from "./CreateChatModal";
+import { SearchInput } from "../../molecules/SearchInput";
 
 interface ChatListProps {
   setChatId: (value: number) => void;
@@ -9,7 +11,9 @@ interface ChatListProps {
 }
 
 export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
-  const { data, isLoading, isError } = useGetAllUserChatsQuery(undefined, {
+  const [search, setSearch] = useState("");
+
+  const { data, isLoading, isError } = useGetAllUserChatsQuery(search, {
     skip: false,
     refetchOnMountOrArgChange: false,
   });
@@ -30,6 +34,8 @@ export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
     );
   }
 
+  const isEmpty = data.data.length === 0;
+
   const chats = [...data.data].sort((a, b) => {
     const lastA = a.messages?.[a.messages.length - 1];
     const lastB = b.messages?.[b.messages.length - 1];
@@ -44,18 +50,28 @@ export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
   });
 
   return (
-    <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
-      {chats.map((chat) => (
-        <ChatListItem
-          chat={chat}
-          key={chat.id}
-          setChatId={setChatId}
-          selectedChatId={selectedChatId}
-        />
-      ))}
-      <li>
+    <div className="space-y-6">
+      <div className="w-64">
+        <SearchInput search={search} setSearch={setSearch} />
+      </div>
+
+      {isEmpty ? (
+        <div className="text-center text-gray-400 py-6">Nothing found</div>
+      ) : (
+        <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
+          {chats.map((chat) => (
+            <ChatListItem
+              chat={chat}
+              key={chat.id}
+              setChatId={setChatId}
+              selectedChatId={selectedChatId}
+            />
+          ))}
+        </ul>
+      )}
+      <div>
         <CreateChatModal />
-      </li>
-    </ul>
+      </div>
+    </div>
   );
 };
