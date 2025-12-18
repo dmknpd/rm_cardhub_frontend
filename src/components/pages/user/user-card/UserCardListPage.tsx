@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LoadingPage } from "../../../templates/LoadingPage";
 import { NotFoundPage } from "../../../templates/NotFoundPage";
 import { SectionHeader } from "../../../atoms/SectionHeader";
@@ -8,6 +8,7 @@ import { useGetUserCardsPaginatedQuery } from "../../../../services/api/user/use
 import { useAuth } from "../../../../hooks/auth/useAuth";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import { AddUserCardModal } from "../../../organisms/user/user-card/AddUserCardModal";
+import { SearchInput } from "../../../molecules/SearchInput";
 
 export const UserCardListPage = () => {
   const { isAdmin } = useAuth();
@@ -22,16 +23,21 @@ export const UserCardListPage = () => {
   const targetId = isProfilePage ? userId : numId;
   const isValidTargetId = targetId && !isNaN(targetId);
 
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const limit = 20;
 
   const { data, isLoading, isError } = useGetUserCardsPaginatedQuery(
     {
       id: targetId!,
-      data: { page, limit },
+      data: { page, limit, search },
     },
     { skip: !isValidTargetId }
   );
+
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
 
   if (numId === userId) {
     return <Navigate to="/profile/cards" replace />;
@@ -57,20 +63,26 @@ export const UserCardListPage = () => {
       <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
         {isAdmin && <AddUserCardModal userId={targetId!} />}
       </SectionHeader>
-      {cards.length > 0 ? (
-        <CardList
-          cards={cards}
-          currentPage={page}
-          totalPages={totalPages}
-          onPageChange={setPage}
-        />
-      ) : (
-        <div className="flex flex-col items-center justify-center flex-1">
-          <h2 className="text-xl sm:text-2xl font-semibold text-center">
-            {isProfilePage ? "You do" : "User does"} not have any cards yet.
-          </h2>
+
+      <div className="space-y-6">
+        <div className="max-w-md">
+          <SearchInput search={search} setSearch={setSearch} />
         </div>
-      )}
+        {cards.length > 0 ? (
+          <CardList
+            cards={cards}
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+          />
+        ) : (
+          <div className="flex flex-col items-center justify-center flex-1">
+            <h2 className="text-xl sm:text-2xl font-semibold text-center">
+              {isProfilePage ? "You do" : "User does"} not have any cards yet.
+            </h2>
+          </div>
+        )}
+      </div>
     </Layout>
   );
 };

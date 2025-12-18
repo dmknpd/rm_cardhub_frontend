@@ -10,7 +10,7 @@ import { NotFoundPage } from "./components/templates/NotFoundPage";
 import { LocationTablePage } from "./components/pages/card/location/LocationTablePage";
 import { EpisodeTablePage } from "./components/pages/card/episode/EpisodeTablePage";
 import { UserTablePage } from "./components/pages/user/UserTablePage";
-import { UserCardListPage } from "./components/pages/user/user-card/UserCardPage";
+import { UserCardListPage } from "./components/pages/user/user-card/UserCardListPage";
 import { CardSetTablePage } from "./components/pages/card-set/CardSetTablePage";
 import { CardSetPage } from "./components/pages/card-set/CardSetPage";
 import { UserCardSetTablePage } from "./components/pages/card-set/UserCardSetTablePage";
