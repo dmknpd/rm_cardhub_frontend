@@ -8,12 +8,8 @@ import { useGetAuctionsPaginatedQuery } from "../../../services/api/auction/auct
 import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModal";
 import { SearchInput } from "../../molecules/SearchInput";
 import type { Filters } from "../../../types/pagination.type";
-import {
-  CardRarityEnum,
-  CharacterTypeEnum,
-} from "../../../types/card/card.type";
 import { SortSelect } from "../../molecules/SortSelect";
-import { FiltersBlock } from "../../molecules/FiltersBlock";
+import { CardFiltersBlock } from "../../molecules/card/CardFiltersBlock";
 
 export const AuctionListPage = () => {
   const [search, setSearch] = useState("");
@@ -70,13 +66,6 @@ export const AuctionListPage = () => {
 
   const filterOptions = [
     { label: "Active", value: "active", options: ["true", "false"] },
-
-    { label: "Rarity", value: "rarity", options: CardRarityEnum },
-    {
-      label: "Character Type",
-      value: "character_type",
-      options: CharacterTypeEnum,
-    },
   ];
 
   return (
@@ -102,7 +91,7 @@ export const AuctionListPage = () => {
         </div>
 
         <div className="flex gap-2 max-[500px]:justify-center max-[500px]:flex-col max-[500px]:gap-8">
-          <FiltersBlock
+          <CardFiltersBlock
             filterOptions={filterOptions}
             filters={filters}
             setFilters={setFilters}

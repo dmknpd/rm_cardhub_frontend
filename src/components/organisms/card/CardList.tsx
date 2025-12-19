@@ -19,7 +19,7 @@ export const CardList = ({
   const isEmpty = cards.length === 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 w-full">
       {isEmpty ? (
         <div className="text-center text-gray-400 py-12">Nothing found</div>
       ) : (

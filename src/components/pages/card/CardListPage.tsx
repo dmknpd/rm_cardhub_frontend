@@ -10,11 +10,7 @@ import { useAuth } from "../../../hooks/auth/useAuth";
 import { SearchInput } from "../../molecules/SearchInput";
 import { SortSelect } from "../../molecules/SortSelect";
 import type { Filters } from "../../../types/pagination.type";
-import {
-  CardRarityEnum,
-  CharacterTypeEnum,
-} from "../../../types/card/card.type";
-import { FiltersBlock } from "../../molecules/FiltersBlock";
+import { CardFiltersBlock } from "../../molecules/card/CardFiltersBlock";
 
 export const CardListPage = () => {
   const { isAdmin } = useAuth();
@@ -64,15 +60,6 @@ export const CardListPage = () => {
     { label: "Newest first", value: "created_at.DESC" },
   ];
 
-  const filterOptions = [
-    { label: "Rarity", value: "rarity", options: CardRarityEnum },
-    {
-      label: "Character Type",
-      value: "character_type",
-      options: CharacterTypeEnum,
-    },
-  ];
-
   return (
     <Layout>
       <SectionHeader title="All Cards">
@@ -94,11 +81,7 @@ export const CardListPage = () => {
           </div>
         </div>
         <div className="flex gap-2 max-[500px]:justify-center max-[500px]:flex-col max-[500px]:gap-8">
-          <FiltersBlock
-            filterOptions={filterOptions}
-            filters={filters}
-            setFilters={setFilters}
-          />
+          <CardFiltersBlock filters={filters} setFilters={setFilters} />
 
           <CardList
             cards={cards}

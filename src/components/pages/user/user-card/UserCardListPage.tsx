@@ -10,12 +10,8 @@ import { Navigate, useLocation, useParams } from "react-router-dom";
 import { AddUserCardModal } from "../../../organisms/user/user-card/AddUserCardModal";
 import { SearchInput } from "../../../molecules/SearchInput";
 import { SortSelect } from "../../../molecules/SortSelect";
-import {
-  CardRarityEnum,
-  CharacterTypeEnum,
-} from "../../../../types/card/card.type";
-import { FiltersBlock } from "../../../molecules/FiltersBlock";
 import type { Filters } from "../../../../types/pagination.type";
+import { CardFiltersBlock } from "../../../molecules/card/CardFiltersBlock";
 
 export const UserCardListPage = () => {
   const { isAdmin } = useAuth();
@@ -82,15 +78,6 @@ export const UserCardListPage = () => {
     { label: "Newest first", value: "obtained_at.DESC" },
   ];
 
-  const filterOptions = [
-    { label: "Rarity", value: "rarity", options: CardRarityEnum },
-    {
-      label: "Character Type",
-      value: "character_type",
-      options: CharacterTypeEnum,
-    },
-  ];
-
   return (
     <Layout>
       <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
@@ -113,11 +100,7 @@ export const UserCardListPage = () => {
           </div>
         </div>
         <div className="flex gap-2 max-[500px]:justify-center max-[500px]:flex-col max-[500px]:gap-8">
-          <FiltersBlock
-            filterOptions={filterOptions}
-            filters={filters}
-            setFilters={setFilters}
-          />
+          <CardFiltersBlock filters={filters} setFilters={setFilters} />
 
           <CardList
             cards={cards}
