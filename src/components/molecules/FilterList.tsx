@@ -28,7 +28,7 @@ export const FilterList = ({
   return (
     <>
       <h3 className="font-semibold mb-2 text-lg">{label}</h3>
-      <ul className="flex flex-col gap-2">
+      <ul className="grid grid-cols-1 gap-2 max-[500px]:grid-cols-2">
         {options.map((option) => {
           const isChecked = filters[value]?.includes(option) || false;
 

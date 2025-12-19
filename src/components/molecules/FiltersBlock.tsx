@@ -38,7 +38,7 @@ export const FiltersBlock = ({
   };
 
   return (
-    <ul className="space-y-6 flex flex-col gap-4">
+    <ul className="flex flex-col gap-8">
       {filterOptions.map((option) => (
         <li key={option.label}>
           <FilterList

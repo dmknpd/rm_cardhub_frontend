@@ -77,12 +77,11 @@ export const CardListPage = () => {
       <SectionHeader title="All Cards">
         {isAdmin && <CreateCardModal />}
       </SectionHeader>
-      <div className="space-y-6">
-        <div className="flex justify-between">
+      <div className="space-y-8">
+        <div className="flex justify-between gap-2">
           <div className="max-w-md flex-1">
             <SearchInput search={search} setSearch={setSearch} />
           </div>
-
           <div className="max-w-xs">
             <SortSelect
               options={sortOptions}
@@ -93,7 +92,7 @@ export const CardListPage = () => {
             />
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 max-[500px]:justify-center max-[500px]:flex-col max-[500px]:gap-8">
           <FiltersBlock
             filterOptions={filterOptions}
             filters={filters}
