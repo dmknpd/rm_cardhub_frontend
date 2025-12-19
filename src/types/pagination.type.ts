@@ -9,5 +9,6 @@ export interface GetPaginatedParams {
   page?: number;
   limit?: number;
   search?: string;
-  orderDir?: "ASC" | "DESC";
+  sortBy?: string;
+  sortDir?: "ASC" | "DESC";
 }
