@@ -20,6 +20,7 @@ export const CardListPage = () => {
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
+
   const [sortBy, setSortBy] = useState("created_at");
   const [sortDir, setSortDir] = useState<"ASC" | "DESC">("DESC");
 
@@ -52,15 +53,6 @@ export const CardListPage = () => {
   const cards = data.data;
   const totalPages = data.pagination.totalPages;
 
-  const filterOptions = [
-    { label: "Rarity", value: "rarity", options: CardRarityEnum },
-    {
-      label: "Character Type",
-      value: "character_type",
-      options: CharacterTypeEnum,
-    },
-  ];
-
   const sortOptions = [
     { label: "Name (A-Z)", value: "name.ASC" },
     { label: "Name (Z-A)", value: "name.DESC" },
@@ -70,6 +62,15 @@ export const CardListPage = () => {
 
     { label: "Oldest first", value: "created_at.ASC" },
     { label: "Newest first", value: "created_at.DESC" },
+  ];
+
+  const filterOptions = [
+    { label: "Rarity", value: "rarity", options: CardRarityEnum },
+    {
+      label: "Character Type",
+      value: "character_type",
+      options: CharacterTypeEnum,
+    },
   ];
 
   return (

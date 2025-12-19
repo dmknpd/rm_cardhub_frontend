@@ -18,10 +18,17 @@ const auctionApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<Auction[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir, filters }) => ({
         url: "/auctions",
         method: "GET",
-        params: { page, limit, search },
+        params: {
+          page,
+          limit,
+          search,
+          sortBy,
+          sortDir,
+          filters: filters ? JSON.stringify(filters) : undefined,
+        },
       }),
       providesTags: ["AuctionList"],
     }),
