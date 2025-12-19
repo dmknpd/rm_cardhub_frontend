@@ -1,10 +1,5 @@
-import type { ChangeEvent } from "react";
 import type { Filters } from "../../types/pagination.type";
-
-interface FilterOption {
-  label: string;
-  options: string[];
-}
+import { FilterList, type FilterOption } from "./FilterList";
 
 interface FiltersBlockProps {
   filterOptions: FilterOption[];
@@ -43,27 +38,16 @@ export const FiltersBlock = ({
   };
 
   return (
-    <div className="space-y-6">
-      {filterOptions.map(({ label, options }) => (
-        <div key={label}>
-          <h3 className="font-semibold mb-2">{label}</h3>
-          <div className="flex flex-col space-y-1">
-            {options.map((option) => (
-              <label key={option} className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  checked={filters[label]?.includes(option) || false}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    handleCheckboxChange(label, option, e.target.checked)
-                  }
-                  className="form-checkbox"
-                />
-                <span>{option}</span>
-              </label>
-            ))}
-          </div>
-        </div>
+    <ul className="space-y-6">
+      {filterOptions.map((option) => (
+        <li key={option.label}>
+          <FilterList
+            filters={filters}
+            filterOption={option}
+            handleCheckboxChange={handleCheckboxChange}
+          />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };

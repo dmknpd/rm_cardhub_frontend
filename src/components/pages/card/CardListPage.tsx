@@ -53,8 +53,12 @@ export const CardListPage = () => {
   const totalPages = data.pagination.totalPages;
 
   const filterOptions = [
-    { label: "rarity", options: CardRarityEnum },
-    { label: "character_type", options: CharacterTypeEnum },
+    { label: "Rarity", value: "rarity", options: CardRarityEnum },
+    {
+      label: "Character Type",
+      value: "character_type",
+      options: CharacterTypeEnum,
+    },
   ];
 
   const sortOptions = [
