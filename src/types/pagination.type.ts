@@ -11,4 +11,7 @@ export interface GetPaginatedParams {
   search?: string;
   sortBy?: string;
   sortDir?: "ASC" | "DESC";
+  filters?: Filters;
 }
+
+export type Filters = Record<string, string[]>;

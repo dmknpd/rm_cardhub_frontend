@@ -15,10 +15,17 @@ const cardApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<Card[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search, sortBy, sortDir }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir, filters }) => ({
         url: "/cards",
         method: "GET",
-        params: { page, limit, search, sortBy, sortDir },
+        params: {
+          page,
+          limit,
+          search,
+          sortBy,
+          sortDir,
+          filters: filters ? JSON.stringify(filters) : undefined,
+        },
       }),
       providesTags: ["Card"],
     }),

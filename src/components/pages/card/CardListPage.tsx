@@ -9,6 +9,12 @@ import { CreateCardModal } from "../../organisms/card/CreateCardModal";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { SearchInput } from "../../molecules/SearchInput";
 import { SortSelect } from "../../molecules/SortSelect";
+import type { Filters } from "../../../types/pagination.type";
+import {
+  CardRarityEnum,
+  CharacterTypeEnum,
+} from "../../../types/card/card.type";
+import { FiltersBlock } from "../../molecules/FiltersBlock";
 
 export const CardListPage = () => {
   const { isAdmin } = useAuth();
@@ -16,6 +22,8 @@ export const CardListPage = () => {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("created_at");
   const [sortDir, setSortDir] = useState<"ASC" | "DESC">("DESC");
+
+  const [filters, setFilters] = useState<Filters>({});
 
   const [page, setPage] = useState(1);
   const limit = 20;
@@ -26,6 +34,7 @@ export const CardListPage = () => {
     search,
     sortBy,
     sortDir,
+    filters,
   });
 
   useEffect(() => {
@@ -42,6 +51,11 @@ export const CardListPage = () => {
 
   const cards = data.data;
   const totalPages = data.pagination.totalPages;
+
+  const filterOptions = [
+    { label: "rarity", options: CardRarityEnum },
+    { label: "character_type", options: CharacterTypeEnum },
+  ];
 
   const sortOptions = [
     { label: "Name (A-Z)", value: "name.ASC" },
@@ -63,6 +77,13 @@ export const CardListPage = () => {
         <div className="flex justify-between">
           <div className="max-w-md flex-1">
             <SearchInput search={search} setSearch={setSearch} />
+          </div>
+          <div>
+            <FiltersBlock
+              filterOptions={filterOptions}
+              filters={filters}
+              setFilters={setFilters}
+            />
           </div>
           <div className="max-w-xs">
             <SortSelect
