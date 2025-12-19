@@ -12,14 +12,14 @@ export const FilterListItem = ({
   onCheck,
 }: FilterListItemProps) => {
   return (
-    <label className="flex items-center space-x-1">
+    <label className="flex items-center gap-1.5">
       <input
         type="checkbox"
         checked={isChecked}
         onChange={onCheck}
-        className="checkbox checkbox-accent"
+        className="checkbox checkbox-accent checkbox-sm"
       />
-      <span>{option}</span>
+      <span className="capitalize">{option}</span>
     </label>
   );
 };

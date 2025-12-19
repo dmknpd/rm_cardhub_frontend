@@ -59,9 +59,9 @@ export const CharacterTypeEnum: CharacterType[] = [
   "Cronenberg",
   "Humanoid",
   "Human",
-  "Mythological Creature",
   "unknown",
   "Animal",
+  "Mythological Creature",
 ];
 
 export type CardSourceType = "api" | "custom";

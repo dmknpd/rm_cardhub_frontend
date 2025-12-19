@@ -82,13 +82,7 @@ export const CardListPage = () => {
           <div className="max-w-md flex-1">
             <SearchInput search={search} setSearch={setSearch} />
           </div>
-          <div>
-            <FiltersBlock
-              filterOptions={filterOptions}
-              filters={filters}
-              setFilters={setFilters}
-            />
-          </div>
+
           <div className="max-w-xs">
             <SortSelect
               options={sortOptions}
@@ -99,12 +93,20 @@ export const CardListPage = () => {
             />
           </div>
         </div>
-        <CardList
-          cards={cards}
-          currentPage={page}
-          totalPages={totalPages}
-          onPageChange={setPage}
-        />
+        <div className="flex gap-2">
+          <FiltersBlock
+            filterOptions={filterOptions}
+            filters={filters}
+            setFilters={setFilters}
+          />
+
+          <CardList
+            cards={cards}
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+          />
+        </div>
       </div>
     </Layout>
   );

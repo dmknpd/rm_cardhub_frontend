@@ -23,7 +23,7 @@ export const CardList = ({
       {isEmpty ? (
         <div className="text-center text-gray-400 py-12">Nothing found</div>
       ) : (
-        <ul className="grid grid-cols-2 max-[540px]:mx-auto max-[540px]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+        <ul className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 justify-items-center">
           {cards.map((card) => (
             <CardListItem card={card} key={card.id} />
           ))}

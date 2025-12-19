@@ -26,9 +26,9 @@ export const FilterList = ({
   const { label, value, options } = filterOption;
 
   return (
-    <div>
-      <h3 className="font-semibold mb-2">{label}</h3>
-      <ul className="flex gap-2">
+    <>
+      <h3 className="font-semibold mb-2 text-lg">{label}</h3>
+      <ul className="flex flex-col gap-2">
         {options.map((option) => {
           const isChecked = filters[value]?.includes(option) || false;
 
@@ -45,6 +45,6 @@ export const FilterList = ({
           );
         })}
       </ul>
-    </div>
+    </>
   );
 };
