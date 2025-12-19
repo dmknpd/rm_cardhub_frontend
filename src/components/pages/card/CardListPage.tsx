@@ -8,11 +8,15 @@ import { SectionHeader } from "../../atoms/SectionHeader";
 import { CreateCardModal } from "../../organisms/card/CreateCardModal";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { SearchInput } from "../../molecules/SearchInput";
+import { SortSelect } from "../../molecules/SortSelect";
 
 export const CardListPage = () => {
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("created_at");
+  const [sortDir, setSortDir] = useState<"ASC" | "DESC">("DESC");
+
   const [page, setPage] = useState(1);
   const limit = 20;
 
@@ -20,6 +24,8 @@ export const CardListPage = () => {
     page,
     limit,
     search,
+    sortBy,
+    sortDir,
   });
 
   useEffect(() => {
@@ -37,14 +43,36 @@ export const CardListPage = () => {
   const cards = data.data;
   const totalPages = data.pagination.totalPages;
 
+  const sortOptions = [
+    { label: "Name (A-Z)", value: "name.ASC" },
+    { label: "Name (Z-A)", value: "name.DESC" },
+
+    { label: "Rarity (Common → Legendary)", value: "rarity.ASC" },
+    { label: "Rarity (Legendary → Common)", value: "rarity.DESC" },
+
+    { label: "Oldest first", value: "created_at.ASC" },
+    { label: "Newest first", value: "created_at.DESC" },
+  ];
+
   return (
     <Layout>
       <SectionHeader title="All Cards">
         {isAdmin && <CreateCardModal />}
       </SectionHeader>
       <div className="space-y-6">
-        <div className="max-w-md">
-          <SearchInput search={search} setSearch={setSearch} />
+        <div className="flex justify-between">
+          <div className="max-w-md flex-1">
+            <SearchInput search={search} setSearch={setSearch} />
+          </div>
+          <div className="max-w-xs">
+            <SortSelect
+              options={sortOptions}
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+              sortDir={sortDir}
+              setSortDir={setSortDir}
+            />
+          </div>
         </div>
         <CardList
           cards={cards}

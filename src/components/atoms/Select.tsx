@@ -1,12 +1,22 @@
 import clsx from "clsx";
+import type { ChangeEventHandler } from "react";
 import type { FieldError } from "react-hook-form";
 
+export type SelectOption =
+  | string
+  | {
+      label: string;
+      value: string;
+    };
+
 export interface SelectProps {
-  options: string[];
+  options: SelectOption[];
   label?: string;
   error?: FieldError;
   required?: boolean;
   className?: string;
+  value?: string;
+  onChange?: ChangeEventHandler<HTMLSelectElement>;
 }
 
 export const Select = ({
@@ -15,12 +25,20 @@ export const Select = ({
   error,
   required,
   className,
+  value,
+  onChange,
   ...props
 }: SelectProps) => {
+  const normalizedOptions = options.map((option) =>
+    typeof option === "string" ? { label: option, value: option } : option
+  );
+
   return (
     <select
       {...props}
       required={required}
+      value={value}
+      onChange={onChange}
       className={clsx(
         "select w-full outline-0 border bg-gray-800 cursor-pointer",
         error
@@ -30,9 +48,9 @@ export const Select = ({
       )}
     >
       <option disabled>Select {label}</option>
-      {options.map((option) => (
-        <option key={option} value={option}>
-          {option}
+      {normalizedOptions.map(({ label, value }) => (
+        <option key={value} value={value}>
+          {label}
         </option>
       ))}
     </select>
