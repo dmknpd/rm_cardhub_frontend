@@ -21,6 +21,7 @@ import { SocketProvider } from "./providers/SocketProvider";
 import { PaymentSuccessPage } from "./components/pages/payment/PaymentSuccessPage";
 import { PaymentCancelPage } from "./components/pages/payment/PaymentCancelPage";
 import { UserTransactionTablePage } from "./components/pages/payment/UserTransactionTablePage";
+import { HomePage } from "./components/pages/HomePage";
 
 function App() {
   useInitAuth();
@@ -79,7 +80,7 @@ function App() {
           </Route>
 
           {/* --- Public --- */}
-          <Route path="/" element={<CardListPage />} />
+          <Route path="/" element={<HomePage />} />
 
           {/* --- Not Found --- */}
           <Route path="*" element={<NotFoundPage />} />
