@@ -8,11 +8,16 @@ import { useGetEpisodesPaginatedQuery } from "../../../../services/api/card/epis
 import { EpisodeTable } from "../../../organisms/card/episode/EpisodeTable";
 import { CreateEpisodeModal } from "../../../organisms/card/episode/CreateEpisodeModal";
 import { SearchInput } from "../../../molecules/SearchInput";
+import { SortSelect } from "../../../molecules/SortSelect";
 
 export const EpisodeTablePage = () => {
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
+
+  const [sortBy, setSortBy] = useState("created_at");
+  const [sortDir, setSortDir] = useState<"ASC" | "DESC">("DESC");
+
   const [page, setPage] = useState(1);
   const limit = 20;
 
@@ -20,6 +25,8 @@ export const EpisodeTablePage = () => {
     page,
     limit,
     search,
+    sortBy,
+    sortDir,
   });
 
   useEffect(() => {
@@ -43,9 +50,19 @@ export const EpisodeTablePage = () => {
         {isAdmin && <CreateEpisodeModal />}
       </SectionHeader>
 
-      <div className="space-y-6">
-        <div className="max-w-md">
-          <SearchInput search={search} setSearch={setSearch} />
+      <div className="space-y-8">
+        <div className="flex justify-between gap-2">
+          <div className="max-w-md flex-1">
+            <SearchInput search={search} setSearch={setSearch} />
+          </div>
+          <div className="max-w-xs">
+            <SortSelect
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+              sortDir={sortDir}
+              setSortDir={setSortDir}
+            />
+          </div>
         </div>
         <EpisodeTable
           episodes={episodes}

@@ -13,10 +13,10 @@ const episodeApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<Episode[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search, orderDir }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir }) => ({
         url: "/episodes",
         method: "GET",
-        params: { page, limit, search, orderDir },
+        params: { page, limit, search, sortBy, sortDir },
       }),
       providesTags: ["Episode"],
     }),
