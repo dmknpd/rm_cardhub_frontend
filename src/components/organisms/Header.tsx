@@ -48,7 +48,6 @@ export const Header = () => {
       name: login!,
       to: "/profile",
       submenu: [
-        { name: "Profile", to: "/profile" },
         { name: "My Cards", to: "/profile/cards" },
         { name: "My Card Sets", to: "/profile/card-sets" },
         { name: "My Transactions", to: "/profile/transactions" },
