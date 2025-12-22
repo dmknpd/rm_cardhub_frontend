@@ -58,6 +58,13 @@ const auctionApi = baseApi.injectEndpoints({
       invalidatesTags: ["AuctionList"],
     }),
 
+    getRandomActiveAuctions: builder.query<ApiResponse<Auction[]>, void>({
+      query: () => ({
+        url: "/auctions/random",
+        method: "GET",
+      }),
+      providesTags: ["AuctionList"],
+    }),
     // Bid
     createBid: builder.mutation<
       ApiResponse<Bid>,
@@ -82,5 +89,6 @@ export const {
   useGetAuctionByIdQuery,
   useCreateAuctionMutation,
   useDeleteAuctionMutation,
+  useGetRandomActiveAuctionsQuery,
   useCreateBidMutation,
 } = auctionApi;
