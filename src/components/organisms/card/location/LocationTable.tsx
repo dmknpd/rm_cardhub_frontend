@@ -22,14 +22,14 @@ export const LocationTable = ({
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Id", "Name", "Type", "Dimension"]}
+        columns={["Name", "Type", "Dimension"]}
         isAdmin={isAdmin}
         withActions
       >
         {isEmpty ? (
           <tr>
             <td
-              colSpan={isAdmin ? 6 : 4}
+              colSpan={isAdmin ? 5 : 3}
               className="text-center text-gray-400 py-8"
             >
               Nothing found
@@ -41,7 +41,6 @@ export const LocationTable = ({
               key={location.id}
               className="hover:bg-turquoise-500/10 transition-colors duration-200"
             >
-              <td>{location.id}</td>
               <td>{location.name}</td>
               <td>{location.type}</td>
               <td>{location.dimension}</td>
