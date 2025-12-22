@@ -8,8 +8,8 @@ import { useGetAuctionsPaginatedQuery } from "../../../services/api/auction/auct
 import { CreateAuctionModal } from "../../organisms/auction/CreateAuctionModal";
 import { SearchInput } from "../../molecules/SearchInput";
 import type { Filters } from "../../../types/pagination.type";
-import { SortSelect } from "../../molecules/SortSelect";
 import { CardFiltersBlock } from "../../molecules/card/CardFiltersBlock";
+import { CardSortSelect } from "../../molecules/card/CardSortSelect";
 
 export const AuctionListPage = () => {
   const [search, setSearch] = useState("");
@@ -53,17 +53,6 @@ export const AuctionListPage = () => {
   const auctions = data.data;
   const totalPages = data.pagination.totalPages;
 
-  const sortOptions = [
-    { label: "Name (A-Z)", value: "name.ASC" },
-    { label: "Name (Z-A)", value: "name.DESC" },
-
-    { label: "Rarity (Common → Legendary)", value: "rarity.ASC" },
-    { label: "Rarity (Legendary → Common)", value: "rarity.DESC" },
-
-    { label: "Oldest first", value: "created_at.ASC" },
-    { label: "Newest first", value: "created_at.DESC" },
-  ];
-
   const filterOptions = [
     { label: "Active", value: "active", options: ["true", "false"] },
   ];
@@ -80,8 +69,7 @@ export const AuctionListPage = () => {
             <SearchInput search={search} setSearch={setSearch} />
           </div>
           <div className="max-w-xs">
-            <SortSelect
-              options={sortOptions}
+            <CardSortSelect
               sortBy={sortBy}
               setSortBy={setSortBy}
               sortDir={sortDir}

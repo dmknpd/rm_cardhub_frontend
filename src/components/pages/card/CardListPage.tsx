@@ -8,9 +8,9 @@ import { SectionHeader } from "../../atoms/SectionHeader";
 import { CreateCardModal } from "../../organisms/card/CreateCardModal";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import { SearchInput } from "../../molecules/SearchInput";
-import { SortSelect } from "../../molecules/SortSelect";
 import type { Filters } from "../../../types/pagination.type";
 import { CardFiltersBlock } from "../../molecules/card/CardFiltersBlock";
+import { CardSortSelect } from "../../molecules/card/CardSortSelect";
 
 export const CardListPage = () => {
   const { isAdmin } = useAuth();
@@ -49,17 +49,6 @@ export const CardListPage = () => {
   const cards = data.data;
   const totalPages = data.pagination.totalPages;
 
-  const sortOptions = [
-    { label: "Name (A-Z)", value: "name.ASC" },
-    { label: "Name (Z-A)", value: "name.DESC" },
-
-    { label: "Rarity (Common → Legendary)", value: "rarity.ASC" },
-    { label: "Rarity (Legendary → Common)", value: "rarity.DESC" },
-
-    { label: "Oldest first", value: "created_at.ASC" },
-    { label: "Newest first", value: "created_at.DESC" },
-  ];
-
   return (
     <Layout>
       <SectionHeader title="All Cards">
@@ -71,8 +60,7 @@ export const CardListPage = () => {
             <SearchInput search={search} setSearch={setSearch} />
           </div>
           <div className="max-w-xs">
-            <SortSelect
-              options={sortOptions}
+            <CardSortSelect
               sortBy={sortBy}
               setSortBy={setSortBy}
               sortDir={sortDir}

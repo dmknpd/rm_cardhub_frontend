@@ -9,9 +9,9 @@ import { useAuth } from "../../../../hooks/auth/useAuth";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import { AddUserCardModal } from "../../../organisms/user/user-card/AddUserCardModal";
 import { SearchInput } from "../../../molecules/SearchInput";
-import { SortSelect } from "../../../molecules/SortSelect";
 import type { Filters } from "../../../../types/pagination.type";
 import { CardFiltersBlock } from "../../../molecules/card/CardFiltersBlock";
+import { CardSortSelect } from "../../../molecules/card/CardSortSelect";
 
 export const UserCardListPage = () => {
   const { isAdmin } = useAuth();
@@ -67,17 +67,6 @@ export const UserCardListPage = () => {
   }));
   const totalPages = data.pagination.totalPages;
 
-  const sortOptions = [
-    { label: "Name (A-Z)", value: "name.ASC" },
-    { label: "Name (Z-A)", value: "name.DESC" },
-
-    { label: "Rarity (Common → Legendary)", value: "rarity.ASC" },
-    { label: "Rarity (Legendary → Common)", value: "rarity.DESC" },
-
-    { label: "Oldest first", value: "obtained_at.ASC" },
-    { label: "Newest first", value: "obtained_at.DESC" },
-  ];
-
   return (
     <Layout>
       <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
@@ -90,8 +79,7 @@ export const UserCardListPage = () => {
             <SearchInput search={search} setSearch={setSearch} />
           </div>
           <div className="max-w-xs">
-            <SortSelect
-              options={sortOptions}
+            <CardSortSelect
               sortBy={sortBy}
               setSortBy={setSortBy}
               sortDir={sortDir}
