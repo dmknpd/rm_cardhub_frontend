@@ -28,15 +28,11 @@ export const CardSetTable = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Table
-        columns={["Id", "Name", "Bonus Rating"]}
-        isAdmin={isAdmin}
-        withActions
-      >
+      <Table columns={["Name", "Bonus Rating"]} isAdmin={isAdmin} withActions>
         {isEmpty ? (
           <tr>
             <td
-              colSpan={isAdmin ? 5 : 3}
+              colSpan={isAdmin ? 4 : 2}
               className="text-center text-gray-400 py-8"
             >
               Nothing found
@@ -48,7 +44,6 @@ export const CardSetTable = ({
               key={cardSet.id}
               className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
             >
-              <td onClick={() => handleClick(cardSet.id)}>{cardSet.id}</td>
               <td onClick={() => handleClick(cardSet.id)}>{cardSet.name}</td>
               <td onClick={() => handleClick(cardSet.id)}>
                 {cardSet.bonus_rating}

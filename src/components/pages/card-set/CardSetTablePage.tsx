@@ -8,11 +8,16 @@ import { CardSetTable } from "../../organisms/card-set/CardSetTable";
 import { useGetCardSetsPaginatedQuery } from "../../../services/api/card-set/card-set.api";
 import { CreateCardSetModal } from "../../organisms/card-set/CreateCardSetModal";
 import { SearchInput } from "../../molecules/SearchInput";
+import { SortSelect } from "../../molecules/SortSelect";
 
 export const CardSetTablePage = () => {
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
+
+  const [sortBy, setSortBy] = useState("created_at");
+  const [sortDir, setSortDir] = useState<"ASC" | "DESC">("DESC");
+
   const [page, setPage] = useState(1);
   const limit = 20;
 
@@ -20,6 +25,8 @@ export const CardSetTablePage = () => {
     page,
     limit,
     search,
+    sortBy,
+    sortDir,
   });
 
   useEffect(() => {
@@ -43,9 +50,19 @@ export const CardSetTablePage = () => {
         {isAdmin && <CreateCardSetModal />}
       </SectionHeader>
 
-      <div className="space-y-6">
-        <div className="max-w-md">
-          <SearchInput search={search} setSearch={setSearch} />
+      <div className="space-y-8">
+        <div className="flex justify-between gap-2">
+          <div className="max-w-md flex-1">
+            <SearchInput search={search} setSearch={setSearch} />
+          </div>
+          <div className="max-w-xs">
+            <SortSelect
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+              sortDir={sortDir}
+              setSortDir={setSortDir}
+            />
+          </div>
         </div>
         <CardSetTable
           cardSets={cardSets}
