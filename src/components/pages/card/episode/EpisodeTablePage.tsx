@@ -44,6 +44,11 @@ export const EpisodeTablePage = () => {
   const episodes = data.data;
   const totalPages = data.pagination.totalPages;
 
+  const sortOptions = [
+    { label: "Episode (first-last)", value: "episode.ASC" },
+    { label: "Episode (last-first)", value: "episode.DESC" },
+  ];
+
   return (
     <Layout>
       <SectionHeader title="All Episodes">
@@ -57,6 +62,7 @@ export const EpisodeTablePage = () => {
           </div>
           <div className="max-w-xs">
             <SortSelect
+              options={sortOptions}
               sortBy={sortBy}
               setSortBy={setSortBy}
               sortDir={sortDir}
