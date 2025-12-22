@@ -6,6 +6,7 @@ import type { User } from "../../../types/user/user.type";
 import { InfoField } from "../../atoms/InfoField";
 import { EditableInfoField } from "../../molecules/EditableInfoField";
 import { InfoContainer } from "../../molecules/InfoContainer";
+import { OpenChatModal } from "../chat/OpenChatModal";
 
 interface UserInfoBlockProps {
   user: User;
@@ -19,9 +20,13 @@ export const UserInfoBlock = ({
   isProfilePage,
 }: UserInfoBlockProps) => {
   const title = isProfilePage ? "My Profile" : `${user.login} Profile`;
-  const actions = isProfilePage && (
+  const actions = isProfilePage ? (
     <span>
       <EditUserModal key={user.id} user={user} />
+    </span>
+  ) : (
+    <span>
+      <OpenChatModal key={user.id} user={user} />
     </span>
   );
 

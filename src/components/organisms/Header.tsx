@@ -26,7 +26,7 @@ export const Header = () => {
     { name: "Episodes", to: "/episodes" },
     { name: "Card Sets", to: "/card-sets" },
     { name: "Auctions", to: "/auctions" },
-    { name: "Users", to: "/users" },
+    { name: "All Users", to: "/users" },
     { name: "Chats", to: "/chats" },
     { name: login, to: "/profile" },
     { name: "My Transactions", to: "/profile/transactions" },
@@ -51,7 +51,7 @@ export const Header = () => {
         { name: "My Cards", to: "/profile/cards" },
         { name: "My Card Sets", to: "/profile/card-sets" },
         { name: "My Transactions", to: "/profile/transactions" },
-        { name: "Users", to: "/users" },
+        { name: "All Users", to: "/users" },
       ],
     },
   ];
