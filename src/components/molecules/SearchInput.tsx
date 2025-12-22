@@ -1,6 +1,6 @@
 import { type ChangeEvent } from "react";
 import { Input } from "../atoms/Input";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 interface SearchInputProps {
   search: string;
@@ -22,13 +22,16 @@ export const SearchInput = ({ search, setSearch }: SearchInputProps) => {
           setSearch(e.target.value)
         }
       />
-      {search && (
-        <div className="absolute top-1.5 right-2 z-50">
+
+      <div className="absolute top-2 right-2 z-50">
+        {search ? (
           <button onClick={handleClear}>
             <XMarkIcon className="w-6 h-6 hover:text-accent cursor-pointer" />
           </button>
-        </div>
-      )}
+        ) : (
+          <MagnifyingGlassIcon className="w-6 h-6" />
+        )}
+      </div>
     </div>
   );
 };
