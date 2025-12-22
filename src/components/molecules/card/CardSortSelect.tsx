@@ -17,14 +17,8 @@ export const CardSortSelect = ({
   setSortDir,
 }: CardSortSelectProps) => {
   const sortOptions = [
-    { label: "Name (A-Z)", value: "name.ASC" },
-    { label: "Name (Z-A)", value: "name.DESC" },
-
     { label: "Rarity (Common → Legendary)", value: "rarity.ASC" },
     { label: "Rarity (Legendary → Common)", value: "rarity.DESC" },
-
-    { label: "Oldest first", value: "created_at.ASC" },
-    { label: "Newest first", value: "created_at.DESC" },
   ];
 
   const mergedOptions = [...options, ...sortOptions];

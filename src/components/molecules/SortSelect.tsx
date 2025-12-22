@@ -2,7 +2,7 @@ import type { ChangeEvent } from "react";
 import { Select, type SelectOption } from "../atoms/Select";
 
 interface SortSelectProps {
-  options: SelectOption[];
+  options?: SelectOption[];
   sortBy: string;
   sortDir: "ASC" | "DESC";
   setSortBy: (value: string) => void;
@@ -10,12 +10,22 @@ interface SortSelectProps {
 }
 
 export const SortSelect = ({
-  options,
+  options = [],
   sortBy,
   sortDir,
   setSortBy,
   setSortDir,
 }: SortSelectProps) => {
+  const sortOptions = [
+    { label: "Name (A-Z)", value: "name.ASC" },
+    { label: "Name (Z-A)", value: "name.DESC" },
+
+    { label: "Oldest first", value: "created_at.ASC" },
+    { label: "Newest first", value: "created_at.DESC" },
+  ];
+
+  const mergedOptions = [...sortOptions, ...options];
+
   const handleSelect = (value: string) => {
     const [by, dir] = value.split(".");
     setSortBy(by);
@@ -31,7 +41,7 @@ export const SortSelect = ({
 
   return (
     <Select
-      options={options}
+      options={mergedOptions}
       value={baseValue}
       onChange={(e: ChangeEvent<HTMLSelectElement>) =>
         handleSelect(e.target.value)
