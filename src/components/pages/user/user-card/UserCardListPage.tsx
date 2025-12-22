@@ -67,6 +67,11 @@ export const UserCardListPage = () => {
   }));
   const totalPages = data.pagination.totalPages;
 
+  const sortOptions = [
+    { label: "Oldest first", value: "obtained_at.ASC" },
+    { label: "Newest first", value: "obtained_at.DESC" },
+  ];
+
   return (
     <Layout>
       <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
@@ -80,6 +85,7 @@ export const UserCardListPage = () => {
           </div>
           <div className="max-w-xs">
             <CardSortSelect
+              options={sortOptions}
               sortBy={sortBy}
               setSortBy={setSortBy}
               sortDir={sortDir}

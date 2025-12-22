@@ -2,12 +2,10 @@ import clsx from "clsx";
 import type { ChangeEventHandler } from "react";
 import type { FieldError } from "react-hook-form";
 
-export type SelectOption =
-  | string
-  | {
-      label: string;
-      value: string;
-    };
+export type SelectOption = {
+  label: string;
+  value: string;
+};
 
 export interface SelectProps {
   options: SelectOption[];

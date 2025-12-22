@@ -16,7 +16,7 @@ export const SortSelect = ({
   setSortBy,
   setSortDir,
 }: SortSelectProps) => {
-  const sortOptions = [
+  const baseSortOptions = [
     { label: "Name (A-Z)", value: "name.ASC" },
     { label: "Name (Z-A)", value: "name.DESC" },
 
@@ -24,7 +24,9 @@ export const SortSelect = ({
     { label: "Newest first", value: "created_at.DESC" },
   ];
 
-  const mergedOptions = [...options, ...sortOptions];
+  const mergedOptions = baseSortOptions.map(
+    (base) => options.find((option) => option.label === base.label) ?? base
+  );
 
   const handleSelect = (value: string) => {
     const [by, dir] = value.split(".");
