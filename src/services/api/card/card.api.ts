@@ -62,6 +62,13 @@ const cardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Card"],
     }),
+    getRandomCards: builder.query<ApiResponse<Card[]>, void>({
+      query: () => ({
+        url: "/cards/random",
+        method: "GET",
+      }),
+      providesTags: ["Card"],
+    }),
     // Location
     setCardLocation: builder.mutation<
       ApiResponse<Card>,
@@ -95,6 +102,7 @@ export const {
   useCreateCardMutation,
   useUpdateCardMutation,
   useDeleteCardMutation,
+  useGetRandomCardsQuery,
   useSetCardLocationMutation,
   useSetCardEpisodesMutation,
 } = cardApi;
