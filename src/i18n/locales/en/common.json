@@ -1,1 +1,57 @@
-{}
+{
+  "welcome": "Welcome to ",
+  "siteName": "Rick And Morty CardHub",
+  "header": {
+    "cards": "Cards",
+    "locations": "Locations",
+    "episodes": "Episodes",
+    "card-sets": "Card Sets",
+    "auctions": "Auctions",
+    "all-users": "All Users",
+    "chats": "Chats",
+    "my-transactions": "My Transactions",
+    "my-cards": "My Cards",
+    "my-card-sets": "My Card Sets"
+  },
+  "cards": {
+    "title": "Cards",
+    "single": "Card",
+    "allCards": "All Cards",
+    "createCard": "Create New Card",
+    "editCard": "Edit Card",
+    "form": {
+      "name": "Name",
+      "rarity": "Rarity",
+      "characterType": "Character Type",
+      "image": "Image"
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "signInWith": "or sign in with",
+    "signUpWith": "or sign up with",
+    "form": {
+      "email": "Email",
+      "login": "Login",
+      "password": "Password",
+      "confirmPassword": "Confirm Password"
+    }
+  },
+  "notifications": {},
+  "common": {
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "search": "Search",
+    "createdSuccessfully": "created successfully",
+    "updatedSuccessfully": "updated successfully",
+    "deletedSuccessfully": "deleted successfully"
+  },
+  "errors": {
+    "notFound": "not found",
+    "nothingFound": "Nothing found"
+  }
+}
