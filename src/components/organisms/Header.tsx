@@ -22,13 +22,14 @@ export const Header = () => {
 
   const mobileNavigation = [
     { name: "Cards", to: "/cards" },
-    { name: "Card Sets", to: "/card-sets" },
     { name: "Locations", to: "/locations" },
     { name: "Episodes", to: "/episodes" },
+    { name: "Card Sets", to: "/card-sets" },
     { name: "Auctions", to: "/auctions" },
-    { name: "Users", to: "/users" },
+    { name: "All Users", to: "/users" },
     { name: "Chats", to: "/chats" },
     { name: login, to: "/profile" },
+    { name: "My Transactions", to: "/profile/transactions" },
   ];
 
   const navigation: menuItem[] = [
@@ -47,10 +48,10 @@ export const Header = () => {
       name: login!,
       to: "/profile",
       submenu: [
-        { name: "Profile", to: "/profile" },
         { name: "My Cards", to: "/profile/cards" },
         { name: "My Card Sets", to: "/profile/card-sets" },
-        { name: "Users", to: "/users" },
+        { name: "My Transactions", to: "/profile/transactions" },
+        { name: "All Users", to: "/users" },
       ],
     },
   ];
@@ -117,7 +118,7 @@ export const Header = () => {
                   <NavItem
                     to={item.to}
                     onClick={() => setMenuOpen(false)}
-                    className="block py-4 text-xl text-center"
+                    className="block py-2 text-xl text-center"
                   >
                     {item.name}
                   </NavItem>

@@ -27,7 +27,7 @@ export const AuctionCardAutocomplete = ({
   });
 
   const { data, isFetching } = useGetUserCardsPaginatedQuery(
-    { id: userId!, data: { search, orderDir: "ASC" } },
+    { id: userId!, data: { search, sortDir: "ASC" } },
     { skip: search.length < 2 }
   );
 

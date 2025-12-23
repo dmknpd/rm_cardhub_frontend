@@ -14,6 +14,16 @@ interface BidInfoProps {
 export const BidInfo = ({ auction, maxBid }: BidInfoProps) => {
   const { userId } = useAuth();
 
+  if (!maxBid && !auction.active) {
+    return (
+      <InfoContainer title="Current Max Bid">
+        <div className="text-center text-gray-400">
+          Auction ended with no bids
+        </div>
+      </InfoContainer>
+    );
+  }
+
   if (!maxBid) {
     return (
       <InfoContainer title="Current Max Bid">

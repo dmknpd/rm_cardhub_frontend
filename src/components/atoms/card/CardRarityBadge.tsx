@@ -9,7 +9,7 @@ export const CardRarityBadge = ({ rarity }: RarityBadgeProps) => {
     "absolute top-2 left-3 badge badge-lg text-xs font-bold uppercase ",
     {
       "badge-warning": rarity === "legendary",
-      "badge-secondary": rarity === "epic",
+      "bg-purple-500 border-0": rarity === "epic",
       "badge-info": rarity === "rare",
       "badge-ghost": rarity === "common",
     }

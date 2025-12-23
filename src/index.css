@@ -73,3 +73,55 @@
     clip-path: inset(0 -34% 0 0);
   }
 }
+
+@keyframes success-circle {
+  0% {
+    box-shadow: inset 0 0 0 0 rgba(34, 197, 94, 0.8);
+    transform: scale(0.8);
+  }
+  60% {
+    box-shadow: inset 0 0 0 60px rgba(34, 197, 94, 1);
+  }
+  100% {
+    box-shadow: inset 0 0 0 40px rgba(34, 197, 94, 0.9);
+    transform: scale(1);
+  }
+}
+
+@keyframes success-check {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ping-slow {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-success-circle {
+  animation: success-circle 2s ease-out forwards;
+}
+
+.animate-success-check {
+  animation: success-check 1s ease-out forwards;
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1);
+}

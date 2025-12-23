@@ -5,10 +5,11 @@ import type { ChatFormData } from "../../validation/chat/chat.schema";
 
 export const chatApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getAllUserChats: builder.query<ApiResponse<Chat[]>, void>({
-      query: () => ({
+    getAllUserChats: builder.query<ApiResponse<Chat[]>, string | undefined>({
+      query: (search?: string) => ({
         url: "/chats",
         method: "GET",
+        params: { search },
       }),
       providesTags: ["Chat"],
     }),

@@ -17,35 +17,47 @@ export const LocationTable = ({
   totalPages,
   onPageChange,
 }: LocationTable) => {
+  const isEmpty = locations.length === 0;
+
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Id", "Name", "Type", "Dimension"]}
+        columns={["Name", "Type", "Dimension"]}
         isAdmin={isAdmin}
         withActions
       >
-        {locations.map((location) => (
-          <tr
-            key={location.id}
-            className="hover:bg-turquoise-500/10 transition-colors duration-200"
-          >
-            <td>{location.id}</td>
-            <td>{location.name}</td>
-            <td>{location.type}</td>
-            <td>{location.dimension}</td>
-
-            {isAdmin && (
-              <>
-                <td>
-                  <EditLocationModal location={location} />
-                </td>
-                <td>
-                  <DeleteLocationModal location={location} />
-                </td>
-              </>
-            )}
+        {isEmpty ? (
+          <tr>
+            <td
+              colSpan={isAdmin ? 5 : 3}
+              className="text-center text-gray-400 py-8"
+            >
+              Nothing found
+            </td>
           </tr>
-        ))}
+        ) : (
+          locations.map((location) => (
+            <tr
+              key={location.id}
+              className="hover:bg-turquoise-500/10 transition-colors duration-200"
+            >
+              <td>{location.name}</td>
+              <td>{location.type}</td>
+              <td>{location.dimension}</td>
+
+              {isAdmin && (
+                <>
+                  <td>
+                    <EditLocationModal location={location} />
+                  </td>
+                  <td>
+                    <DeleteLocationModal location={location} />
+                  </td>
+                </>
+              )}
+            </tr>
+          ))
+        )}
       </Table>
 
       <div className="flex justify-center mt-2">

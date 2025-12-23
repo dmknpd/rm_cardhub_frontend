@@ -13,10 +13,16 @@ const locationApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<Location[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search, orderDir }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir }) => ({
         url: "/locations",
         method: "GET",
-        params: { page, limit, search, orderDir },
+        params: {
+          page,
+          limit,
+          search,
+          sortBy,
+          sortDir,
+        },
       }),
       providesTags: ["Location"],
     }),

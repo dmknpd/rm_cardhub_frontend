@@ -20,40 +20,48 @@ export const CardSetTable = ({
 }: CardSetTable) => {
   const navigate = useNavigate();
 
+  const isEmpty = cardSets.length === 0;
+
   const handleClick = (cardSetId: number) => {
     navigate(`/card-sets/${cardSetId}`);
   };
 
   return (
     <div className="flex flex-col gap-4">
-      <Table
-        columns={["Id", "Name", "Bonus Rating"]}
-        isAdmin={isAdmin}
-        withActions
-      >
-        {cardSets.map((cardSet) => (
-          <tr
-            key={cardSet.id}
-            className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
-          >
-            <td onClick={() => handleClick(cardSet.id)}>{cardSet.id}</td>
-            <td onClick={() => handleClick(cardSet.id)}>{cardSet.name}</td>
-            <td onClick={() => handleClick(cardSet.id)}>
-              {cardSet.bonus_rating}
+      <Table columns={["Name", "Bonus Rating"]} isAdmin={isAdmin} withActions>
+        {isEmpty ? (
+          <tr>
+            <td
+              colSpan={isAdmin ? 4 : 2}
+              className="text-center text-gray-400 py-8"
+            >
+              Nothing found
             </td>
-
-            {isAdmin && (
-              <>
-                <td>
-                  <EditCardSetModal cardSet={cardSet} />
-                </td>
-                <td>
-                  <DeleteCardSetModal cardSet={cardSet} />
-                </td>
-              </>
-            )}
           </tr>
-        ))}
+        ) : (
+          cardSets.map((cardSet) => (
+            <tr
+              key={cardSet.id}
+              className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
+            >
+              <td onClick={() => handleClick(cardSet.id)}>{cardSet.name}</td>
+              <td onClick={() => handleClick(cardSet.id)}>
+                {cardSet.bonus_rating}
+              </td>
+
+              {isAdmin && (
+                <>
+                  <td>
+                    <EditCardSetModal cardSet={cardSet} />
+                  </td>
+                  <td>
+                    <DeleteCardSetModal cardSet={cardSet} />
+                  </td>
+                </>
+              )}
+            </tr>
+          ))
+        )}
       </Table>
 
       <div className="flex justify-center mt-2">

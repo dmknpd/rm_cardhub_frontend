@@ -14,6 +14,7 @@ interface CreateBidModal {
 export const CreateBidModal = ({ auction, maxBid }: CreateBidModal) => {
   const { userId } = useAuth();
 
+  const isOwner = auction.createdBy.id === userId;
   const isMaxBidOwner = maxBid?.user.id === userId;
 
   return (
@@ -22,7 +23,7 @@ export const CreateBidModal = ({ auction, maxBid }: CreateBidModal) => {
       variant="accent"
       ActionComponent={CreateBidForm}
       actionProps={{ auction, maxBid }}
-      disabled={!auction.active || isMaxBidOwner}
+      disabled={!auction.active || isMaxBidOwner || isOwner}
     />
   );
 };

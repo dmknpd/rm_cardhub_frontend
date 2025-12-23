@@ -11,7 +11,7 @@ interface AuctionListItemProps {
 
 export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   const card = auction.userCard.card;
-  const seller = auction.createdBy.login;
+  const seller = auction.createdBy;
 
   const isEnded = getSecondsLeft(auction.end_time) === 0;
 
@@ -38,8 +38,11 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
 
           {/* Seller */}
           <div className="absolute bottom-3 left-3 right-3 z-20">
-            <div className="bg-black/70 backdrop-blur rounded-lg px-3 py-1.5 text-white text-sm text-center font-medium shadow-lg truncate">
-              Seller: {seller}
+            <div className="bg-black/70 backdrop-blur rounded-lg px-3 py-1.5 text-white text-md text-center font-medium shadow-lg truncate">
+              Seller:{" "}
+              <span className={clsx(seller.id === 1 && "text-amber-400")}>
+                {seller.login}
+              </span>
             </div>
           </div>
         </div>

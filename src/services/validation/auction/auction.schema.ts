@@ -9,20 +9,21 @@ export const auctionSchema = z.object({
 
   max_bid: z
     .number()
-    .min(1, { message: "Max bid must be at least 1" })
+    .positive({ message: "Max bid must be at least 1" })
     .optional(),
 
   min_duration_seconds: z
     .number()
-    .min(60, { message: "Min duration must be at least 60 second" })
-    .optional(),
+    .min(60, { message: "Min duration must be at least 60 second" }),
 
   extension_seconds: z
     .number()
-    .min(1, { message: "Min extension must be at least 1 second" })
+    .positive({ message: "Min extension must be at least 1 second" })
     .optional(),
 
-  userCardId: z.number().min(1, { message: "User Card is required" }),
+  userCardId: z
+    .number({ message: "User Card is required" })
+    .min(1, { message: "User Card is required" }),
 });
 
 export type AuctionFormData = z.infer<typeof auctionSchema>;

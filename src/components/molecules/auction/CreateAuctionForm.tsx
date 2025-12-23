@@ -25,6 +25,11 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
     setError,
   } = useForm<AuctionFormData>({
     resolver: zodResolver(auctionSchema),
+    defaultValues: {
+      start_price: 10,
+      min_bid_step: 10,
+      min_duration_seconds: 60,
+    },
   });
 
   const onSubmit = async (createAuctionData: AuctionFormData) => {
@@ -66,7 +71,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
           type="number"
           error={errors.max_bid}
           {...register("max_bid", {
-            valueAsNumber: true,
+            setValueAs: (v) => (v === "" ? undefined : Number(v)),
           })}
         />
 
@@ -84,7 +89,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
           type="number"
           error={errors.extension_seconds}
           {...register("extension_seconds", {
-            valueAsNumber: true,
+            setValueAs: (v) => (v === "" ? undefined : Number(v)),
           })}
         />
 

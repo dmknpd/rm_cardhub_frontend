@@ -18,10 +18,17 @@ const auctionApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<Auction[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir, filters }) => ({
         url: "/auctions",
         method: "GET",
-        params: { page, limit, search },
+        params: {
+          page,
+          limit,
+          search,
+          sortBy,
+          sortDir,
+          filters: filters ? JSON.stringify(filters) : undefined,
+        },
       }),
       providesTags: ["AuctionList"],
     }),
@@ -51,6 +58,13 @@ const auctionApi = baseApi.injectEndpoints({
       invalidatesTags: ["AuctionList"],
     }),
 
+    getRandomActiveAuctions: builder.query<ApiResponse<Auction[]>, void>({
+      query: () => ({
+        url: "/auctions/random",
+        method: "GET",
+      }),
+      providesTags: ["AuctionList"],
+    }),
     // Bid
     createBid: builder.mutation<
       ApiResponse<Bid>,
@@ -75,5 +89,6 @@ export const {
   useGetAuctionByIdQuery,
   useCreateAuctionMutation,
   useDeleteAuctionMutation,
+  useGetRandomActiveAuctionsQuery,
   useCreateBidMutation,
 } = auctionApi;

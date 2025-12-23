@@ -14,20 +14,27 @@ const cardSetApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<CardSet[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir }) => ({
         url: "/card-sets",
         method: "GET",
-        params: { page, limit, search },
+        params: { page, limit, search, sortBy, sortDir },
       }),
       providesTags: ["CardSet"],
     }),
     getCompletedCardSetsByUser: builder.query<
-      ApiResponse<{ cardSets: CardSet[]; user: User }>,
-      number
+      ApiResponseWithPagination<{ cardSets: CardSet[]; user: User }>,
+      { id: number; data: GetPaginatedParams }
     >({
-      query: (id) => ({
+      query: ({ id, data }) => ({
         url: `/card-sets/user/${id}/completed`,
         method: "GET",
+        params: {
+          page: data.page,
+          limit: data.limit,
+          search: data.search,
+          sortBy: data.sortBy,
+          sortDir: data.sortDir,
+        },
       }),
       providesTags: ["CardSet"],
     }),

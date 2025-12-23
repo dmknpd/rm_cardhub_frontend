@@ -15,10 +15,17 @@ const cardApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<Card[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir, filters }) => ({
         url: "/cards",
         method: "GET",
-        params: { page, limit, search },
+        params: {
+          page,
+          limit,
+          search,
+          sortBy,
+          sortDir,
+          filters: filters ? JSON.stringify(filters) : undefined,
+        },
       }),
       providesTags: ["Card"],
     }),
@@ -55,6 +62,13 @@ const cardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Card"],
     }),
+    getRandomCards: builder.query<ApiResponse<Card[]>, void>({
+      query: () => ({
+        url: "/cards/random",
+        method: "GET",
+      }),
+      providesTags: ["Card"],
+    }),
     // Location
     setCardLocation: builder.mutation<
       ApiResponse<Card>,
@@ -88,6 +102,7 @@ export const {
   useCreateCardMutation,
   useUpdateCardMutation,
   useDeleteCardMutation,
+  useGetRandomCardsQuery,
   useSetCardLocationMutation,
   useSetCardEpisodesMutation,
 } = cardApi;

@@ -17,7 +17,14 @@ const userCardApi = baseApi.injectEndpoints({
       query: ({ id, data }) => ({
         url: `/users/${id}/cards`,
         method: "GET",
-        params: { page: data.page, limit: data.limit, search: data.search },
+        params: {
+          page: data.page,
+          limit: data.limit,
+          search: data.search,
+          sortBy: data.sortBy,
+          sortDir: data.sortDir,
+          filters: data.filters ? JSON.stringify(data.filters) : undefined,
+        },
       }),
       providesTags: ["UserCard"],
     }),

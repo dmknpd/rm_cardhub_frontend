@@ -17,35 +17,47 @@ export const EpisodeTable = ({
   totalPages,
   onPageChange,
 }: EpisodeTable) => {
+  const isEmpty = episodes.length === 0;
+
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Id", "Name", "Episode", "Air Date"]}
+        columns={["Name", "Episode", "Air Date"]}
         isAdmin={isAdmin}
         withActions
       >
-        {episodes.map((episode) => (
-          <tr
-            key={episode.id}
-            className="hover:bg-turquoise-500/10 transition-colors duration-200"
-          >
-            <td>{episode.id}</td>
-            <td>{episode.name}</td>
-            <td>{episode.episode}</td>
-            <td>{new Date(episode.air_date).toLocaleDateString()}</td>
-
-            {isAdmin && (
-              <>
-                <td>
-                  <EditEpisodeModal episode={episode} />
-                </td>
-                <td>
-                  <DeleteEpisodeModal episode={episode} />
-                </td>
-              </>
-            )}
+        {isEmpty ? (
+          <tr>
+            <td
+              colSpan={isAdmin ? 6 : 4}
+              className="text-center text-gray-400 py-8"
+            >
+              Nothing found
+            </td>
           </tr>
-        ))}
+        ) : (
+          episodes.map((episode) => (
+            <tr
+              key={episode.id}
+              className="hover:bg-turquoise-500/10 transition-colors duration-200"
+            >
+              <td>{episode.name}</td>
+              <td>{episode.episode}</td>
+              <td>{new Date(episode.air_date).toLocaleDateString()}</td>
+
+              {isAdmin && (
+                <>
+                  <td>
+                    <EditEpisodeModal episode={episode} />
+                  </td>
+                  <td>
+                    <DeleteEpisodeModal episode={episode} />
+                  </td>
+                </>
+              )}
+            </tr>
+          ))
+        )}
       </Table>
 
       <div className="flex justify-center mt-2">

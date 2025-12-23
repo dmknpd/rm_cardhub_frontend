@@ -12,8 +12,10 @@ import {
   type ChatFormData,
 } from "../../../services/validation/chat/chat.schema";
 import { UserChatAutocomplete } from "./UserChatAutocomplete";
+import { useNavigate } from "react-router-dom";
 
 export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
+  const navigate = useNavigate();
   const [createChat, { isLoading }] = useCreateChatMutation();
 
   const {
@@ -32,6 +34,7 @@ export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
       if (data) {
         closeModal();
         toast.success(`Chat created successfully!`);
+        navigate("/chats", { state: { chatId: data.id } });
       }
     } catch (error) {
       handleApiFormError(error, setError);

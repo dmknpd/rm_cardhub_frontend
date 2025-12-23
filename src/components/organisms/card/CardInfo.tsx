@@ -21,7 +21,7 @@ export const CardInfo = ({ card, isAdmin }: CardInfoProps) => {
     <InfoContainer title={card.name} actions={adminActions}>
       <div className="space-y-4">
         <InfoField label="Name" value={card.name} />
-        <InfoField label="Rarity" value={card.rarity} />
+        <InfoField label="Rarity" capitalize value={card.rarity} />
         <InfoField label="Character Type" value={card.character_type} />
         {isAdmin && (
           <>
