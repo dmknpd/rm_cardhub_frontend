@@ -1,12 +1,10 @@
 import { GoogleAuthButton } from "../../atoms/auth/GoogleAuthButton";
 
 interface ExternalAuthButtonsProps {
-  label?: string;
+  label: string;
 }
 
-export const ExternalAuthButtons = ({
-  label = "or sign in with",
-}: ExternalAuthButtonsProps) => {
+export const ExternalAuthButtons = ({ label }: ExternalAuthButtonsProps) => {
   return (
     <div className="flex flex-col gap-2">
       <div className="divider">{label}</div>

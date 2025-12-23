@@ -13,8 +13,8 @@ import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
-import toast from "react-hot-toast";
 import { ExternalAuthButtons } from "./ExternalAuthButtons";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface LoginFormProps {
   closeModal: () => void;
@@ -24,6 +24,8 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
   const dispatch = useAppDispatch();
 
   const [loginUser, { isLoading }] = useLoginUserMutation();
+
+  const { t } = useI18n();
 
   const {
     register,
@@ -41,7 +43,6 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
       if (data) {
         dispatch(setAccessToken(data.accessToken));
         closeModal();
-        toast.success("Logged in successfully!");
       }
     } catch (error) {
       handleApiFormError<LoginFormData>(error, setError);
@@ -49,11 +50,11 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
   };
 
   return (
-    <FormContainer title="Login" isLoading={isLoading}>
+    <FormContainer title={t("auth.login")} isLoading={isLoading}>
       <div className="space-y-2">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           <FormField
-            label="Email"
+            label={t("auth.form.email")}
             type="email"
             required
             error={errors.email}
@@ -61,7 +62,7 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
           />
 
           <FormField
-            label="Password"
+            label={t("auth.form.password")}
             type="password"
             required
             error={errors.password}
@@ -71,11 +72,11 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
           {errors.root && <ErrorMessage message={errors.root.message} />}
 
           <div>
-            <Button disabled={isLoading}>Login</Button>
+            <Button disabled={isLoading}>{t("auth.login")}</Button>
           </div>
         </form>
 
-        <ExternalAuthButtons />
+        <ExternalAuthButtons label={t("auth.signInWith")} />
       </div>
     </FormContainer>
   );

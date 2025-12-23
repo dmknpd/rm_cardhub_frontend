@@ -21,40 +21,40 @@ export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { login, isAuthLoading, accessToken } = useAuth();
 
-  const { t } = useI18n("header");
+  const { t } = useI18n();
 
   const mobileNavigation = [
-    { name: t("cards"), to: "/cards" },
-    { name: t("locations"), to: "/locations" },
-    { name: t("episodes"), to: "/episodes" },
-    { name: t("card-sets"), to: "/card-sets" },
-    { name: t("auctions"), to: "/auctions" },
-    { name: t("all-users"), to: "/users" },
-    { name: t("chats"), to: "/chats" },
+    { name: t("header.cards"), to: "/cards" },
+    { name: t("header.locations"), to: "/locations" },
+    { name: t("header.episodes"), to: "/episodes" },
+    { name: t("header.card-sets"), to: "/card-sets" },
+    { name: t("header.auctions"), to: "/auctions" },
+    { name: t("header.all-users"), to: "/users" },
+    { name: t("header.chats"), to: "/chats" },
     { name: login, to: "/profile" },
-    { name: t("my-transactions"), to: "/profile/transactions" },
+    { name: t("header.my-transactions"), to: "/profile/transactions" },
   ];
 
   const navigation: menuItem[] = [
     {
-      name: t("cards"),
+      name: t("header.cards"),
       to: "/cards",
       submenu: [
-        { name: t("locations"), to: "/locations" },
-        { name: t("episodes"), to: "/episodes" },
-        { name: t("card-sets"), to: "/card-sets" },
+        { name: t("header.locations"), to: "/locations" },
+        { name: t("header.episodes"), to: "/episodes" },
+        { name: t("header.card-sets"), to: "/card-sets" },
       ],
     },
-    { name: t("auctions"), to: "/auctions" },
-    { name: t("chats"), to: "/chats" },
+    { name: t("header.auctions"), to: "/auctions" },
+    { name: t("header.chats"), to: "/chats" },
     {
       name: login!,
       to: "/profile",
       submenu: [
-        { name: t("my-cards"), to: "/profile/cards" },
-        { name: t("my-card-sets"), to: "/profile/card-sets" },
-        { name: t("my-transactions"), to: "/profile/transactions" },
-        { name: t("all-users"), to: "/users" },
+        { name: t("header.my-cards"), to: "/profile/cards" },
+        { name: t("header.my-card-sets"), to: "/profile/card-sets" },
+        { name: t("header.my-transactions"), to: "/profile/transactions" },
+        { name: t("header.all-users"), to: "/users" },
       ],
     },
   ];

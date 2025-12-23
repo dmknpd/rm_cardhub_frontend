@@ -13,8 +13,8 @@ import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
-import toast from "react-hot-toast";
 import { ExternalAuthButtons } from "./ExternalAuthButtons";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface RegisterFormProps {
   closeModal: () => void;
@@ -24,6 +24,8 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
   const dispatch = useAppDispatch();
 
   const [registerUser, { isLoading }] = useRegisterUserMutation();
+
+  const { t } = useI18n();
 
   const {
     register,
@@ -41,7 +43,6 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
       if (data) {
         dispatch(setAccessToken(data.accessToken));
         closeModal();
-        toast.success("Account created successfully!");
       }
     } catch (error) {
       handleApiFormError<RegisterFormData>(error, setError);
@@ -49,11 +50,11 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
   };
 
   return (
-    <FormContainer title="Registration" isLoading={isLoading}>
+    <FormContainer title={t("auth.register")} isLoading={isLoading}>
       <div className="space-y-2">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <FormField
-            label="Login"
+            label={t("auth.form.login")}
             type="text"
             required
             error={errors.login}
@@ -61,7 +62,7 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
           />
 
           <FormField
-            label="Email"
+            label={t("auth.form.email")}
             type="email"
             required
             error={errors.email}
@@ -69,7 +70,7 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
           />
 
           <FormField
-            label="Password"
+            label={t("auth.form.password")}
             type="password"
             required
             error={errors.password}
@@ -77,7 +78,7 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
           />
 
           <FormField
-            label="Confirm password"
+            label={t("auth.form.confirmPassword")}
             type="password"
             required
             error={errors.confirmPassword}
@@ -87,11 +88,11 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
           {errors.root && <ErrorMessage message={errors.root.message} />}
 
           <div>
-            <Button disabled={isLoading}>Register</Button>
+            <Button disabled={isLoading}>{t("auth.register")}</Button>
           </div>
         </form>
 
-        <ExternalAuthButtons label="or sign up with" />
+        <ExternalAuthButtons label={t("auth.signUpWith")} />
       </div>
     </FormContainer>
   );
