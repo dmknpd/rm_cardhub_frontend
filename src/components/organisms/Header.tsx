@@ -6,6 +6,7 @@ import { Logo } from "../atoms/Logo";
 import { AuthButtons } from "../molecules/auth/AuthButtons";
 import { NavItem } from "../molecules/NavItem";
 import { NavDropdown } from "../molecules/NavDropdown";
+import { useI18n } from "../../hooks/i18n/useI18n";
 
 interface menuItem extends navItem {
   submenu?: navItem[];
@@ -20,38 +21,40 @@ export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { login, isAuthLoading, accessToken } = useAuth();
 
+  const { t } = useI18n("header");
+
   const mobileNavigation = [
-    { name: "Cards", to: "/cards" },
-    { name: "Locations", to: "/locations" },
-    { name: "Episodes", to: "/episodes" },
-    { name: "Card Sets", to: "/card-sets" },
-    { name: "Auctions", to: "/auctions" },
-    { name: "All Users", to: "/users" },
-    { name: "Chats", to: "/chats" },
+    { name: t("cards"), to: "/cards" },
+    { name: t("locations"), to: "/locations" },
+    { name: t("episodes"), to: "/episodes" },
+    { name: t("card-sets"), to: "/card-sets" },
+    { name: t("auctions"), to: "/auctions" },
+    { name: t("all-users"), to: "/users" },
+    { name: t("chats"), to: "/chats" },
     { name: login, to: "/profile" },
-    { name: "My Transactions", to: "/profile/transactions" },
+    { name: t("my-transactions"), to: "/profile/transactions" },
   ];
 
   const navigation: menuItem[] = [
     {
-      name: "Cards",
+      name: t("cards"),
       to: "/cards",
       submenu: [
-        { name: "Locations", to: "/locations" },
-        { name: "Episodes", to: "/episodes" },
-        { name: "Card Sets", to: "/card-sets" },
+        { name: t("locations"), to: "/locations" },
+        { name: t("episodes"), to: "/episodes" },
+        { name: t("card-sets"), to: "/card-sets" },
       ],
     },
-    { name: "Auctions", to: "/auctions" },
-    { name: "Chats", to: "/chats" },
+    { name: t("auctions"), to: "/auctions" },
+    { name: t("chats"), to: "/chats" },
     {
       name: login!,
       to: "/profile",
       submenu: [
-        { name: "My Cards", to: "/profile/cards" },
-        { name: "My Card Sets", to: "/profile/card-sets" },
-        { name: "My Transactions", to: "/profile/transactions" },
-        { name: "All Users", to: "/users" },
+        { name: t("my-cards"), to: "/profile/cards" },
+        { name: t("my-card-sets"), to: "/profile/card-sets" },
+        { name: t("my-transactions"), to: "/profile/transactions" },
+        { name: t("all-users"), to: "/users" },
       ],
     },
   ];
