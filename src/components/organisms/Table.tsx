@@ -1,3 +1,4 @@
+import { useI18n } from "../../hooks/i18n/useI18n";
 import type { ChildrenProps } from "../../types/ChildrenProps.types";
 
 interface TableProps extends ChildrenProps {
@@ -12,6 +13,8 @@ export const Table = ({
   withActions,
   isAdmin,
 }: TableProps) => {
+  const { t } = useI18n();
+
   return (
     <div className="overflow-x-auto">
       <table className="table">
@@ -22,8 +25,8 @@ export const Table = ({
             ))}
             {withActions && isAdmin && (
               <>
-                <th>Edit</th>
-                <th>Delete</th>
+                <th>{t("common.edit")}</th>
+                <th>{t("common.delete")}</th>
               </>
             )}
           </tr>
