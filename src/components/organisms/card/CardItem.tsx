@@ -21,8 +21,8 @@ export const CardItem = ({ card, className }: CardItemProps) => {
     >
       <CardImage src={card.image} alt={card.name} />
 
-      <div className="card-body gap-6 pt-1 pb-3 px-4 text-center justify-between text-white relative z-10">
-        <h2 className="card-title text-lg text-left font-bold drop-shadow-md">
+      <div className="card-body pt-1 pb-3 px-4 text-center justify-between text-white relative z-10">
+        <h2 className="card-title text-lg text-left leading-5 font-bold drop-shadow-md">
           {card.name}
         </h2>
 
