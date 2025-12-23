@@ -1,3 +1,4 @@
+import { useI18n } from "../../hooks/i18n/useI18n";
 import { Loader } from "./Loader";
 
 interface DropdownProps<T> {
@@ -13,6 +14,8 @@ export const Dropdown = <T,>({
   onSelect,
   isLoading,
 }: DropdownProps<T>) => {
+  const { t } = useI18n();
+
   return (
     <div className="relative top-full w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50 max-h-30 overflow-auto">
       {isLoading ? (
@@ -20,7 +23,9 @@ export const Dropdown = <T,>({
           <Loader variant="button" />
         </div>
       ) : options.length === 0 ? (
-        <div className="px-4 py-2 text-gray-400">Nothing found</div>
+        <div className="px-4 py-2 text-gray-400">
+          {t("errors.nothingFound")}
+        </div>
       ) : (
         options.map((option, idx) => (
           <div
