@@ -4,6 +4,7 @@ import { Autocomplete } from "../../AutoComplete";
 import { useGetLocationsPaginatedQuery } from "../../../../services/api/card/location/location.api";
 import { type Location } from "../../../../types/card/card.type";
 import { type SetCardLocationFormData } from "../../../../services/validation/card/set-card-location.schema";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface LocationAutocompleteProps {
   control: Control<SetCardLocationFormData>;
@@ -18,6 +19,8 @@ export const LocationAutocomplete = ({
 }: LocationAutocompleteProps) => {
   const [search, setSearch] = useState(initialLocation?.name || "");
 
+  const { t } = useI18n();
+
   const {
     field: { onChange },
     fieldState: { error },
@@ -27,7 +30,7 @@ export const LocationAutocomplete = ({
   });
 
   const { data, isFetching } = useGetLocationsPaginatedQuery(
-    { search, orderDir: "ASC" },
+    { search, sortDir: "ASC" },
     { skip: search.length < 2 }
   );
 
@@ -40,7 +43,7 @@ export const LocationAutocomplete = ({
 
   return (
     <Autocomplete
-      label="Location"
+      label={t("locations.single")}
       search={search}
       options={locations}
       onChange={setSearch}
