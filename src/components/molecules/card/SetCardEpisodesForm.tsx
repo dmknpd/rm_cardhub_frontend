@@ -61,7 +61,7 @@ export const SetCardEpisodesForm = ({
         data: cardEpisodesData,
       }).unwrap();
       closeModal();
-      toast.success(t("episodes.updatedSuccessfully"));
+      toast.success(t("card.episodesUpdatedSuccessfully"));
     } catch (error) {
       handleApiFormError<SetCardEpisodesFormData>(error, setError);
     }

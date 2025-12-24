@@ -9,8 +9,11 @@ import {
   type LocationFormData,
 } from "../../../../services/validation/card/location/location.schema";
 import type { CloseModalProp } from "../../Modal";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 export const CreateLocationForm = ({ closeModal }: CloseModalProp) => {
+  const { t } = useI18n();
+
   const [createLocation, { isLoading }] = useCreateLocationMutation();
 
   const {
@@ -28,7 +31,8 @@ export const CreateLocationForm = ({ closeModal }: CloseModalProp) => {
 
       if (data) {
         closeModal();
-        toast.success(`Location "${data.name}" created successfully!`);
+
+        toast.success(t("locations.createdSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -40,8 +44,8 @@ export const CreateLocationForm = ({ closeModal }: CloseModalProp) => {
       register={register}
       errors={errors}
       isLoading={isLoading}
-      title="Create New Location"
-      buttonText="Create"
+      title={t("locations.createLocation")}
+      buttonText={t("common.create")}
       onSubmit={handleSubmit(onSubmit)}
     />
   );

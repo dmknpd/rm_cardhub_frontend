@@ -41,7 +41,7 @@ export const DeleteCardAction = ({
 
   return (
     <FormContainer
-      title={`${t("common.delete")} "${card.name}" ${t("cards.single")}?`}
+      title={t("cards.delete", { name: card.name })}
       isLoading={isLoading}
     >
       <div className="mb-6">{error && <ErrorMessage message={error} />}</div>

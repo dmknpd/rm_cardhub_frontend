@@ -59,7 +59,7 @@ export const SetCardLocationForm = ({
       }).unwrap();
 
       closeModal();
-      toast.success(t("locations.updatedSuccessfully"));
+      toast.success(t("cards.locationUpdatedSuccessfully"));
     } catch (error) {
       handleApiFormError<SetCardLocationFormData>(error, setError);
     }

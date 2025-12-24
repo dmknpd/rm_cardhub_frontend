@@ -1,3 +1,4 @@
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 import type { Location } from "../../../../types/card/card.type";
 import type { BaseTable } from "../../../../types/Table.type";
 import { Pagination } from "../../../molecules/Pagination";
@@ -17,12 +18,18 @@ export const LocationTable = ({
   totalPages,
   onPageChange,
 }: LocationTable) => {
+  const { t } = useI18n();
+
   const isEmpty = locations.length === 0;
 
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Name", "Type", "Dimension"]}
+        columns={[
+          t("locations.form.name"),
+          t("locations.form.type"),
+          t("locations.form.dimension"),
+        ]}
         isAdmin={isAdmin}
         withActions
       >
@@ -32,7 +39,7 @@ export const LocationTable = ({
               colSpan={isAdmin ? 5 : 3}
               className="text-center text-gray-400 py-8"
             >
-              Nothing found
+              {t("common.nothingFound")}
             </td>
           </tr>
         ) : (

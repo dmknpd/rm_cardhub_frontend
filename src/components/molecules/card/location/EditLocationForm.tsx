@@ -11,6 +11,7 @@ import {
 import { useUpdateLocationMutation } from "../../../../services/api/card/location/location.api";
 import { LocationForm } from "./LocationForm";
 import type { CloseModalProp } from "../../Modal";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface EditLocationFormProps extends CloseModalProp {
   location: Location;
@@ -20,6 +21,8 @@ export const EditLocationForm = ({
   location,
   closeModal,
 }: EditLocationFormProps) => {
+  const { t } = useI18n();
+
   const [updateEpisode, { isLoading }] = useUpdateLocationMutation();
 
   const {
@@ -52,7 +55,7 @@ export const EditLocationForm = ({
 
       if (data) {
         closeModal();
-        toast.success(`Location "${data.name}" updated successfully!`);
+        toast.success(t("locations.updatedSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -64,8 +67,8 @@ export const EditLocationForm = ({
       register={register}
       errors={errors}
       isLoading={isLoading}
-      title="Edit Location"
-      buttonText="Edit"
+      title={t("locations.editLocation")}
+      buttonText={t("common.edit")}
       onSubmit={handleSubmit(onSubmit)}
     />
   );
