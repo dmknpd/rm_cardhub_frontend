@@ -16,10 +16,10 @@ const userApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<User[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir }) => ({
         url: "/users",
         method: "GET",
-        params: { page, limit, search },
+        params: { page, limit, search, sortBy, sortDir },
       }),
       providesTags: ["User"],
     }),
