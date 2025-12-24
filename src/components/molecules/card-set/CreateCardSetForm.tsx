@@ -9,8 +9,11 @@ import {
 } from "../../../services/validation/card-set/card-set.schema";
 import { useCreateCardSetMutation } from "../../../services/api/card-set/card-set.api";
 import { CardSetForm } from "./CardSetForm";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const CreateCardSetForm = () => {
+  const { t } = useI18n();
+
   const [createCardSet, { isLoading }] = useCreateCardSetMutation();
 
   const {
@@ -31,7 +34,7 @@ export const CreateCardSetForm = () => {
       if (data) {
         navigate(`/card-sets/${data.id}`);
 
-        toast.success(`Card Set "${data.name}" created successfully!`);
+        toast.success(t("cardSet.createdSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -44,8 +47,8 @@ export const CreateCardSetForm = () => {
       control={control}
       errors={errors}
       isLoading={isLoading}
-      title="Create New Card Set"
-      buttonText="Create"
+      title={t("cardSet.createCardSet")}
+      buttonText={t("common.create")}
       onSubmit={handleSubmit(onSubmit)}
     />
   );

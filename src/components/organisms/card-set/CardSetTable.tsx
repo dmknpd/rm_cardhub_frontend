@@ -6,6 +6,7 @@ import { Table } from "../Table";
 import { DeleteCardSetModal } from "./DeleteCardSetModal";
 import { EditCardSetModal } from "./EditCardSetModal";
 import { useNavigate } from "react-router-dom";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface CardSetTable extends BaseTable {
   cardSets: CardSet[];
@@ -18,6 +19,8 @@ export const CardSetTable = ({
   totalPages,
   onPageChange,
 }: CardSetTable) => {
+  const { t } = useI18n();
+
   const navigate = useNavigate();
 
   const isEmpty = cardSets.length === 0;
@@ -28,14 +31,18 @@ export const CardSetTable = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Table columns={["Name", "Bonus Rating"]} isAdmin={isAdmin} withActions>
+      <Table
+        columns={[t("cardSet.form.name"), t("cardSet.form.bonusRating")]}
+        isAdmin={isAdmin}
+        withActions
+      >
         {isEmpty ? (
           <tr>
             <td
               colSpan={isAdmin ? 4 : 2}
               className="text-center text-gray-400 py-8"
             >
-              Nothing found
+              {t("errors.nothingFound")}
             </td>
           </tr>
         ) : (

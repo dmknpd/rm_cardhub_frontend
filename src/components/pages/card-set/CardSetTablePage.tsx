@@ -9,8 +9,11 @@ import { useGetCardSetsPaginatedQuery } from "../../../services/api/card-set/car
 import { CreateCardSetModal } from "../../organisms/card-set/CreateCardSetModal";
 import { SearchInput } from "../../molecules/SearchInput";
 import { SortSelect } from "../../molecules/SortSelect";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const CardSetTablePage = () => {
+  const { t } = useI18n();
+
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
@@ -38,7 +41,7 @@ export const CardSetTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Card Sets" />;
+    return <NotFoundPage entity={t("cardSets.single")} />;
   }
 
   const cardSets = data.data;
@@ -46,7 +49,7 @@ export const CardSetTablePage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="All Card Sets">
+      <SectionHeader title={t("cardSets.allCardSets")}>
         {isAdmin && <CreateCardSetModal />}
       </SectionHeader>
 

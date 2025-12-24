@@ -6,8 +6,11 @@ import { CardList } from "../../organisms/card/CardList";
 
 import { useParams } from "react-router-dom";
 import { useGetCardSetByIdQuery } from "../../../services/api/card-set/card-set.api";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const CardSetPage = () => {
+  const { t } = useI18n();
+
   const { id } = useParams();
 
   const numId = Number(id);
@@ -23,7 +26,7 @@ export const CardSetPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="User Cards" />;
+    return <NotFoundPage entity={t("userCards.single")} />;
   }
 
   const title = data.data.name;
@@ -31,13 +34,15 @@ export const CardSetPage = () => {
 
   return (
     <Layout>
-      <SectionHeader title={`${title} Card Set`}></SectionHeader>
+      <SectionHeader
+        title={t("cardSets.named", { name: title })}
+      ></SectionHeader>
       {cards.length > 0 ? (
         <CardList cards={cards} />
       ) : (
         <div className="flex flex-col items-center justify-center flex-1">
           <h2 className="text-xl sm:text-2xl font-semibold text-center">
-            Card Set do not have any cards yet.
+            {t("cardSets.noCards")}
           </h2>
         </div>
       )}

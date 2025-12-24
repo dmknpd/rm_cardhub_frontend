@@ -11,6 +11,7 @@ import { CardSetForm } from "./CardSetForm";
 import type { CardSet } from "../../../types/card-set/card-set.type";
 import type { CloseModalProp } from "../Modal";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface EditCardSetFormProps extends CloseModalProp {
   cardSet: CardSet;
@@ -20,6 +21,8 @@ export const EditCardSetForm = ({
   cardSet,
   closeModal,
 }: EditCardSetFormProps) => {
+  const { t } = useI18n();
+
   const [updateCardSet, { isLoading }] = useUpdateCardSetMutation();
 
   const initialCardsId = cardSet.cards.map((card) => card.id);
@@ -55,7 +58,8 @@ export const EditCardSetForm = ({
 
       if (data) {
         closeModal();
-        toast.success(`Card Set "${data.name}" updated successfully!`);
+
+        toast.success(t("cardSets.updatedSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -68,8 +72,8 @@ export const EditCardSetForm = ({
       control={control}
       errors={errors}
       isLoading={isLoading}
-      title="Edit Card Set"
-      buttonText="Edit"
+      title={t("cardSets.editCardSet")}
+      buttonText={t("common.edit")}
       cards={cardSet.cards}
       onSubmit={handleSubmit(onSubmit)}
     />

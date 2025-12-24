@@ -1,3 +1,4 @@
+import { useI18n } from "../../../hooks/i18n/useI18n";
 import type { CardSet } from "../../../types/card-set/card-set.type";
 
 import { Table } from "../Table";
@@ -10,6 +11,8 @@ interface CompletedCardSetByUserTable {
 export const CompletedCardSetByUserTable = ({
   cardSets,
 }: CompletedCardSetByUserTable) => {
+  const { t } = useI18n();
+
   const navigate = useNavigate();
 
   const isEmpty = cardSets.length === 0;
@@ -20,11 +23,13 @@ export const CompletedCardSetByUserTable = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Table columns={["Name", "Bonus Rating"]}>
+      <Table
+        columns={[t("cardSets.form.name"), t("cardSets.form.bonusRating")]}
+      >
         {isEmpty ? (
           <tr>
             <td colSpan={2} className="text-center text-gray-400 py-8">
-              Nothing found
+              {t("errors.nothingFound")}
             </td>
           </tr>
         ) : (
