@@ -14,6 +14,7 @@ import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
+import { ExternalAuthButtons } from "./ExternalAuthButtons";
 
 interface RegisterFormProps {
   closeModal: () => void;
@@ -49,45 +50,49 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
 
   return (
     <FormContainer title="Registration" isLoading={isLoading}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <FormField
-          label="Login"
-          type="text"
-          required
-          error={errors.login}
-          {...register("login")}
-        />
+      <div className="space-y-2">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <FormField
+            label="Login"
+            type="text"
+            required
+            error={errors.login}
+            {...register("login")}
+          />
 
-        <FormField
-          label="Email"
-          type="email"
-          required
-          error={errors.email}
-          {...register("email")}
-        />
+          <FormField
+            label="Email"
+            type="email"
+            required
+            error={errors.email}
+            {...register("email")}
+          />
 
-        <FormField
-          label="Password"
-          type="password"
-          required
-          error={errors.password}
-          {...register("password")}
-        />
+          <FormField
+            label="Password"
+            type="password"
+            required
+            error={errors.password}
+            {...register("password")}
+          />
 
-        <FormField
-          label="Confirm password"
-          type="password"
-          required
-          error={errors.confirmPassword}
-          {...register("confirmPassword")}
-        />
+          <FormField
+            label="Confirm password"
+            type="password"
+            required
+            error={errors.confirmPassword}
+            {...register("confirmPassword")}
+          />
 
-        {errors.root && <ErrorMessage message={errors.root.message} />}
+          {errors.root && <ErrorMessage message={errors.root.message} />}
 
-        <div>
-          <Button disabled={isLoading}>Register</Button>
-        </div>
-      </form>
+          <div>
+            <Button disabled={isLoading}>Register</Button>
+          </div>
+        </form>
+
+        <ExternalAuthButtons label="or sign up with" />
+      </div>
     </FormContainer>
   );
 };

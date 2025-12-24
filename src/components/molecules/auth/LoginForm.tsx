@@ -14,6 +14,7 @@ import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
+import { ExternalAuthButtons } from "./ExternalAuthButtons";
 
 interface LoginFormProps {
   closeModal: () => void;
@@ -49,29 +50,33 @@ export const LoginForm = ({ closeModal }: LoginFormProps) => {
 
   return (
     <FormContainer title="Login" isLoading={isLoading}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <FormField
-          label="Email"
-          type="email"
-          required
-          error={errors.email}
-          {...register("email")}
-        />
+      <div className="space-y-2">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+          <FormField
+            label="Email"
+            type="email"
+            required
+            error={errors.email}
+            {...register("email")}
+          />
 
-        <FormField
-          label="Password"
-          type="password"
-          required
-          error={errors.password}
-          {...register("password")}
-        />
+          <FormField
+            label="Password"
+            type="password"
+            required
+            error={errors.password}
+            {...register("password")}
+          />
 
-        {errors.root && <ErrorMessage message={errors.root.message} />}
+          {errors.root && <ErrorMessage message={errors.root.message} />}
 
-        <div>
-          <Button disabled={isLoading}>Login</Button>
-        </div>
-      </form>
+          <div>
+            <Button disabled={isLoading}>Login</Button>
+          </div>
+        </form>
+
+        <ExternalAuthButtons />
+      </div>
     </FormContainer>
   );
 };
