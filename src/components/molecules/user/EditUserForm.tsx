@@ -54,7 +54,7 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
       }).unwrap();
 
       closeModal();
-      toast.success(t("user.updatedSuccessfully"));
+      toast.success(t("users.updatedSuccessfully"));
     } catch (error) {
       handleApiFormError<EditUserFormData>(error, setError);
     }

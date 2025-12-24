@@ -60,7 +60,7 @@ export const EditPasswordForm = ({
   };
 
   return (
-    <FormContainer title={t("user.editProfile")} isLoading={isLoading}>
+    <FormContainer title={t("users.editProfile")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
           label={t("auth.form.oldPassword")}

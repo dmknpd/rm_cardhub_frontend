@@ -13,31 +13,121 @@
     "my-cards": "My Cards",
     "my-card-sets": "My Card Sets"
   },
-  "cards": {
-    "title": "Cards",
-    "single": "Card",
-    "allCards": "All Cards",
-    "createCard": "Create New Card",
-    "editCard": "Edit Card",
-    "form": {
-      "name": "Name",
-      "rarity": "Rarity",
-      "characterType": "Character Type",
-      "image": "Image"
-    }
-  },
   "auth": {
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
     "signInWith": "or sign in with",
     "signUpWith": "or sign up with",
+    "passwordUpdatedSuccessfully": "Password updated successfully!",
     "form": {
       "email": "Email",
       "login": "Login",
       "password": "Password",
-      "confirmPassword": "Confirm Password"
+      "confirmPassword": "Confirm Password",
+      "oldPassword": "Old Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password"
     }
+  },
+  "users": {
+    "title": "Users",
+    "single": "User",
+    "allUsers": "All Users",
+    "profile": "Profile",
+    "editProfile": "Edit Profile",
+    "updatedSuccessfully": "Profile updated successfully!",
+    "form": {
+      "login": "Login",
+      "email": "Email",
+      "role": "Role",
+      "rating": "Rating"
+    },
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "cards": {
+    "title": "Cards",
+    "single": "Card",
+    "allCards": "All Cards",
+    "createCard": "Create New Card",
+    "editCard": "Edit Card",
+    "createdSuccessfully": "Card '{{name}}' created successfully!",
+    "updatedSuccessfully": "Card '{{name}}' updated successfully!",
+    "deletedSuccessfully": "Card '{{name}}' deleted successfully!",
+    "locationUpdatedSuccessfully": "Card Location updated successfully!",
+    "episodesUpdatedSuccessfully": "Card Episodes updated successfully!",
+    "delete": "Delete '{{name}}' Card?",
+    "form": {
+      "name": "Name",
+      "rarity": "Rarity",
+      "characterType": "Character Type",
+      "image": "Image"
+    },
+    "active": "Active",
+    "source": "Source"
+  },
+  "locations": {
+    "title": "Locations",
+    "single": "Location",
+    "allLocations": "All Locations",
+    "createLocation": "Create New Location",
+    "editLocation": "Edit Location",
+    "addLocation": "Add Location",
+    "setLocation": "Set Card Location",
+    "createdSuccessfully": "Location '{{name}}' created successfully!",
+    "updatedSuccessfully": "Location '{{name}}' updated successfully!",
+    "deletedSuccessfully": "Location '{{name}}' deleted successfully!",
+    "delete": "Delete '{{name}}' Location?",
+    "form": {
+      "name": "Name",
+      "type": "Type",
+      "dimension": "Dimension"
+    }
+  },
+  "episodes": {
+    "title": "Episodes",
+    "single": "Episode",
+    "allEpisodes": "All Episodes",
+    "createEpisode": "Create New Episode",
+    "editEpisode": "Edit Episode",
+    "addEpisodes": "Add Episodes",
+    "SetEpisodes": "Set Card Episodes",
+    "createdSuccessfully": "Episode '{{name}}' created successfully!",
+    "updatedSuccessfully": "Episode '{{name}}' updated successfully!",
+    "deletedSuccessfully": "Episode '{{name}}' deleted successfully!",
+    "delete": "Delete '{{name}}' Episode?",
+    "form": {
+      "name": "Name",
+      "airDate": "Air Date",
+      "episode": "Episode"
+    }
+  },
+  "cardSets": {
+    "title": "Card Sets",
+    "single": "Card Set",
+    "allCardSets": "All Card Sets",
+    "createCardSet": "Create New Card Set",
+    "editCardSet": "Edit Card Set",
+    "createdSuccessfully": "Card Set '{{name}}' created successfully!",
+    "updatedSuccessfully": "Card Set '{{name}}' updated successfully!",
+    "deletedSuccessfully": "Card Set '{{name}}' deleted successfully!",
+    "delete": "Delete '{{name}}' Card Set?",
+    "noCards": "Card Set do not have any cards yet.",
+    "named": "{{name}} Card Set",
+    "completed": "Completed Card Sets",
+    "myCompleted": "My Completed Card Sets",
+    "userCompleted": "{{name}} Completed Card Sets",
+    "form": {
+      "name": "Name",
+      "bonusRating": "Bonus Rating"
+    }
+  },
+  "userCards": {
+    "title": "User Cards",
+    "single": "User Card",
+    "allUserCards": "All User Cards",
+    "addCard": "Add Card to My Collection"
   },
   "notifications": {},
   "common": {
@@ -46,6 +136,12 @@
     "delete": "Delete",
     "cancel": "Cancel",
     "search": "Search",
+    "set": "Set",
+    "yes": "Yes",
+    "no": "No",
+    "createdAt": "Created at",
+    "name": "Name",
+    "status": "Status",
     "createdSuccessfully": "created successfully",
     "updatedSuccessfully": "updated successfully",
     "deletedSuccessfully": "deleted successfully"
