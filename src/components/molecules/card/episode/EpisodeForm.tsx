@@ -5,6 +5,7 @@ import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
 import type { FormEventHandler } from "react";
 import type { EpisodeFormData } from "../../../../services/validation/card/episode/episode.schema";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface EpisodeFormProps {
   register: UseFormRegister<EpisodeFormData>;
@@ -23,24 +24,26 @@ export const EpisodeForm = ({
   buttonText,
   onSubmit,
 }: EpisodeFormProps) => {
+  const { t } = useI18n();
+
   return (
     <FormContainer title={title} isLoading={isLoading}>
       <form onSubmit={onSubmit} className="space-y-8">
         <FormField
-          label="Name"
+          label={t("episodes.form.name")}
           type="text"
           error={errors.name}
           {...register("name")}
         />
         <FormField
-          label="Episode"
+          label={t("episodes.form.episode")}
           type="text"
           error={errors.episode}
           {...register("episode")}
         />
 
         <FormField
-          label="Air Date"
+          label={t("episodes.form.airDate")}
           type="date"
           error={errors.air_date}
           {...register("air_date")}

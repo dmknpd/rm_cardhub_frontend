@@ -39,7 +39,7 @@ export const LocationTable = ({
               colSpan={isAdmin ? 5 : 3}
               className="text-center text-gray-400 py-8"
             >
-              {t("common.nothingFound")}
+              {t("errors.nothingFound")}
             </td>
           </tr>
         ) : (

@@ -9,8 +9,11 @@ import { EpisodeTable } from "../../../organisms/card/episode/EpisodeTable";
 import { CreateEpisodeModal } from "../../../organisms/card/episode/CreateEpisodeModal";
 import { SearchInput } from "../../../molecules/SearchInput";
 import { SortSelect } from "../../../molecules/SortSelect";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 export const EpisodeTablePage = () => {
+  const { t } = useI18n();
+
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
@@ -38,7 +41,7 @@ export const EpisodeTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Episode" />;
+    return <NotFoundPage entity={t("episodes.single")} />;
   }
 
   const episodes = data.data;
@@ -51,7 +54,7 @@ export const EpisodeTablePage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="All Episodes">
+      <SectionHeader title={t("episodes.allEpisodes")}>
         {isAdmin && <CreateEpisodeModal />}
       </SectionHeader>
 

@@ -9,8 +9,11 @@ import toast from "react-hot-toast";
 import { handleApiFormError } from "../../../../utils/handleApiFormError";
 import { EpisodeForm } from "./EpisodeForm";
 import type { CloseModalProp } from "../../Modal";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 export const CreateEpisodeForm = ({ closeModal }: CloseModalProp) => {
+  const { t } = useI18n();
+
   const [createEpisode, { isLoading }] = useCreateEpisodeMutation();
 
   const {
@@ -28,7 +31,7 @@ export const CreateEpisodeForm = ({ closeModal }: CloseModalProp) => {
 
       if (data) {
         closeModal();
-        toast.success(`Episode "${data.name}" created successfully!`);
+        toast.success(t("episodes.createdSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -40,8 +43,8 @@ export const CreateEpisodeForm = ({ closeModal }: CloseModalProp) => {
       register={register}
       errors={errors}
       isLoading={isLoading}
-      title="Create New Episode"
-      buttonText="Create"
+      title={t("episodes.createEpisode")}
+      buttonText={t("common.create")}
       onSubmit={handleSubmit(onSubmit)}
     />
   );
