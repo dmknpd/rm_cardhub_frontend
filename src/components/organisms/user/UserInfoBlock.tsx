@@ -7,6 +7,7 @@ import { InfoField } from "../../atoms/InfoField";
 import { EditableInfoField } from "../../molecules/EditableInfoField";
 import { InfoContainer } from "../../molecules/InfoContainer";
 import { OpenChatModal } from "../chat/OpenChatModal";
+import { EditPasswordModal } from "./EditPasswordModal";
 
 interface UserInfoBlockProps {
   user: User;
@@ -21,13 +22,14 @@ export const UserInfoBlock = ({
 }: UserInfoBlockProps) => {
   const title = isProfilePage ? "My Profile" : `${user.login} Profile`;
   const actions = isProfilePage ? (
-    <span>
-      <EditUserModal key={user.id} user={user} />
-    </span>
+    <div className="flex gap-1" key={user.id}>
+      <EditUserModal user={user} />
+      <EditPasswordModal userId={user.id} />
+    </div>
   ) : (
-    <span>
+    <div>
       <OpenChatModal key={user.id} user={user} />
-    </span>
+    </div>
   );
 
   return (
