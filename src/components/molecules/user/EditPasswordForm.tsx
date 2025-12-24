@@ -51,9 +51,8 @@ export const EditPasswordForm = ({
       }).unwrap();
 
       closeModal();
-      toast.success(
-        `${t("auth.form.password")} ${t("common.updatedSuccessfully")}!`
-      );
+      toast.success(t("auth.passwordUpdatedSuccessfully"));
+
       reset();
     } catch (error) {
       handleApiFormError<EditPasswordFormData>(error, setError);

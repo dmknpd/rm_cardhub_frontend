@@ -33,11 +33,7 @@ export const CreateCardForm = () => {
       if (data) {
         navigate(`/cards/${data.id}`);
 
-        toast.success(
-          `${t("cards.single")} "${data.name}" ${t(
-            "common.createdSuccessfully"
-          )}!`
-        );
+        toast.success(t("cards.createdSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);

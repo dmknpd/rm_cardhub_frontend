@@ -53,11 +53,8 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
 
       if (data) {
         closeModal();
-        toast.success(
-          `${t("cards.single")} "${data.name}" ${t(
-            "common.updatedSuccessfully"
-          )}!`
-        );
+
+        toast.success(t("cards.updatedSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);

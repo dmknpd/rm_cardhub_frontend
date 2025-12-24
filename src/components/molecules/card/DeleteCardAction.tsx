@@ -28,11 +28,7 @@ export const DeleteCardAction = ({
       await deleteCard(card.id).unwrap();
 
       navigate(`/cards`);
-      toast.success(
-        `${t("cards.single")} "${card.name}" ${t(
-          "common.deletedSuccessfully"
-        )}}!`
-      );
+      toast.success(t("cards.deletedSuccessfully", { name: card.name }));
     } catch (error) {
       if (typeof error === "object" && error && "data" in error) {
         const err = error as { data?: { message?: string } };
