@@ -8,6 +8,7 @@ import { EditableInfoField } from "../../molecules/EditableInfoField";
 import { InfoContainer } from "../../molecules/InfoContainer";
 import { OpenChatModal } from "../chat/OpenChatModal";
 import { EditPasswordModal } from "./EditPasswordModal";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface UserInfoBlockProps {
   user: User;
@@ -20,7 +21,11 @@ export const UserInfoBlock = ({
   isAdmin,
   isProfilePage,
 }: UserInfoBlockProps) => {
-  const title = isProfilePage ? "My Profile" : `${user.login} Profile`;
+  const { t } = useI18n();
+
+  const title = isProfilePage
+    ? t("users.myProfile")
+    : t("users.userProfile", { name: user.login });
   const actions = isProfilePage ? (
     <div className="flex gap-1" key={user.id}>
       <EditUserModal user={user} />
@@ -35,14 +40,14 @@ export const UserInfoBlock = ({
   return (
     <InfoContainer title={title} actions={actions} className="mx-auto">
       <div className="space-y-4">
-        <InfoField label="Username" value={user.login} />
+        <InfoField label={t("common.name")} value={user.login} />
 
         {(isAdmin || isProfilePage) && (
-          <InfoField label="Email" value={user.email} />
+          <InfoField label={t("users.form.email")} value={user.email} />
         )}
 
         <EditableInfoField
-          label="Rating"
+          label={t("users.form.rating")}
           value={user.rating}
           ActionComponent={
             isAdmin && (
@@ -52,7 +57,7 @@ export const UserInfoBlock = ({
         />
 
         <EditableInfoField
-          label="Role"
+          label={t("users.form.role")}
           value={user.role}
           ActionComponent={
             isAdmin && <SetUserRoleModal userId={user.id} role={user.role} />
@@ -60,7 +65,7 @@ export const UserInfoBlock = ({
         />
 
         <InfoField
-          label="Last Visit"
+          label={t("users.lastVisit")}
           value={`${new Date(
             user.last_visit_date
           ).toLocaleTimeString()}, ${new Date(
@@ -69,7 +74,7 @@ export const UserInfoBlock = ({
         />
 
         <InfoField
-          label="Created At"
+          label={t("common.createdAt")}
           value={new Date(user.created_at).toLocaleDateString()}
         />
       </div>

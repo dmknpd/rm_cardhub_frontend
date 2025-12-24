@@ -12,6 +12,7 @@ import { FormContainer } from "../../FormContainer";
 import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
 import { UserCardAutocomplete } from "./UserCardAutocomplete";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface AddUserCardFormProps extends CloseModalProp {
   userId: number;
@@ -21,6 +22,8 @@ export const AddUserCardForm = ({
   userId,
   closeModal,
 }: AddUserCardFormProps) => {
+  const { t } = useI18n();
+
   const [addUserCard, { isLoading }] = useAddUserCardMutation();
 
   const {
@@ -41,7 +44,9 @@ export const AddUserCardForm = ({
 
       if (data) {
         closeModal();
-        toast.success(`Card "${data.card.name}" add to user successfully!`);
+        toast.success(
+          t("userCards.addedSuccessfully", { name: data.card.name })
+        );
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -49,14 +54,14 @@ export const AddUserCardForm = ({
   };
 
   return (
-    <FormContainer title="Add User Card" isLoading={isLoading}>
+    <FormContainer title={t("userCards.addCard")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <UserCardAutocomplete control={control} name="cardId" />
 
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.set")}</Button>
         </div>
       </form>
     </FormContainer>

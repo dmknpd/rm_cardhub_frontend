@@ -12,8 +12,11 @@ import { SearchInput } from "../../../molecules/SearchInput";
 import type { Filters } from "../../../../types/pagination.type";
 import { CardFiltersBlock } from "../../../molecules/card/CardFiltersBlock";
 import { CardSortSelect } from "../../../molecules/card/CardSortSelect";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 export const UserCardListPage = () => {
+  const { t } = useI18n();
+
   const { isAdmin } = useAuth();
 
   const { id } = useParams();
@@ -57,7 +60,7 @@ export const UserCardListPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="User Cards" />;
+    return <NotFoundPage entity={t("userCards.single")} />;
   }
   const user = data.data.user;
   const userCards = data.data.userCards;
@@ -74,7 +77,13 @@ export const UserCardListPage = () => {
 
   return (
     <Layout>
-      <SectionHeader title={isProfilePage ? "My Cards" : `${user.login} Cards`}>
+      <SectionHeader
+        title={
+          isProfilePage
+            ? t("userCards.myCards")
+            : t("userCards.userCards", { name: user.login })
+        }
+      >
         {isAdmin && <AddUserCardModal userId={targetId!} />}
       </SectionHeader>
 
