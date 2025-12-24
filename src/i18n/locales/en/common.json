@@ -35,8 +35,14 @@
     "single": "User",
     "allUsers": "All Users",
     "profile": "Profile",
+    "myProfile": "My Profile",
+    "userProfile": "{{name}} Profile",
     "editProfile": "Edit Profile",
     "updatedSuccessfully": "Profile updated successfully!",
+    "ratingUpdatedSuccessfully": "User rating updated successfully!",
+    "roleUpdatedSuccessfully": "User role updated successfully!",
+    "setRating": "Set User Rating",
+    "setRole": "Set User Role",
     "form": {
       "login": "Login",
       "email": "Email",
@@ -44,7 +50,8 @@
       "rating": "Rating"
     },
     "online": "Online",
-    "offline": "Offline"
+    "offline": "Offline",
+    "lastVisit": "Last Visit"
   },
   "cards": {
     "title": "Cards",
@@ -127,7 +134,34 @@
     "title": "User Cards",
     "single": "User Card",
     "allUserCards": "All User Cards",
-    "addCard": "Add Card to My Collection"
+    "addCard": "Add User Card",
+    "myCards": "My Cards",
+    "userCards": "{{name}}'s Cards",
+    "addedSuccessfully": "Card '{{name}}' added to user successfully!"
+  },
+  "auctions": {
+    "title": "Auctions",
+    "single": "Auction",
+    "allAuctions": "All Auctions",
+    "createAuction": "Create New Auction",
+    "createdSuccessfully": "Auction created successfully!",
+    "placeBid": "Place Bid",
+    "bidPlacedSuccessfully": "Bid placed successfully!",
+    "ended": "Auction Ended",
+    "seller": "Seller",
+    "form": {
+      "startPrice": "Start Price (cp)",
+      "minBidStep": "Min Bid Step (cp)",
+      "maxBid": "Max Bid (cp)",
+      "minDuration": "Min Duration (seconds)",
+      "extension": "Extension (seconds)"
+    }
+  },
+  "chat": {
+    "title": "Chats",
+    "single": "Chat",
+    "allChats": "All Chats",
+    "openChat": "Open chat with {{name}}"
   },
   "notifications": {},
   "common": {
@@ -142,6 +176,7 @@
     "createdAt": "Created at",
     "name": "Name",
     "status": "Status",
+    "open": "Open",
     "createdSuccessfully": "created successfully",
     "updatedSuccessfully": "updated successfully",
     "deletedSuccessfully": "deleted successfully"

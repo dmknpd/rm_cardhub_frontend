@@ -10,8 +10,11 @@ import { SearchInput } from "../../molecules/SearchInput";
 import type { Filters } from "../../../types/pagination.type";
 import { CardFiltersBlock } from "../../molecules/card/CardFiltersBlock";
 import { CardSortSelect } from "../../molecules/card/CardSortSelect";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const AuctionListPage = () => {
+  const { t } = useI18n();
+
   const [search, setSearch] = useState("");
 
   const [sortBy, setSortBy] = useState("created_at");
@@ -47,7 +50,7 @@ export const AuctionListPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Cards" />;
+    return <NotFoundPage entity={t("cards.title")} />;
   }
 
   const auctions = data.data;
@@ -59,7 +62,7 @@ export const AuctionListPage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="All Auctions">
+      <SectionHeader title={t("auctions.allAuctions")}>
         <CreateAuctionModal />
       </SectionHeader>
 

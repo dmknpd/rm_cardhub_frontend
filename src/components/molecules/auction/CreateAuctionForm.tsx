@@ -13,8 +13,11 @@ import {
 } from "../../../services/validation/auction/auction.schema";
 import { AuctionCardAutocomplete } from "./AuctionCardAutocomplete";
 import { FormField } from "../FormField";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
+  const { t } = useI18n();
+
   const [createAuction, { isLoading }] = useCreateAuctionMutation();
 
   const {
@@ -38,7 +41,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
 
       if (data) {
         closeModal();
-        toast.success(`Auction created successfully!`);
+        toast.success(t("auctions.createdSuccessfully"));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -46,10 +49,10 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
   };
 
   return (
-    <FormContainer title="Add User Card" isLoading={isLoading}>
+    <FormContainer title={t("auctions.createAuction")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
-          label="Start Price(cp)"
+          label={t("auctions.startPrice")}
           type="number"
           error={errors.start_price}
           {...register("start_price", {
@@ -58,7 +61,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label="Min Bid Step"
+          label={t("auctions.minBidStep")}
           type="number"
           error={errors.min_bid_step}
           {...register("min_bid_step", {
@@ -67,7 +70,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label="Max Bid"
+          label={t("auctions.maxBid")}
           type="number"
           error={errors.max_bid}
           {...register("max_bid", {
@@ -76,7 +79,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label="Min duration(s)"
+          label={t("auctions.minDuration")}
           type="number"
           error={errors.min_duration_seconds}
           {...register("min_duration_seconds", {
@@ -85,7 +88,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label="Extension"
+          label={t("auctions.extension")}
           type="number"
           error={errors.extension_seconds}
           {...register("extension_seconds", {
@@ -98,7 +101,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.create")}</Button>
         </div>
       </form>
     </FormContainer>
