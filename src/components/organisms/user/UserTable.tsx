@@ -37,7 +37,10 @@ export const UserTable = ({
       >
         {isEmpty ? (
           <tr>
-            <td colSpan={4} className="text-center text-gray-400 py-8">
+            <td
+              colSpan={4}
+              className="text-center text-gray-400 light:text-black py-8"
+            >
               {t("errors.nothingFound")}
             </td>
           </tr>
@@ -48,7 +51,7 @@ export const UserTable = ({
             return (
               <tr
                 key={user.id}
-                className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
+                className="hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200 cursor-pointer"
                 onClick={() => navigate(`/users/${user.id}`)}
               >
                 <td>{user.login}</td>
