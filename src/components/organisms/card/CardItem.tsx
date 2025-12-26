@@ -21,7 +21,7 @@ export const CardItem = ({ card, className }: CardItemProps) => {
     >
       <CardImage src={card.image} alt={card.name} />
 
-      <div className="card-body pt-1 pb-3 px-4 text-center justify-between text-white relative z-10">
+      <div className="card-body pt-1 pb-3 px-4 text-center justify-between text-white light:text-black relative z-10">
         <h2 className="card-title text-lg text-left leading-5 font-bold drop-shadow-md">
           {card.name}
         </h2>
@@ -30,8 +30,8 @@ export const CardItem = ({ card, className }: CardItemProps) => {
           <CardInfoBadge info={card.character_type} className="badge-accent" />
 
           <CardInfoBadge
-            info={new Date(card.created_at).toLocaleDateString("ru-RU")}
-            className="text-gray-300"
+            info={new Date(card.created_at).toLocaleDateString()}
+            className="text-gray-300 light:text-black"
           />
         </div>
       </div>

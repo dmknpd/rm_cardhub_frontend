@@ -63,7 +63,7 @@ export const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 light:bg-neutral-50 light:text-black shadow-md z-1000">
+    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 light:bg-neutral-100 light:text-black shadow-md z-1000">
       <div className="container mx-auto flex items-center justify-between px-4 py-1">
         <Logo />
 
