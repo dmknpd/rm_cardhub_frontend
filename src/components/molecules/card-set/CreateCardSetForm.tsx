@@ -47,7 +47,7 @@ export const CreateCardSetForm = () => {
       control={control}
       errors={errors}
       isLoading={isLoading}
-      title={t("cardSet.createCardSet")}
+      title={t("cardSets.createCardSet")}
       buttonText={t("common.create")}
       onSubmit={handleSubmit(onSubmit)}
     />

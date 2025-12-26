@@ -7,7 +7,7 @@ export const CreateCardSetModal = () => {
 
   return (
     <div>
-      <Modal title={t("cardSet.createCardSet")} variant="accent">
+      <Modal title={t("cardSets.createCardSet")} variant="accent">
         <CreateCardSetForm />
       </Modal>
     </div>

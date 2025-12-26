@@ -36,14 +36,14 @@ export const CardSetForm = ({
     <FormContainer title={title} isLoading={isLoading}>
       <form onSubmit={onSubmit} className="space-y-8">
         <FormField
-          label={t("cardSet.form.name")}
+          label={t("cardSets.form.name")}
           type="text"
           error={errors.name}
           {...register("name")}
         />
 
         <FormField
-          label={t("cardSet.form.bonusRating")}
+          label={t("cardSets.form.bonusRating")}
           type="number"
           error={errors.bonus_rating}
           {...register("bonus_rating", {
