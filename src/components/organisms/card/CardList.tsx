@@ -2,6 +2,7 @@ import { CardListItem } from "./CardListItem";
 import { Pagination } from "../../molecules/Pagination";
 import type { Card } from "../../../types/card/card.type";
 import { useI18n } from "../../../hooks/i18n/useI18n";
+import { CardItem } from "./CardItem";
 
 interface CardListProps {
   cards: Card[];
@@ -30,7 +31,9 @@ export const CardList = ({
       ) : (
         <ul className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 justify-items-center">
           {cards.map((card) => (
-            <CardListItem card={card} key={card.id} />
+            <CardListItem linkTo={`/cards/${card.id}`} key={card.id}>
+              <CardItem card={card} />
+            </CardListItem>
           ))}
         </ul>
       )}
