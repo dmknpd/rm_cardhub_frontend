@@ -74,10 +74,10 @@ export const ChipsAutocompleteField = ({
   return (
     <div className="flex flex-col gap-2 w-full">
       <label className="floating-label text-md font-medium relative">
-        <span>{label}</span>
+        <span className="light:bg-neutral-100">{label}</span>
         <div
           className={clsx(
-            "flex flex-col gap-2 p-3 border rounded-md bg-gray-800",
+            "flex flex-col gap-2 p-3 border rounded-md bg-gray-800 light:bg-neutral-100 light:border-neutral-400",
             error
               ? "border-red-500 focus-within:border-red-600"
               : "border-gray-700 focus-within:border-turquoise-500"
@@ -87,7 +87,7 @@ export const ChipsAutocompleteField = ({
             {chips.map((chip) => (
               <div
                 key={chip.id}
-                className="badge badge-accent gap-1 py-2 px-3 flex items-center"
+                className="badge badge-accent gap-1 py-2 px-3 flex items-center text-white"
               >
                 {chip.name}
                 <div
@@ -106,7 +106,7 @@ export const ChipsAutocompleteField = ({
             type="text"
             value={search}
             placeholder={`Enter ${label.toLowerCase()}`}
-            className="flex-1 bg-transparent outline-none text-white placeholder-gray-400"
+            className="flex-1 bg-transparent outline-none text-white placeholder-gray-400 light:text-black"
             onChange={(e) => onSearchChange(e.target.value)}
             onClick={() => setIsOpen(true)}
           />

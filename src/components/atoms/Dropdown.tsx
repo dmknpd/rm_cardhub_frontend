@@ -17,7 +17,7 @@ export const Dropdown = <T,>({
   const { t } = useI18n();
 
   return (
-    <div className="relative top-full w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50 max-h-30 overflow-auto">
+    <div className="relative top-full w-full bg-gray-800 border border-gray-700 light:bg-neutral-100 light:border-neutral-400 rounded-md shadow-lg z-50 max-h-30 overflow-auto">
       {isLoading ? (
         <div className="p-4 flex justify-center">
           <Loader variant="button" />
@@ -31,7 +31,7 @@ export const Dropdown = <T,>({
           <div
             key={idx}
             onClick={() => onSelect(option)}
-            className="px-4 py-2 cursor-pointer hover:bg-gray-700"
+            className="px-4 py-2 cursor-pointer hover:bg-gray-700 light:hover:bg-neutral-200"
           >
             {String(option[optionName])}
           </div>
