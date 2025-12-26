@@ -4,6 +4,7 @@ import type { Chat } from "../../../types/chat/chat.type";
 import { ChatInput } from "../../molecules/chat/ChatInput";
 import { DeleteChatModal } from "./DeleteChatModal";
 import { MessageBlock } from "../../molecules/chat/message/MessageBlock";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface ChatWindowProps {
   chat: Chat | null;
@@ -20,6 +21,8 @@ export const ChatWindow = ({
   onEditMessage,
   loadMoreMessages,
 }: ChatWindowProps) => {
+  const { t } = useI18n();
+
   const { userId } = useAuth();
   const [editingMessage, setEditingMessage] = useState<{
     id: number;
@@ -64,7 +67,7 @@ export const ChatWindow = ({
   if (!chat)
     return (
       <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold rounded-sm">
-        Select Chat
+        {t("chats.selectChat")}
       </div>
     );
 
@@ -89,7 +92,7 @@ export const ChatWindow = ({
       >
         {messages.length === 0 ? (
           <div className="flex-1 flex items-center justify-center font-semibold text-gray-400">
-            There is no messages yet
+            {t("chats.noMessages")}
           </div>
         ) : (
           <div className="flex flex-col gap-2">

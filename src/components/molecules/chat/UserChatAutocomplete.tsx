@@ -4,6 +4,7 @@ import { Autocomplete } from "../AutoComplete";
 import type { User } from "../../../types/user/user.type";
 import { useGetUsersPaginatedQuery } from "../../../services/api/user/user.api";
 import type { ChatFormData } from "../../../services/validation/chat/chat.schema";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface UserChatAutocompleteProps {
   control: Control<ChatFormData>;
@@ -14,6 +15,8 @@ export const UserChatAutocomplete = ({
   control,
   name,
 }: UserChatAutocompleteProps) => {
+  const { t } = useI18n();
+
   const [search, setSearch] = useState("");
 
   const {
@@ -25,7 +28,7 @@ export const UserChatAutocomplete = ({
   });
 
   const { data, isFetching } = useGetUsersPaginatedQuery(
-    { search, orderDir: "DESC" },
+    { search, sortDir: "DESC" },
     { skip: search.length < 2 }
   );
 
@@ -38,7 +41,7 @@ export const UserChatAutocomplete = ({
 
   return (
     <Autocomplete
-      label="User"
+      label={t("users.single")}
       search={search}
       options={users}
       onChange={setSearch}

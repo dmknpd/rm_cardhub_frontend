@@ -7,6 +7,7 @@ import {
 import { Input } from "../../atoms/Input";
 import { SendIcon } from "../../atoms/SendIcon";
 import { PencilIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface ChatInputProps {
   onSendMessage: (message: string) => void;
@@ -23,6 +24,8 @@ export const ChatInput = ({
   clearEditing,
   disabled,
 }: ChatInputProps) => {
+  const { t } = useI18n();
+
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -61,13 +64,15 @@ export const ChatInput = ({
         <div className="flex items-center gap-2">
           <PencilIcon className="size-4" />
 
-          <span className="font-semibold text-accent text-lg">Editing: </span>
+          <span className="font-semibold text-accent text-lg">
+            {t("chats.editing")}{" "}
+          </span>
           <span>{editingMessage.content}</span>
         </div>
       )}
       <div className="relative">
         <Input
-          placeholder="Enter your message"
+          placeholder={t("chats.enterMessage")}
           className="pr-12"
           value={message}
           onChange={(e: ChangeEvent<HTMLInputElement>) =>

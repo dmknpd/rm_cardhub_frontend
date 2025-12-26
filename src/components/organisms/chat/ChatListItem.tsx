@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Chat } from "../../../types/chat/chat.type";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface ChatListItemProps {
   chat: Chat;
@@ -13,6 +14,8 @@ export const ChatListItem = ({
   setChatId,
   selectedChatId,
 }: ChatListItemProps) => {
+  const { t } = useI18n();
+
   const { userId } = useAuth();
 
   const otherUser = chat.users.find((user) => user.id !== userId);
@@ -38,7 +41,7 @@ export const ChatListItem = ({
           <p className="text-sm text-gray-400 truncate">
             <span className="font-semibold">
               {lastMessage.sender.id === userId
-                ? "You"
+                ? t("chats.you")
                 : lastMessage.sender.login}
             </span>
             {": "}

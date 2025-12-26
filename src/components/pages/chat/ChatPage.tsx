@@ -5,8 +5,11 @@ import { ChatList } from "../../organisms/chat/ChatList";
 import { ChatWindow } from "../../organisms/chat/ChatWindow";
 import { useLocation } from "react-router-dom";
 import { useChatSocket } from "../../../hooks/websocket/useChatSocket";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const ChatPage = () => {
+  const { t } = useI18n();
+
   const location = useLocation();
 
   const [chatId, setChatId] = useState<number | null>(null);
@@ -21,7 +24,7 @@ export const ChatPage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="Chats" />
+      <SectionHeader title={t("chats.title")} />
       <div className="flex gap-8 h-[calc(100vh-220px)]">
         <ChatList setChatId={setChatId} selectedChatId={chat?.id} />
 
