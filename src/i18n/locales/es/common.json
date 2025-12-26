@@ -1,1 +1,240 @@
-{}
+{
+  "welcome": "Bienvenido a ",
+  "siteName": "Rick And Morty CardHub",
+  "header": {
+    "cards": "Cartas",
+    "locations": "Lugares",
+    "episodes": "Episodios",
+    "card-sets": "Sets",
+    "auctions": "Subastas",
+    "all-users": "Usuarios",
+    "chats": "Chats",
+    "my-transactions": "Transacciones",
+    "my-cards": "Mis Cartas",
+    "my-card-sets": "Mis Sets"
+  },
+  "auth": {
+    "login": "Entrar",
+    "register": "Registro",
+    "logout": "Salir",
+    "signInWith": "o entrar con",
+    "signUpWith": "o registrarse con",
+    "passwordUpdatedSuccessfully": "Contraseña actualizada",
+    "form": {
+      "email": "Email",
+      "login": "Usuario",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar",
+      "oldPassword": "Actual",
+      "newPassword": "Nueva",
+      "confirmNewPassword": "Confirmar nueva"
+    }
+  },
+  "users": {
+    "title": "Usuarios",
+    "single": "Usuario",
+    "allUsers": "Usuarios",
+    "profile": "Perfil",
+    "myProfile": "Mi Perfil",
+    "userProfile": "Perfil {{name}}",
+    "editProfile": "Editar Perfil",
+    "updatedSuccessfully": "Perfil actualizado",
+    "ratingUpdatedSuccessfully": "Rating actualizado",
+    "roleUpdatedSuccessfully": "Rol actualizado",
+    "setRating": "Asignar Rating",
+    "setRole": "Asignar Rol",
+    "form": {
+      "login": "Usuario",
+      "email": "Email",
+      "role": "Rol",
+      "rating": "Rating"
+    },
+    "online": "Online",
+    "offline": "Offline",
+    "lastVisit": "Última vez"
+  },
+  "cards": {
+    "title": "Cartas",
+    "single": "Carta",
+    "allCards": "Cartas",
+    "createCard": "Nueva Carta",
+    "editCard": "Editar Carta",
+    "createdSuccessfully": "Carta creada",
+    "updatedSuccessfully": "Carta actualizada",
+    "deletedSuccessfully": "Carta eliminada",
+    "locationUpdatedSuccessfully": "Ubicación actualizada",
+    "episodesUpdatedSuccessfully": "Episodios actualizados",
+    "delete": "¿Eliminar '{{name}}'?",
+    "form": {
+      "name": "Nombre",
+      "rarity": "Rareza",
+      "characterType": "Tipo",
+      "image": "Imagen"
+    },
+    "active": "Activa",
+    "source": "Origen"
+  },
+  "locations": {
+    "title": "Lugares",
+    "single": "Lugar",
+    "allLocations": "Lugares",
+    "createLocation": "Nuevo Lugar",
+    "editLocation": "Editar Lugar",
+    "addLocation": "Agregar Lugar",
+    "setLocation": "Asignar Lugar",
+    "createdSuccessfully": "Lugar creado",
+    "updatedSuccessfully": "Lugar actualizado",
+    "deletedSuccessfully": "Lugar eliminado",
+    "delete": "¿Eliminar '{{name}}'?",
+    "form": {
+      "name": "Nombre",
+      "type": "Tipo",
+      "dimension": "Dimensión"
+    }
+  },
+  "episodes": {
+    "title": "Episodios",
+    "single": "Episodio",
+    "allEpisodes": "Episodios",
+    "createEpisode": "Nuevo Episodio",
+    "editEpisode": "Editar Episodio",
+    "addEpisodes": "Agregar Episodios",
+    "SetEpisodes": "Asignar Episodios",
+    "createdSuccessfully": "Episodio creado",
+    "updatedSuccessfully": "Episodio actualizado",
+    "deletedSuccessfully": "Episodio eliminado",
+    "delete": "¿Eliminar '{{name}}'?",
+    "form": {
+      "name": "Nombre",
+      "airDate": "Estreno",
+      "episode": "Código"
+    }
+  },
+  "cardSets": {
+    "title": "Sets",
+    "single": "Set",
+    "allCardSets": "Sets",
+    "createCardSet": "Nuevo Set",
+    "editCardSet": "Editar Set",
+    "createdSuccessfully": "Set creado",
+    "updatedSuccessfully": "Set actualizado",
+    "deletedSuccessfully": "Set eliminado",
+    "delete": "¿Eliminar '{{name}}'?",
+    "noCards": "Sin cartas",
+    "named": "Set {{name}}",
+    "completed": "Completados",
+    "myCompleted": "Mis Completados",
+    "userCompleted": "Completados de {{name}}",
+    "form": {
+      "name": "Nombre",
+      "bonusRating": "Bonus"
+    }
+  },
+  "userCards": {
+    "title": "Cartas Usuario",
+    "single": "Carta Usuario",
+    "allUserCards": "Cartas Usuario",
+    "addCard": "Agregar Carta",
+    "myCards": "Mis Cartas",
+    "userCards": "Cartas de {{name}}",
+    "addedSuccessfully": "Carta agregada"
+  },
+  "auctions": {
+    "title": "Subastas",
+    "single": "Subasta",
+    "allAuctions": "Subastas",
+    "createAuction": "Nueva Subasta",
+    "createdSuccessfully": "Subasta creada",
+    "placeBid": "Pujar",
+    "bidPlacedSuccessfully": "Puja realizada",
+    "ended": "Finalizada",
+    "seller": "Vendedor",
+    "auctionBy": "Por {{name}}",
+    "currentMaxBid": "Puja actual",
+    "makeBid": "Hacer puja",
+    "noBids": "Sin pujas",
+    "winner": "Ganador",
+    "auctionEndedWithNoBids": "Terminó sin pujas",
+    "yourBidHighest": "Tu puja es la mayor",
+    "amount": "Monto (cp)",
+    "placedAt": "Fecha",
+    "bidOwner": "Usuario",
+    "you": "(tú)",
+    "form": {
+      "startPrice": "Precio inicial",
+      "minBidStep": "Paso mínimo",
+      "maxBid": "Puja máx.",
+      "minDuration": "Duración mín.",
+      "extension": "Extensión"
+    },
+    "status": {
+      "active": "Activa",
+      "ended": "Finalizada"
+    },
+    "startedAt": "Inicio",
+    "endsAt": "Fin"
+  },
+  "chats": {
+    "title": "Chats",
+    "single": "Chat",
+    "allChats": "Chats",
+    "openChat": "Chat con {{name}}",
+    "notFound": "Sin chats",
+    "createChat": "Nuevo Chat",
+    "createdSuccessfully": "Chat creado",
+    "deletedSuccessfully": "Chat eliminado",
+    "messageDeletedSuccessfully": "Mensaje eliminado",
+    "messageEditedSuccessfully": "Mensaje editado",
+    "you": "Tú",
+    "selectChat": "Selecciona un chat",
+    "noMessages": "Sin mensajes",
+    "editing": "Editando",
+    "enterMessage": "Escribe mensaje"
+  },
+  "notifications": {
+    "newCard": "Nueva carta",
+    "cardRemoved": "Carta eliminada",
+    "cardSetCompleted": "Set completado",
+    "cardSetBroken": "Set incompleto"
+  },
+  "transactions": {
+    "title": "Transacciones",
+    "single": "Transacción",
+    "allTransactions": "Transacciones",
+    "myTransactions": "Mis Trans.",
+    "userTransactions": "Trans. de {{name}}",
+    "payment": "Pago",
+    "status": {
+      "pending": "pendiente",
+      "completed": "completado",
+      "failed": "fallido"
+    },
+    "paymentCancelled": "Pago cancelado",
+    "notCharged": "Sin cargo",
+    "cp": "CP",
+    "type": "Tipo",
+    "from": "De",
+    "to": "A"
+  },
+  "common": {
+    "create": "Crear",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "search": "Buscar",
+    "set": "Asignar",
+    "yes": "Sí",
+    "no": "No",
+    "createdAt": "Creado",
+    "name": "Nombre",
+    "status": "Estado",
+    "open": "Abrir",
+    "createdSuccessfully": "creado",
+    "updatedSuccessfully": "actualizado",
+    "deletedSuccessfully": "eliminado"
+  },
+  "errors": {
+    "notFound": "no encontrado",
+    "nothingFound": "sin resultados"
+  }
+}

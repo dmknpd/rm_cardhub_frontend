@@ -147,7 +147,7 @@
     "createdSuccessfully": "Auction created successfully!",
     "placeBid": "Place Bid",
     "bidPlacedSuccessfully": "Bid placed successfully!",
-    "ended": "Auction Ended",
+    "ended": "Ended",
     "seller": "Seller",
     "auctionBy": "Auction by {{name}}",
     "currentMaxBid": "Current Max Bid",
