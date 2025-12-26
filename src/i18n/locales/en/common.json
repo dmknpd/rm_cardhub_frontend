@@ -137,7 +137,9 @@
     "addCard": "Add User Card",
     "myCards": "My Cards",
     "userCards": "{{name}}'s Cards",
-    "addedSuccessfully": "Card '{{name}}' added to user successfully!"
+    "addedSuccessfully": "Card '{{name}}' added to user successfully!",
+    "deletedSuccessfully": "Card '{{name}}' deleted from {{user}} successfully!",
+    "delete": "Delete '{{name}}' Card from {{user}}?"
   },
   "auctions": {
     "title": "Auctions",

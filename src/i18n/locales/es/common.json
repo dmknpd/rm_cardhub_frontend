@@ -137,7 +137,9 @@
     "addCard": "Agregar Carta",
     "myCards": "Mis Cartas",
     "userCards": "Cartas de {{name}}",
-    "addedSuccessfully": "Carta agregada"
+    "addedSuccessfully": "Carta agregada",
+    "deletedSuccessfully": "¡La carta «{{name}}» se ha eliminado correctamente de {{user}}!",
+    "delete": "¿Eliminar la carta «{{name}}» de {{user}}?"
   },
   "auctions": {
     "title": "Subastas",

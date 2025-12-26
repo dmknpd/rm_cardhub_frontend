@@ -3,7 +3,6 @@ import { LoadingPage } from "../../../templates/LoadingPage";
 import { NotFoundPage } from "../../../templates/NotFoundPage";
 import { SectionHeader } from "../../../atoms/SectionHeader";
 import { Layout } from "../../../templates/Layout";
-import { CardList } from "../../../organisms/card/CardList";
 import { useGetUserCardsPaginatedQuery } from "../../../../services/api/user/user-card/user-card.api";
 import { useAuth } from "../../../../hooks/auth/useAuth";
 import { Navigate, useLocation, useParams } from "react-router-dom";
@@ -13,6 +12,7 @@ import type { Filters } from "../../../../types/pagination.type";
 import { CardFiltersBlock } from "../../../molecules/card/CardFiltersBlock";
 import { CardSortSelect } from "../../../molecules/card/CardSortSelect";
 import { useI18n } from "../../../../hooks/i18n/useI18n";
+import { UserCardList } from "../../../organisms/user/user-card/UserCardList";
 
 export const UserCardListPage = () => {
   const { t } = useI18n();
@@ -64,10 +64,7 @@ export const UserCardListPage = () => {
   }
   const user = data.data.user;
   const userCards = data.data.userCards;
-  const cards = userCards.map((userCard) => ({
-    ...userCard.card,
-    created_at: userCard.obtained_at,
-  }));
+
   const totalPages = data.pagination.totalPages;
 
   const sortOptions = [
@@ -105,8 +102,9 @@ export const UserCardListPage = () => {
         <div className="flex gap-2 max-[500px]:justify-center max-[500px]:flex-col max-[500px]:gap-8">
           <CardFiltersBlock filters={filters} setFilters={setFilters} />
 
-          <CardList
-            cards={cards}
+          <UserCardList
+            user={user}
+            userCards={userCards}
             currentPage={page}
             totalPages={totalPages}
             onPageChange={setPage}
