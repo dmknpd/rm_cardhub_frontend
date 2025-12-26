@@ -18,8 +18,8 @@ export const Table = ({
   return (
     <div className="overflow-x-auto">
       <table className="table">
-        <thead>
-          <tr>
+        <thead className="light:text-black">
+          <tr className="light:border-black/30">
             {columns.map((col) => (
               <th key={col}>{col}</th>
             ))}
