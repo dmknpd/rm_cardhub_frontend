@@ -46,7 +46,7 @@ export const LocationTable = ({
           locations.map((location) => (
             <tr
               key={location.id}
-              className="hover:bg-turquoise-500/10 transition-colors duration-200"
+              className="hover:bg-turquoise-500/10 transition-colors duration-200 light:hover:bg-turquoise-500/30 light:border-black/30"
             >
               <td>{location.name}</td>
               <td>{location.type}</td>

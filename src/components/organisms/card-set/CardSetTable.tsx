@@ -32,7 +32,7 @@ export const CardSetTable = ({
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={[t("cardSet.form.name"), t("cardSet.form.bonusRating")]}
+        columns={[t("cardSets.form.name"), t("cardSets.form.bonusRating")]}
         isAdmin={isAdmin}
         withActions
       >
@@ -49,7 +49,7 @@ export const CardSetTable = ({
           cardSets.map((cardSet) => (
             <tr
               key={cardSet.id}
-              className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
+              className="hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200 cursor-pointer"
             >
               <td onClick={() => handleClick(cardSet.id)}>{cardSet.name}</td>
               <td onClick={() => handleClick(cardSet.id)}>

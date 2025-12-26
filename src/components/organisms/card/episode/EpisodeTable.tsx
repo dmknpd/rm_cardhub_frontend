@@ -46,7 +46,7 @@ export const EpisodeTable = ({
           episodes.map((episode) => (
             <tr
               key={episode.id}
-              className="hover:bg-turquoise-500/10 transition-colors duration-200"
+              className="hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200"
             >
               <td>{episode.name}</td>
               <td>{episode.episode}</td>
