@@ -19,15 +19,22 @@ export const TransactionTable = ({
 }: TransactionTable) => {
   const { t } = useI18n();
 
-  const { userId } = useAuth();
+  const { userId, login } = useAuth();
   const navigate = useNavigate();
+
+  const getUserLabel = (userLogin?: string) => {
+    if (!userLogin) return "";
+    return userLogin === login
+      ? `${userLogin} ${t("transactions.you")}`
+      : userLogin;
+  };
 
   return (
     <div className="flex flex-col gap-4">
       <Table
         columns={[
-          t("transactions.cp"),
           t("transactions.type"),
+          t("transactions.cp"),
           t("transactions.from"),
           t("transactions.to"),
           t("common.status"),
@@ -65,11 +72,6 @@ export const TransactionTable = ({
                 isAuction && "cursor-pointer"
               )}
             >
-              <td>
-                {status === "completed" && transaction.type !== "auction_bid"
-                  ? `${isNegative ? "-" : "+"} ${transaction.cp}`
-                  : transaction.cp}
-              </td>
               {isAuction ? (
                 <td
                   onClick={() =>
@@ -82,8 +84,13 @@ export const TransactionTable = ({
               ) : (
                 <td>{transaction.type}</td>
               )}
-              <td>{transaction.fromUser?.login || ""}</td>
-              <td>{transaction.toUser?.login || ""}</td>
+              <td>
+                {status === "completed" && transaction.type !== "auction_bid"
+                  ? `${isNegative ? "-" : "+"} ${transaction.cp}`
+                  : transaction.cp}
+              </td>
+              <td>{getUserLabel(transaction.fromUser?.login)}</td>
+              <td>{getUserLabel(transaction.toUser?.login)}</td>
               <td className={clsx("uppercase", statusClass)}>{status}</td>
               <td>{`${new Date(
                 transaction.created_at

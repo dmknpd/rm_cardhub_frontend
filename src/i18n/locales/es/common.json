@@ -217,7 +217,8 @@
     "to": "A",
     "getCp": "Obtener CP",
     "willPay": "Pagarás:",
-    "cpQuantity": "Cantidad de CP (1$ = 10 CP)"
+    "cpQuantity": "Cantidad de CP (1$ = 10 CP)",
+    "you": "(tú)"
   },
   "common": {
     "create": "Crear",
