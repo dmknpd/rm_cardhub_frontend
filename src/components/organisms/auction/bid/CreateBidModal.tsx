@@ -5,6 +5,7 @@ import type {
   Bid,
 } from "../../../../types/auctions/auction.type";
 import { useAuth } from "../../../../hooks/auth/useAuth";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface CreateBidModal {
   auction: AuctionFullInfo;
@@ -12,6 +13,8 @@ interface CreateBidModal {
 }
 
 export const CreateBidModal = ({ auction, maxBid }: CreateBidModal) => {
+  const { t } = useI18n();
+
   const { userId } = useAuth();
 
   const isOwner = auction.createdBy.id === userId;
@@ -19,7 +22,9 @@ export const CreateBidModal = ({ auction, maxBid }: CreateBidModal) => {
 
   return (
     <ActionModal
-      title={isMaxBidOwner ? "Your Bid Is The Highest" : "Make Bid"}
+      title={
+        isMaxBidOwner ? t("auctions.yourBidHighest") : t("auctions.makeBid")
+      }
       variant="accent"
       ActionComponent={CreateBidForm}
       actionProps={{ auction, maxBid }}

@@ -7,8 +7,11 @@ import { useGetAuctionByIdQuery } from "../../../services/api/auction/auction.ap
 import { AuctionInfoBlock } from "../../organisms/auction/AuctionInfoBlock";
 import { BidInfo } from "../../organisms/auction/bid/BidInfo";
 import { AuctionBidPanel } from "../../organisms/auction/AuctionBidPanel";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const AuctionPage = () => {
+  const { t } = useI18n();
+
   const { id } = useParams();
   const numId = Number(id);
 
@@ -24,7 +27,7 @@ export const AuctionPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Card" />;
+    return <NotFoundPage entity={t("auctions.single")} />;
   }
 
   const auction = data.data.auction;

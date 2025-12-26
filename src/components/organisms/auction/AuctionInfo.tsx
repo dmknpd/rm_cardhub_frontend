@@ -1,19 +1,31 @@
 import { InfoField } from "../../atoms/InfoField";
 import { InfoContainer } from "../../molecules/InfoContainer";
 import type { AuctionFullInfo } from "../../../types/auctions/auction.type";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface AuctionInfoProps {
   auction: AuctionFullInfo;
 }
 
 export const AuctionInfo = ({ auction }: AuctionInfoProps) => {
+  const { t } = useI18n();
+
   return (
-    <InfoContainer title={`Auction by ${auction.createdBy.login}`}>
+    <InfoContainer
+      title={t("auctions.auctionBy", { name: auction.createdBy.login })}
+    >
       <div className="space-y-4">
-        <InfoField label="Status" value={auction.active ? "Active" : "Ended"} />
+        <InfoField
+          label={t("common.status")}
+          value={
+            auction.active
+              ? t("auctions.status.active")
+              : t("auctions.status.ended")
+          }
+        />
 
         <InfoField
-          label="Started"
+          label={t("auctions.startedAt")}
           value={`${new Date(
             auction.created_at
           ).toLocaleTimeString()}, ${new Date(
@@ -21,7 +33,7 @@ export const AuctionInfo = ({ auction }: AuctionInfoProps) => {
           ).toLocaleDateString()}`}
         />
         <InfoField
-          label="End time"
+          label={t("auctions.endsAt")}
           value={`${new Date(
             auction.end_time
           ).toLocaleTimeString()}, ${new Date(
@@ -30,9 +42,18 @@ export const AuctionInfo = ({ auction }: AuctionInfoProps) => {
         />
         <div className="space-y-4">
           <h2 className="text-xl font-semibold">Info</h2>
-          <InfoField label="Start Price" value={auction.start_price} />
-          <InfoField label="Min Step" value={auction.min_bid_step} />
-          <InfoField label="Max Bid" value={auction.max_bid} />
+          <InfoField
+            label={t("auctions.form.startPrice")}
+            value={auction.start_price}
+          />
+          <InfoField
+            label={t("auctions.form.minBidStep")}
+            value={auction.min_bid_step}
+          />
+          <InfoField
+            label={t("auctions.form.maxBid")}
+            value={auction.max_bid}
+          />
         </div>
       </div>
     </InfoContainer>
