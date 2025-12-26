@@ -45,7 +45,7 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
 
           {/* Seller */}
           <div className="absolute bottom-3 left-3 right-3 z-20">
-            <div className="bg-black/70 backdrop-blur rounded-lg px-3 py-1.5 text-white text-md text-center font-medium shadow-lg truncate">
+            <div className="bg-black/70 light:bg-neutral-300 light:border-neutral-400 light:border light:text-black backdrop-blur rounded-lg px-3 py-1.5 text-white text-md text-center font-medium shadow-lg truncate">
               {t("auctions.seller")}:{" "}
               <span className={clsx(seller.id === 1 && "text-amber-400")}>
                 {seller.login}
