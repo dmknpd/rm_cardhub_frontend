@@ -1,7 +1,10 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Layout } from "../../templates/Layout";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const PaymentCancelPage = () => {
+  const { t } = useI18n();
+
   return (
     <Layout center>
       <div className="flex flex-col gap-4 items-center">
@@ -12,8 +15,8 @@ export const PaymentCancelPage = () => {
         </div>
 
         <div className="flex flex-col gap-2 items-center">
-          <h2 className="text-4xl">Payment canceled</h2>
-          <p className="text-lg">You were not charged</p>
+          <h2 className="text-4xl">{t("transactions.paymentCancelled")}</h2>
+          <p className="text-lg">{t("transactions.notCharged")}</p>
         </div>
       </div>
     </Layout>

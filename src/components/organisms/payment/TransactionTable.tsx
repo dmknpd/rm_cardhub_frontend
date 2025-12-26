@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import type { Transaction } from "../../../types/payment/payment.type";
 import clsx from "clsx";
 import { useAuth } from "../../../hooks/auth/useAuth";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface TransactionTable extends BaseTable {
   transactions: Transaction[];
@@ -16,13 +17,22 @@ export const TransactionTable = ({
   totalPages,
   onPageChange,
 }: TransactionTable) => {
+  const { t } = useI18n();
+
   const { userId } = useAuth();
   const navigate = useNavigate();
 
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Id", "CP", "Type", "From", "To", "Status", "Created At"]}
+        columns={[
+          t("transactions.cp"),
+          t("transactions.type"),
+          t("transactions.from"),
+          t("transactions.to"),
+          t("common.status"),
+          t("common.createdAt"),
+        ]}
       >
         {transactions.map((transaction) => {
           const isFailed =
@@ -55,7 +65,6 @@ export const TransactionTable = ({
                 isAuction && "cursor-pointer"
               )}
             >
-              <td>{transaction.id}</td>
               <td>
                 {status === "completed" && transaction.type !== "auction_bid"
                   ? `${isNegative ? "-" : "+"} ${transaction.cp}`
