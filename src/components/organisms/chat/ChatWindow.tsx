@@ -66,7 +66,7 @@ export const ChatWindow = ({
 
   if (!chat)
     return (
-      <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold rounded-sm">
+      <div className="bg-gray-700 light:bg-neutral-200 light:border-neutral-400 light:text-black/30 flex-1 flex items-center justify-center font-semibold rounded-sm">
         {t("chats.selectChat")}
       </div>
     );
@@ -77,8 +77,8 @@ export const ChatWindow = ({
   if (!otherUser) return null;
 
   return (
-    <div className="flex-1 flex flex-col bg-gray-700 rounded-sm">
-      <div className="bg-gray-800 px-6 py-4 flex items-center justify-between">
+    <div className="flex-1 flex flex-col bg-gray-700 light:bg-neutral-100 rounded-sm">
+      <div className="bg-gray-800 light:bg-neutral-200 px-6 py-4 flex items-center justify-between">
         <h3 className="font-bold text-xl">{otherUser.login}</h3>
         <div>
           <DeleteChatModal chat={chat} />

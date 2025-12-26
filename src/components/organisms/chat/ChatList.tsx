@@ -23,7 +23,7 @@ export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-4 w-64 bg-gray-800">
+      <div className="flex flex-col gap-4 w-64 bg-gray-800 light:bg-neutral-200 light:border-neutral-400">
         <Loader />
       </div>
     );
@@ -31,7 +31,7 @@ export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
 
   if (isError || !data?.data) {
     return (
-      <div className="flex flex-col items-center justify-center font-semibold gap-4 w-64 bg-gray-800">
+      <div className="flex flex-col items-center justify-center font-semibold gap-4 w-64 bg-gray-800 light:bg-neutral-200 light:border-neutral-400 light:text-black/30">
         {t("chats.notFound")}
       </div>
     );

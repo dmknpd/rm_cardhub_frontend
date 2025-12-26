@@ -63,7 +63,7 @@ export const MessageBlock = ({
           </button>
 
           {isOpen && (
-            <div className="absolute right-0 -top-14 z-10 bg-gray-800 rounded-lg flex flex-col gap-1 shadow-lg">
+            <div className="absolute right-0 -top-14 z-10 bg-gray-800 light:bg-neutral-200 rounded-lg flex flex-col gap-1 shadow-lg">
               <DeleteMessageModal handleDeleteMessage={handleDeleteMessage} />
               <Button variant="header" onClick={handleEditMessage}>
                 <PencilIcon />
