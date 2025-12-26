@@ -1,7 +1,6 @@
 import { LoginModal } from "../../organisms/auth/LoginModal";
 import { RegisterModal } from "../../organisms/auth/RegisterModal";
 import { PaymentModal } from "../../organisms/payment/PaymentModal";
-import { LanguageSwitcher } from "../LanguageSwitcher";
 import { UserBalance } from "../user/UserBalance";
 import { LogoutButton } from "./LogoutButton";
 
@@ -16,12 +15,10 @@ export const AuthButtons = ({ isLoggedIn, className }: AuthButtonsProps) =>
       <PaymentModal>
         <UserBalance className={className} />
       </PaymentModal>
-      <LanguageSwitcher />
       <LogoutButton className={className} />
     </>
   ) : (
     <>
-      <LanguageSwitcher />
       <LoginModal className={className} />
       <RegisterModal className={className} />
     </>

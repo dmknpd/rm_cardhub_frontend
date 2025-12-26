@@ -20,7 +20,7 @@ export const UserBalance = ({ className }: UserBalanceProps) => {
         className
       )}
     >
-      <CircleStackIcon className="h-4" />
+      <CircleStackIcon className="size-4" />
       {balance} CP
     </div>
   );

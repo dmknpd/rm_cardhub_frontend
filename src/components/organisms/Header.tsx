@@ -7,6 +7,8 @@ import { AuthButtons } from "../molecules/auth/AuthButtons";
 import { NavItem } from "../molecules/NavItem";
 import { NavDropdown } from "../molecules/NavDropdown";
 import { useI18n } from "../../hooks/i18n/useI18n";
+import { ThemeSwitcher } from "../molecules/ThemeSwitcher";
+import { LanguageSwitcher } from "../molecules/LanguageSwitcher";
 
 interface menuItem extends navItem {
   submenu?: navItem[];
@@ -90,6 +92,11 @@ export const Header = () => {
           ) : (
             <AuthButtons isLoggedIn={!!accessToken} />
           )}
+
+          <div className="flex md:gap-2 items-center">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+          </div>
         </nav>
 
         {/* Mobile menu button */}
@@ -97,16 +104,21 @@ export const Header = () => {
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
-            >
-              {menuOpen ? (
-                <XMarkIcon className="h-6 w-6" />
-              ) : (
-                <Bars3Icon className="h-6 w-6" />
-              )}
-            </button>
+            <div className="flex gap-1 md:gap-2 items-center">
+              <LanguageSwitcher />
+              <ThemeSwitcher />
+
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
+              >
+                {menuOpen ? (
+                  <XMarkIcon className="h-6 w-6" />
+                ) : (
+                  <Bars3Icon className="h-6 w-6" />
+                )}
+              </button>
+            </div>
           )}
         </div>
       </div>

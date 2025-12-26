@@ -24,7 +24,7 @@ export const Button = ({
     onClick={onClick}
     className={clsx(
       variant === "header" &&
-        "rounded-md px-3 py-2 text-md font-medium transition-colors duration-200 hover:bg-white/10 cursor-pointer",
+        "rounded-md px-2 py-2 text-md font-medium transition-colors duration-200 hover:bg-white/10 cursor-pointer",
       variant === "accent" &&
         "btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full disabled:bg-gray-600",
       variant === "danger" && "btn btn-soft btn-error w-full",
