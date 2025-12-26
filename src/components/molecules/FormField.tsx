@@ -15,7 +15,7 @@ export const FormField = ({
   return (
     <div className="flex flex-col gap-2 w-full">
       <label className="floating-label text-md font-medium">
-        <span>{label}</span>
+        <span className="light:bg-neutral-100">{label}</span>
 
         <Input
           {...props}

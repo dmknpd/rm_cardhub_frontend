@@ -50,7 +50,9 @@ export const Modal = forwardRef<ModalRef, ModalProps>(
           </Button>
         </div>
         <dialog ref={dialogRef} id="modal" className="modal">
-          <div className="modal-box p-8 bg-gray-900">{children}</div>
+          <div className="modal-box p-8 bg-gray-900 light:bg-neutral-100">
+            {children}
+          </div>
           <form method="dialog" className="modal-backdrop">
             <button onClick={closeModal}>close</button>
           </form>
