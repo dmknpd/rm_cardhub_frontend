@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+@custom-variant light (&:where(.light, .light *));
+
 @theme {
   --color-turquoise-100: #d9f2f5;
   --color-turquoise-200: #b5e6ec;
