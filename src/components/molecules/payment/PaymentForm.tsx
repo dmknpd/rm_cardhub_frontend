@@ -16,10 +16,13 @@ import {
 import { PaymentMethodTabs } from "./PaymentMethodTabs";
 import { useState } from "react";
 import type { PaymentMethodType } from "../../../types/payment/payment.type";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 const CP_RATE = 10;
 
 export const PaymentForm = () => {
+  const { t } = useI18n();
+
   const [method, setMethod] = useState<PaymentMethodType>("stripe");
   const [createStripePayment, { isLoading: isStripeLoading }] =
     useCreateStripePaymentMutation();
@@ -63,7 +66,7 @@ export const PaymentForm = () => {
     quantity && quantity > 0 ? (quantity / CP_RATE).toFixed(2) : "0.00";
 
   return (
-    <FormContainer title="Get CP" isLoading={isLoading}>
+    <FormContainer title={t("transactions.getCp")} isLoading={isLoading}>
       <div className="flex flex-col gap-8">
         <div className="w-1/2 mx-auto">
           <PaymentMethodTabs method={method} setMethod={setMethod} />
@@ -71,7 +74,7 @@ export const PaymentForm = () => {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           <FormField
-            label="CP quantity (1$ = 10CP)"
+            label={t("transactions.cpQuantity")}
             type="number"
             error={errors.quantity}
             {...register("quantity", {
@@ -82,16 +85,18 @@ export const PaymentForm = () => {
           {errors.root && <ErrorMessage message={errors.root.message} />}
 
           {quantity > 0 && (
-            <div className="text-center text-sm text-white/70">
-              You will pay:
-              <span className="ml-1 text-white font-semibold">
+            <div className="text-center text-sm text-white/70 light:text-black/70">
+              {t("transactions.willPay")}
+              <span className="ml-1 text-white font-semibold light:text-black">
                 ${totalPrice}
               </span>
-              <span className="ml-2 text-white/50">({quantity} CP)</span>
+              <span className="ml-2 text-white/50 light:text-black/70">
+                ({quantity} CP)
+              </span>
             </div>
           )}
 
-          <Button disabled={isLoading}>Get CP</Button>
+          <Button disabled={isLoading}>{t("transactions.getCp")}</Button>
         </form>
       </div>
     </FormContainer>

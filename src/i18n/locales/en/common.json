@@ -214,7 +214,10 @@
     "cp": "CP",
     "type": "Type",
     "from": "From",
-    "to": "To"
+    "to": "To",
+    "getCp": "Get CP",
+    "willPay": "You will pay:",
+    "cpQuantity": "CP quantity (1$ = 10CP)"
   },
   "common": {
     "create": "Create",
