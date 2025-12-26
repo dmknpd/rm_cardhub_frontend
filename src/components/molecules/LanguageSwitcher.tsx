@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
       </Button>
 
       {isOpen && (
-        <div className="absolute mt-2 w-32 bg-gray-800 border border-gray-700 rounded-md shadow-xl z-10">
+        <div className="absolute mt-2 w-32 bg-gray-800 light:bg-neutral-50 light:border-neutral-200 border border-gray-700 rounded-md shadow-xl z-10">
           {languages.map((lang) => (
             <Button
               key={lang.code}

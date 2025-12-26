@@ -9,6 +9,7 @@ import { NavDropdown } from "../molecules/NavDropdown";
 import { useI18n } from "../../hooks/i18n/useI18n";
 import { ThemeSwitcher } from "../molecules/ThemeSwitcher";
 import { LanguageSwitcher } from "../molecules/LanguageSwitcher";
+import { Button } from "../atoms/Button";
 
 interface menuItem extends navItem {
   submenu?: navItem[];
@@ -62,7 +63,7 @@ export const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 shadow-md z-1000">
+    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 light:bg-neutral-50 light:text-black shadow-md z-1000">
       <div className="container mx-auto flex items-center justify-between px-4 py-1">
         <Logo />
 
@@ -108,16 +109,13 @@ export const Header = () => {
               <LanguageSwitcher />
               <ThemeSwitcher />
 
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
-              >
+              <Button onClick={() => setMenuOpen(!menuOpen)} variant="header">
                 {menuOpen ? (
-                  <XMarkIcon className="h-6 w-6" />
+                  <XMarkIcon className="size-6 text-black" />
                 ) : (
-                  <Bars3Icon className="h-6 w-6" />
+                  <Bars3Icon className="size-6 text-black" />
                 )}
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -125,7 +123,7 @@ export const Header = () => {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10 shadow-lg">
+        <div className="md:hidden absolute top-full left-0 w-full bg-gray-800 light:bg-neutral-50 border-t border-gray-700 z-10 shadow-lg">
           <ul className="menu menu-sm px-2 py-2 w-full">
             {login &&
               mobileNavigation.map((item) => (
