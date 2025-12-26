@@ -149,21 +149,73 @@
     "bidPlacedSuccessfully": "Bid placed successfully!",
     "ended": "Auction Ended",
     "seller": "Seller",
+    "auctionBy": "Auction by {{name}}",
+    "currentMaxBid": "Current Max Bid",
+    "makeBid": "Make Bid",
+    "noBids": "No bids yet",
+    "winner": "Winner",
+    "auctionEndedWithNoBids": "Auction ended with no bids",
+    "yourBidHighest": "Your bid is currently the highest",
+    "amount": "Amount (cp)",
+    "placedAt": "Placed at",
+    "bidOwner": "Bid owner",
+    "you": "(you)",
     "form": {
       "startPrice": "Start Price (cp)",
       "minBidStep": "Min Bid Step (cp)",
       "maxBid": "Max Bid (cp)",
       "minDuration": "Min Duration (seconds)",
       "extension": "Extension (seconds)"
-    }
+    },
+    "status": {
+      "active": "Active",
+      "ended": "Ended"
+    },
+    "startedAt": "Started at",
+    "endsAt": "Ends at"
   },
-  "chat": {
+  "chats": {
     "title": "Chats",
     "single": "Chat",
     "allChats": "All Chats",
-    "openChat": "Open chat with {{name}}"
+    "openChat": "Open chat with {{name}}",
+    "notFound": "Chats not found",
+    "createChat": "Create New Chat",
+    "createdSuccessfully": "Chat created successfully!",
+    "deletedSuccessfully": "Chat deleted successfully!",
+    "messageDeletedSuccessfully": "Message deleted successfully!",
+    "messageEditedSuccessfully": "Message edited successfully!",
+    "you": "You",
+    "selectChat": "Select a chat to start messaging",
+    "noMessages": "There is no messages yet",
+    "editing": "Editing:",
+    "enterMessage": "Enter your message"
   },
-  "notifications": {},
+  "notifications": {
+    "newCard": "New Card Acquired!",
+    "cardRemoved": "Card Removed!",
+    "cardSetCompleted": "Card Set Completed!",
+    "cardSetBroken": "Card Set Broken!"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "single": "Transaction",
+    "allTransactions": "All Transactions",
+    "myTransactions": "My Transactions",
+    "userTransactions": "{{name}}'s Transactions",
+    "payment": "Payment",
+    "status": {
+      "pending": "pending",
+      "completed": "completed",
+      "failed": "failed"
+    },
+    "paymentCancelled": "Payment cancelled.",
+    "notCharged": "You have not been charged.",
+    "cp": "CP",
+    "type": "Type",
+    "from": "From",
+    "to": "To"
+  },
   "common": {
     "create": "Create",
     "edit": "Edit",
