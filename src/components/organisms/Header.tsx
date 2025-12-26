@@ -65,7 +65,7 @@ export const Header = () => {
         <Logo />
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex space-x-2 ml-auto">
+        <nav className="hidden md:flex lg:space-x-2 md:space-x-0 ml-auto items-center">
           {login &&
             navigation.map((item: menuItem) => {
               if (item.submenu) {
