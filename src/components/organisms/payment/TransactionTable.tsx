@@ -61,7 +61,7 @@ export const TransactionTable = ({
             <tr
               key={transaction.id}
               className={clsx(
-                "hover:bg-turquoise-500/10 transition-colors duration-200",
+                "hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200",
                 isAuction && "cursor-pointer"
               )}
             >
