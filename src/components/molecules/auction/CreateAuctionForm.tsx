@@ -52,7 +52,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
     <FormContainer title={t("auctions.createAuction")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
-          label={t("auctions.startPrice")}
+          label={t("auctions.form.startPrice")}
           type="number"
           error={errors.start_price}
           {...register("start_price", {
@@ -61,7 +61,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label={t("auctions.minBidStep")}
+          label={t("auctions.form.minBidStep")}
           type="number"
           error={errors.min_bid_step}
           {...register("min_bid_step", {
@@ -70,7 +70,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label={t("auctions.maxBid")}
+          label={t("auctions.form.maxBid")}
           type="number"
           error={errors.max_bid}
           {...register("max_bid", {
@@ -79,7 +79,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label={t("auctions.minDuration")}
+          label={t("auctions.form.minDuration")}
           type="number"
           error={errors.min_duration_seconds}
           {...register("min_duration_seconds", {
@@ -88,7 +88,7 @@ export const CreateAuctionForm = ({ closeModal }: CloseModalProp) => {
         />
 
         <FormField
-          label={t("auctions.extension")}
+          label={t("auctions.form.extension")}
           type="number"
           error={errors.extension_seconds}
           {...register("extension_seconds", {

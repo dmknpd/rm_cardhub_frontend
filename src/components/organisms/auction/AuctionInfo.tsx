@@ -10,19 +10,18 @@ interface AuctionInfoProps {
 export const AuctionInfo = ({ auction }: AuctionInfoProps) => {
   const { t } = useI18n();
 
+  const status = auction.active
+    ? t("auctions.status.active")
+    : auction.canceled
+    ? t("auctions.status.canceled")
+    : t("auctions.status.ended");
+
   return (
     <InfoContainer
       title={t("auctions.auctionBy", { name: auction.createdBy.login })}
     >
       <div className="space-y-4">
-        <InfoField
-          label={t("common.status")}
-          value={
-            auction.active
-              ? t("auctions.status.active")
-              : t("auctions.status.ended")
-          }
-        />
+        <InfoField label={t("common.status")} value={status} />
 
         <InfoField
           label={t("auctions.startedAt")}

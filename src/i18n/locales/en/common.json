@@ -147,6 +147,8 @@
     "allAuctions": "All Auctions",
     "createAuction": "Create New Auction",
     "createdSuccessfully": "Auction created successfully!",
+    "canceledSuccessfully": "Auction canceled successfully!",
+    "cancel": "Cancel Auction?",
     "placeBid": "Place Bid",
     "bidPlacedSuccessfully": "Bid placed successfully!",
     "ended": "Ended",
@@ -157,6 +159,7 @@
     "noBids": "No bids yet",
     "winner": "Winner",
     "auctionEndedWithNoBids": "Auction ended with no bids",
+    "auctionCanceled": "Auction has been canceled",
     "yourBidHighest": "Your bid is currently the highest",
     "amount": "Amount (cp)",
     "placedAt": "Placed at",
@@ -171,7 +174,8 @@
     },
     "status": {
       "active": "Active",
-      "ended": "Ended"
+      "ended": "Ended",
+      "canceled": "Canceled"
     },
     "startedAt": "Started at",
     "endsAt": "Ends at"
@@ -227,6 +231,8 @@
     "edit": "Edit",
     "delete": "Delete",
     "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
     "search": "Search",
     "set": "Set",
     "yes": "Yes",

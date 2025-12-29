@@ -147,6 +147,8 @@
     "allAuctions": "Subastas",
     "createAuction": "Nueva Subasta",
     "createdSuccessfully": "Subasta creada",
+    "canceledSuccessfully": "¡Subasta cancelada con éxito!",
+    "cancel": "¿Cancelar la subasta?",
     "placeBid": "Pujar",
     "bidPlacedSuccessfully": "Puja realizada",
     "ended": "Finalizada",
@@ -157,6 +159,7 @@
     "noBids": "Sin pujas",
     "winner": "Ganador",
     "auctionEndedWithNoBids": "Terminó sin pujas",
+    "auctionCanceled": "La subasta ha sido cancelada",
     "yourBidHighest": "Tu puja es la mayor",
     "amount": "Monto (cp)",
     "placedAt": "Fecha",
@@ -171,7 +174,8 @@
     },
     "status": {
       "active": "Activa",
-      "ended": "Finalizada"
+      "ended": "Finalizada",
+      "canceled": "Cancelada"
     },
     "startedAt": "Inicio",
     "endsAt": "Fin"
@@ -227,6 +231,8 @@
     "edit": "Editar",
     "delete": "Eliminar",
     "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
     "search": "Buscar",
     "set": "Asignar",
     "yes": "Sí",
