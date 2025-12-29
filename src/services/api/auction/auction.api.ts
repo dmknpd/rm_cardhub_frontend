@@ -8,6 +8,7 @@ import type {
   Auction,
   AuctionFullInfo,
   Bid,
+  PriceHistory,
 } from "../../../types/auctions/auction.type";
 import type { AuctionFormData } from "../../validation/auction/auction.schema";
 import type { BidFormData } from "../../validation/auction/bid/bid.schema";
@@ -91,6 +92,14 @@ const auctionApi = baseApi.injectEndpoints({
         "Balance",
       ],
     }),
+    // Price History
+    getPriceHistory: builder.query<ApiResponse<PriceHistory[]>, number>({
+      query: (id) => ({
+        url: `/auctions/cards/${id}/price-history`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => [{ type: "Auction", id }],
+    }),
   }),
 });
 
@@ -102,4 +111,5 @@ export const {
   useCancelAuctionMutation,
   useGetRandomActiveAuctionsQuery,
   useCreateBidMutation,
+  useGetPriceHistoryQuery,
 } = auctionApi;

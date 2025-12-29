@@ -27,3 +27,8 @@ export interface Bid {
   user: User;
   created_at: Date;
 }
+
+export interface PriceHistory {
+  date: Date;
+  price: number;
+}

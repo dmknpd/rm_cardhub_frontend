@@ -3,7 +3,7 @@ import type { ChildrenProps } from "../../types/ChildrenProps.types";
 import clsx from "clsx";
 
 interface InfoContainerProps extends ChildrenProps {
-  title: string;
+  title?: string;
   actions?: ReactNode;
   className?: string;
 }
@@ -21,10 +21,12 @@ export const InfoContainer = ({
         className
       )}
     >
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        {actions && <div className="flex gap-2">{actions}</div>}
-      </div>
+      {(title || actions) && (
+        <div className="flex justify-between items-center mb-6">
+          {title && <h1 className="text-2xl font-semibold">{title}</h1>}
+          {actions && <div className="flex gap-2">{actions}</div>}
+        </div>
+      )}
       {children}
     </div>
   );

@@ -1,5 +1,6 @@
 import type { CardFullInfo } from "../../../types/card/card.type";
 import { CardInfo } from "./CardInfo";
+import { CardPriceChart } from "./CardPriceChart";
 import { EpisodeInfo } from "./episode/EpisodeInfo";
 import { LocationInfo } from "./location/LocationInfo";
 
@@ -17,6 +18,7 @@ export const CardInfoBlock = ({ card, isAdmin }: CardInfoBlockProps) => {
       <CardInfo card={card} isAdmin={isAdmin} />
       <LocationInfo cardId={card.id} location={location} />
       <EpisodeInfo cardId={card.id} episodes={episodes} />
+      <CardPriceChart cardId={card.id} />
     </div>
   );
 };
