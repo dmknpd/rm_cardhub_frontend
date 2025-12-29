@@ -5,6 +5,7 @@ import { getSecondsLeft } from "../../../utils/calculateTimeLeft";
 import { Countdown } from "../../molecules/auction/Countdown";
 import { useI18n } from "../../../hooks/i18n/useI18n";
 import { CardListItem } from "../card/CardListItem";
+import { useState } from "react";
 
 interface AuctionListItemProps {
   auction: Auction;
@@ -12,12 +13,14 @@ interface AuctionListItemProps {
 
 export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   const { t } = useI18n();
+  const [isEnded, setIsEnded] = useState(
+    getSecondsLeft(auction.end_time) === 0
+  );
 
   const card = auction.userCard.card;
   const seller = auction.createdBy;
 
   const isCanceled = auction.canceled;
-  const isEnded = getSecondsLeft(auction.end_time) === 0;
 
   const cardForRender = {
     ...card,
@@ -41,7 +44,10 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
           ) : isEnded ? (
             t("auctions.status.ended")
           ) : (
-            <Countdown endTime={auction.end_time} />
+            <Countdown
+              endTime={auction.end_time}
+              onEnd={() => setIsEnded(true)}
+            />
           )}
         </div>
 
