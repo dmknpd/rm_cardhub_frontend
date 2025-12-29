@@ -46,7 +46,7 @@ export const AuctionCardAutocomplete = ({
 
   return (
     <Autocomplete
-      label={t("userCard.single")}
+      label={t("userCards.single")}
       search={search}
       options={cards}
       onChange={setSearch}
