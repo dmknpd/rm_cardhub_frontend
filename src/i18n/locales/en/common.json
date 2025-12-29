@@ -200,7 +200,15 @@
     "newCard": "New Card Acquired!",
     "cardRemoved": "Card Removed!",
     "cardSetCompleted": "Card Set Completed!",
-    "cardSetBroken": "Card Set Broken!"
+    "cardSetBroken": "Card Set Broken!",
+    "bidOutbid": {
+      "title": "Outbid",
+      "content": "You have been outbid on {{name}}"
+    },
+    "bidRefund": {
+      "title": "Bid Refunded",
+      "content": "Your bid on {{name}} has been refunded"
+    }
   },
   "transactions": {
     "title": "Transactions",

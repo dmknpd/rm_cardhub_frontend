@@ -200,7 +200,15 @@
     "newCard": "Nueva carta",
     "cardRemoved": "Carta eliminada",
     "cardSetCompleted": "Set completado",
-    "cardSetBroken": "Set incompleto"
+    "cardSetBroken": "Set incompleto",
+    "bidOutbid": {
+      "title": "Superado",
+      "content": "Has sido superado en {{name}}"
+    },
+    "bidRefund": {
+      "title": "Oferta reembolsada",
+      "content": "Tu oferta en {{name}} ha sido reembolsada"
+    }
   },
   "transactions": {
     "title": "Transacciones",

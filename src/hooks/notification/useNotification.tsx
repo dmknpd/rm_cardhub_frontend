@@ -6,6 +6,7 @@ import notificationSound from "../../assets/sounds/notification.mp3";
 import type { Card } from "../../types/card/card.type";
 import type { CardSet } from "../../types/card-set/card-set.type";
 import { useI18n } from "../i18n/useI18n";
+import type { AuctionFullInfo } from "../../types/auctions/auction.type";
 
 export const useNotifications = () => {
   const { t } = useI18n();
@@ -18,87 +19,74 @@ export const useNotifications = () => {
     const sender = message.sender.login;
     const content = message.content;
 
-    const handleClick = () => {
+    showNotification(sender, content, () => {
       navigate("/chats", { state: { chatId } });
-    };
-
-    playNotificationAudio();
-
-    toast((toastInstance) => (
-      <NotificationToast
-        title={sender}
-        content={content}
-        onClick={handleClick}
-        onDismiss={() => toast.dismiss(toastInstance.id)}
-      />
-    ));
+    });
   };
 
   // Card
   const showCardAcquiredNotification = (card: Card) => {
-    const handleClick = () => {
+    showNotification(t("notifications.newCard"), card.name, () => {
       navigate(`/cards/${card.id}`);
-    };
-
-    playNotificationAudio();
-
-    toast((toastInstance) => (
-      <NotificationToast
-        title={t("notifications.newCard")}
-        content={card.name}
-        onClick={handleClick}
-        onDismiss={() => toast.dismiss(toastInstance.id)}
-      />
-    ));
+    });
   };
 
   const showCardRemovedNotification = (card: Card) => {
-    const handleClick = () => {
+    showNotification(t("notifications.cardRemoved"), card.name, () => {
       navigate(`/cards/${card.id}`);
-    };
-
-    playNotificationAudio();
-
-    toast((toastInstance) => (
-      <NotificationToast
-        title={t("notifications.cardRemoved")}
-        content={card.name}
-        onClick={handleClick}
-        onDismiss={() => toast.dismiss(toastInstance.id)}
-      />
-    ));
+    });
   };
 
   // Card Set
   const showCardSetCompletedNotification = (cardSet: CardSet) => {
-    const handleClick = () => {
+    showNotification(t("notifications.cardSetCompleted"), cardSet.name, () => {
       navigate(`/card-sets/${cardSet.id}`);
-    };
-
-    playNotificationAudio();
-
-    toast((toastInstance) => (
-      <NotificationToast
-        title={t("notifications.cardSetCompleted")}
-        content={cardSet.name}
-        onClick={handleClick}
-        onDismiss={() => toast.dismiss(toastInstance.id)}
-      />
-    ));
+    });
   };
 
   const showCardSetBrokenNotification = (cardSet: CardSet) => {
-    const handleClick = () => {
+    showNotification(t("notifications.cardSetBroken"), cardSet.name, () => {
       navigate(`/card-sets/${cardSet.id}`);
-    };
+    });
+  };
 
+  // Bids
+  const showBidOutbidNotification = (auction: AuctionFullInfo) => {
+    const card = auction.userCard.card;
+
+    showNotification(
+      t("notifications.bidOutbid.title"),
+      t("notifications.bidOutbid.content", { name: card.name }),
+      () => {
+        navigate(`/auctions/${auction.id}`);
+      }
+    );
+  };
+
+  const showBidRefundNotification = (auction: AuctionFullInfo) => {
+    const card = auction.userCard.card;
+
+    showNotification(
+      t("notifications.bidRefund.title"),
+      t("notifications.bidRefund.content", { name: card.name }),
+      () => {
+        navigate(`/auctions/${auction.id}`);
+      }
+    );
+  };
+
+  const showNotification = (
+    title: string,
+    content: string,
+    onClick: () => void
+  ) => {
     playNotificationAudio();
 
     toast((toastInstance) => (
       <NotificationToast
-        title={t("notifications.cardSetBroken")}
-        content={cardSet.name}
-        onClick={handleClick}
+        title={title}
+        content={content}
+        onClick={onClick}
         onDismiss={() => toast.dismiss(toastInstance.id)}
       />
     ));
@@ -115,5 +103,7 @@ export const useNotifications = () => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showBidOutbidNotification,
+    showBidRefundNotification,
   };
 };

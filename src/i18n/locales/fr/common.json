@@ -200,7 +200,15 @@
     "newCard": "Nouvelle carte",
     "cardRemoved": "Carte supprimée",
     "cardSetCompleted": "Set complété",
-    "cardSetBroken": "Set incomplet"
+    "cardSetBroken": "Set incomplet",
+    "bidOutbid": {
+      "title": "Surenchéri",
+      "content": "Vous avez été surenchéri sur {{name}}"
+    },
+    "bidRefund": {
+      "title": "Offre remboursée",
+      "content": "Votre offre sur {{name}} a été remboursée"
+    }
   },
   "transactions": {
     "title": "Transactions",

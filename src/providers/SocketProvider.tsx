@@ -11,6 +11,7 @@ import { useNotifications } from "../hooks/notification/useNotification";
 import type { Card } from "../types/card/card.type";
 import type { CardSet } from "../types/card-set/card-set.type";
 import { baseApi } from "../services/api/api";
+import type { AuctionFullInfo } from "../types/auctions/auction.type";
 
 interface OnlineUser {
   userId: number;
@@ -43,6 +44,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showBidOutbidNotification,
+    showBidRefundNotification,
   } = useNotifications();
 
   useEffect(() => {
@@ -109,8 +112,14 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     newSocket.on("cardAcquiredNotification", handleCardAcquiredNotification);
     newSocket.on("cardRemovedNotification", handleCardRemovedNotification);
 
-    newSocket.on("cardSetCompleted", handleCardSetCompletedNotification);
-    newSocket.on("cardSetBroken", handleCardSetBrokenNotification);
+    newSocket.on(
+      "cardSetCompletedNotification",
+      handleCardSetCompletedNotification
+    );
+    newSocket.on("cardSetBrokenNotification", handleCardSetBrokenNotification);
+
+    newSocket.on("bidOutbidNotification", handleBidOutbidNotification);
+    newSocket.on("bidRefundNotification", handleBidRefundNotification);
 
     setSocket(newSocket);
 
@@ -127,6 +136,9 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
       newSocket.off("cardSetCompleted", handleCardSetCompletedNotification);
       newSocket.off("cardSetBroken", handleCardSetBrokenNotification);
+
+      newSocket.off("bidOutbidNotification", handleBidOutbidNotification);
+      newSocket.off("bidRefundNotification", handleBidRefundNotification);
 
       newSocket.disconnect();
     };
@@ -165,6 +177,19 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showCardSetBrokenNotification(data);
 
     dispatch(baseApi.util.invalidateTags(["CardSet"]));
+  };
+
+  // Bid
+  const handleBidOutbidNotification = (data: AuctionFullInfo) => {
+    showBidOutbidNotification(data);
+
+    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
+  };
+
+  const handleBidRefundNotification = (data: AuctionFullInfo) => {
+    showBidRefundNotification(data);
+
+    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
   };
 
   return (
