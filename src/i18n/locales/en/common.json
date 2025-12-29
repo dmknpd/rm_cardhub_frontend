@@ -151,7 +151,6 @@
     "cancel": "Cancel Auction?",
     "placeBid": "Place Bid",
     "bidPlacedSuccessfully": "Bid placed successfully!",
-    "ended": "Ended",
     "seller": "Seller",
     "auctionBy": "Auction by {{name}}",
     "currentMaxBid": "Current Max Bid",

@@ -151,7 +151,6 @@
     "cancel": "¿Cancelar la subasta?",
     "placeBid": "Pujar",
     "bidPlacedSuccessfully": "Puja realizada",
-    "ended": "Finalizada",
     "seller": "Vendedor",
     "auctionBy": "Por {{name}}",
     "currentMaxBid": "Puja actual",

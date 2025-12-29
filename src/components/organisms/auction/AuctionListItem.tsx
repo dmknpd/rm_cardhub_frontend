@@ -16,6 +16,7 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   const card = auction.userCard.card;
   const seller = auction.createdBy;
 
+  const isCanceled = auction.canceled;
   const isEnded = getSecondsLeft(auction.end_time) === 0;
 
   const cardForRender = {
@@ -35,8 +36,10 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
             isEnded ? "badge-error" : "badge-accent"
           )}
         >
-          {isEnded ? (
-            t("auctions.ended")
+          {isCanceled ? (
+            t("auctions.status.canceled")
+          ) : isEnded ? (
+            t("auctions.status.ended")
           ) : (
             <Countdown endTime={auction.end_time} />
           )}

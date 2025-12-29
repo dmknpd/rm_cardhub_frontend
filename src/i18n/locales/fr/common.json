@@ -151,7 +151,6 @@
     "cancel": "Annuler l’enchère ?",
     "placeBid": "Enchérir",
     "bidPlacedSuccessfully": "Enchère placée",
-    "ended": "Terminée",
     "seller": "Vendeur",
     "auctionBy": "Par {{name}}",
     "currentMaxBid": "Offre actuelle",
