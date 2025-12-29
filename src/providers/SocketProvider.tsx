@@ -44,6 +44,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showAuctionEndedNotification,
+    showAuctionCanceledNotification,
     showBidOutbidNotification,
     showBidRefundNotification,
   } = useNotifications();
@@ -107,17 +109,28 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     newSocket.on("exception", onException);
 
     newSocket.on("onlineUsers", handleOnlineUsers);
+    // Message
     newSocket.on("newMessageNotification", handleNewMessageNotification);
 
+    // Card
     newSocket.on("cardAcquiredNotification", handleCardAcquiredNotification);
     newSocket.on("cardRemovedNotification", handleCardRemovedNotification);
 
+    // CardSet
     newSocket.on(
       "cardSetCompletedNotification",
       handleCardSetCompletedNotification
     );
     newSocket.on("cardSetBrokenNotification", handleCardSetBrokenNotification);
 
+    // Auction
+    newSocket.on("auctionEndedNotification", handleAuctionEndedNotification);
+    newSocket.on(
+      "auctionCanceledNotification",
+      handleAuctionCanceledNotification
+    );
+
+    // Bid
     newSocket.on("bidOutbidNotification", handleBidOutbidNotification);
     newSocket.on("bidRefundNotification", handleBidRefundNotification);
 
@@ -136,6 +149,12 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
       newSocket.off("cardSetCompleted", handleCardSetCompletedNotification);
       newSocket.off("cardSetBroken", handleCardSetBrokenNotification);
+
+      newSocket.off("auctionEndedNotification", handleAuctionEndedNotification);
+      newSocket.off(
+        "auctionCanceledNotification",
+        handleAuctionCanceledNotification
+      );
 
       newSocket.off("bidOutbidNotification", handleBidOutbidNotification);
       newSocket.off("bidRefundNotification", handleBidRefundNotification);
@@ -177,6 +196,19 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showCardSetBrokenNotification(data);
 
     dispatch(baseApi.util.invalidateTags(["CardSet"]));
+  };
+
+  // Auction
+  const handleAuctionEndedNotification = (data: AuctionFullInfo) => {
+    showAuctionEndedNotification(data);
+
+    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
+  };
+
+  const handleAuctionCanceledNotification = (data: AuctionFullInfo) => {
+    showAuctionCanceledNotification(data);
+
+    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
   };
 
   // Bid

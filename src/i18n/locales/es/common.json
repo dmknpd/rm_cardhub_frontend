@@ -201,6 +201,14 @@
     "cardRemoved": "Carta eliminada",
     "cardSetCompleted": "Set completado",
     "cardSetBroken": "Set incompleto",
+    "auctionEnded": {
+      "title": "Subasta Finalizada",
+      "content": "Tu subasta de {{name}} ha finalizado"
+    },
+    "auctionCanceled": {
+      "title": "Subasta Cancelada",
+      "content": "Tu subasta de {{name}} ha sido cancelada"
+    },
     "bidOutbid": {
       "title": "Superado",
       "content": "Has sido superado en {{name}}"

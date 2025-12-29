@@ -201,6 +201,14 @@
     "cardRemoved": "Card Removed!",
     "cardSetCompleted": "Card Set Completed!",
     "cardSetBroken": "Card Set Broken!",
+    "auctionEnded": {
+      "title": "Auction Ended",
+      "content": "Your auction for {{name}} has been ended"
+    },
+    "auctionCanceled": {
+      "title": "Auction Canceled",
+      "content": "Your auction for {{name}} has been canceled"
+    },
     "bidOutbid": {
       "title": "Outbid",
       "content": "You have been outbid on {{name}}"

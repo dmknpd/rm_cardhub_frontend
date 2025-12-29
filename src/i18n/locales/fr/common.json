@@ -201,6 +201,14 @@
     "cardRemoved": "Carte supprimée",
     "cardSetCompleted": "Set complété",
     "cardSetBroken": "Set incomplet",
+    "auctionEnded": {
+      "title": "Enchère Terminée",
+      "content": "Votre enchère pour {{name}} est terminée"
+    },
+    "auctionCanceled": {
+      "title": "Enchère Annulée",
+      "content": "Votre enchère pour {{name}} a été annulée"
+    },
     "bidOutbid": {
       "title": "Surenchéri",
       "content": "Vous avez été surenchéri sur {{name}}"

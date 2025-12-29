@@ -50,6 +50,31 @@ export const useNotifications = () => {
     });
   };
 
+  // Auctions
+  const showAuctionEndedNotification = (auction: AuctionFullInfo) => {
+    const card = auction.userCard.card;
+
+    showNotification(
+      t("notifications.auctionEnded.title"),
+      t("notifications.auctionEnded.content", { name: card.name }),
+      () => {
+        navigate(`/auctions/${auction.id}`);
+      }
+    );
+  };
+
+  const showAuctionCanceledNotification = (auction: AuctionFullInfo) => {
+    const card = auction.userCard.card;
+
+    showNotification(
+      t("notifications.auctionCanceled.title"),
+      t("notifications.auctionCanceled.content", { name: card.name }),
+      () => {
+        navigate(`/auctions/${auction.id}`);
+      }
+    );
+  };
+
   // Bids
   const showBidOutbidNotification = (auction: AuctionFullInfo) => {
     const card = auction.userCard.card;
@@ -103,6 +128,8 @@ export const useNotifications = () => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showAuctionEndedNotification,
+    showAuctionCanceledNotification,
     showBidOutbidNotification,
     showBidRefundNotification,
   };
