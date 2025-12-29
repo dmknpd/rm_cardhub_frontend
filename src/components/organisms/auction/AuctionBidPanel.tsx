@@ -22,7 +22,7 @@ export const AuctionBidPanel = ({ auction, maxBid }: AuctionInfoProps) => {
     <div className="flex flex-col gap-6">
       <Countdown endTime={auction.end_time} className="text-8xl" />
       <div className="flex flex-col gap-3 items-center">
-        <CreateBidModal auction={auction} maxBid={maxBid} />
+        {isActive && <CreateBidModal auction={auction} maxBid={maxBid} />}
 
         {canCancel && isActive && <CancelAuctionModal auction={auction} />}
       </div>

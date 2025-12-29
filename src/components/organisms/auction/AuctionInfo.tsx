@@ -49,10 +49,12 @@ export const AuctionInfo = ({ auction }: AuctionInfoProps) => {
             label={t("auctions.form.minBidStep")}
             value={auction.min_bid_step}
           />
-          <InfoField
-            label={t("auctions.form.maxBid")}
-            value={auction.max_bid}
-          />
+          {auction.max_bid && (
+            <InfoField
+              label={t("auctions.form.maxBid")}
+              value={auction.max_bid}
+            />
+          )}
         </div>
       </div>
     </InfoContainer>
