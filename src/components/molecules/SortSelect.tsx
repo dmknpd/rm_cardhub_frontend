@@ -24,9 +24,12 @@ export const SortSelect = ({
     { label: "Newest first", value: "created_at.DESC" },
   ];
 
-  const mergedOptions = baseSortOptions.map(
-    (base) => options.find((option) => option.label === base.label) ?? base
-  );
+  const mergedOptions = [
+    ...baseSortOptions,
+    ...options.filter(
+      (option) => !baseSortOptions.some((base) => base.label === option.label)
+    ),
+  ];
 
   const handleSelect = (value: string) => {
     const [by, dir] = value.split(".");

@@ -45,6 +45,9 @@ export const UserTablePage = () => {
   const sortOptions = [
     { label: "Name (A-Z)", value: "login.ASC" },
     { label: "Name (Z-A)", value: "login.DESC" },
+
+    { label: "Rating (High → Low)", value: "rating.DESC" },
+    { label: "Rating (Low → High)", value: "rating.ASC" },
   ];
 
   return (
