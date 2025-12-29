@@ -15,6 +15,7 @@ import {
 import type { Location } from "../../../types/card/card.type";
 import { LocationAutocomplete } from "./location/LocationAutoComplete";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface SetCardLocationFormProps extends CloseModalProp {
   cardId: number;
@@ -27,6 +28,8 @@ export const SetCardLocationForm = ({
   closeModal,
 }: SetCardLocationFormProps) => {
   const [setCardLocation, { isLoading }] = useSetCardLocationMutation();
+
+  const { t } = useI18n();
 
   const {
     control,
@@ -56,14 +59,14 @@ export const SetCardLocationForm = ({
       }).unwrap();
 
       closeModal();
-      toast.success("Card Location updated successfully!");
+      toast.success(t("cards.locationUpdatedSuccessfully"));
     } catch (error) {
       handleApiFormError<SetCardLocationFormData>(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Set Card Location" isLoading={isLoading}>
+    <FormContainer title={t("locations.setLocation")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <LocationAutocomplete
           control={control}
@@ -74,7 +77,7 @@ export const SetCardLocationForm = ({
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.set")}</Button>
         </div>
       </form>
     </FormContainer>

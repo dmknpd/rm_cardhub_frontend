@@ -14,6 +14,7 @@ import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
 import type { CloseModalProp } from "../Modal";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface SetUserRatingFormProps extends CloseModalProp {
   userId: number;
@@ -25,6 +26,8 @@ export const SetUserRatingForm = ({
   rating,
   closeModal,
 }: SetUserRatingFormProps) => {
+  const { t } = useI18n();
+
   const [setUserRating, { isLoading }] = useSetUserRatingMutation();
 
   const {
@@ -54,17 +57,17 @@ export const SetUserRatingForm = ({
       }).unwrap();
 
       closeModal();
-      toast.success("User rating updated successfully!");
+      toast.success(t("users.ratingUpdatedSuccessfully"));
     } catch (error) {
       handleApiFormError<SetUserRatingFormData>(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Set User Rating" isLoading={isLoading}>
+    <FormContainer title={t("users.setRating")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
-          label="Rating"
+          label={t("users.form.rating")}
           type="number"
           error={errors.rating}
           {...register("rating", { valueAsNumber: true })}
@@ -73,7 +76,7 @@ export const SetUserRatingForm = ({
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.set")}</Button>
         </div>
       </form>
     </FormContainer>

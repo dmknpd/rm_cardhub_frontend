@@ -58,7 +58,7 @@ export const Autocomplete = <T,>({
   return (
     <div className="flex flex-col gap-2 w-full">
       <label className="floating-label text-md font-medium relative">
-        <span>{label}</span>
+        <span className="light:bg-neutral-100">{label}</span>
 
         <input
           ref={inputRef}
@@ -68,7 +68,7 @@ export const Autocomplete = <T,>({
           onChange={(e) => handleInputChange(e.target.value)}
           onClick={() => options.length > 0 && setIsOpen(true)}
           className={clsx(
-            "input input-md w-full outline-0 border bg-gray-800",
+            "input input-md w-full outline-0 border bg-gray-800 light:bg-neutral-100 light:border-neutral-400",
             error
               ? "border-red-500 focus:border-red-600"
               : " focus:border-turquoise-500 focus:border-2"

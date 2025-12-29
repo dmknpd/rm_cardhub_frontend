@@ -7,8 +7,11 @@ import { UserInfoBlock } from "../../organisms/user/UserInfoBlock";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
 import { UserLinksBlock } from "../../organisms/user/UserLinksBlock";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const UserPage = () => {
+  const { t } = useI18n();
+
   const { id } = useParams();
   const { userId, isAdmin } = useAuth();
   const { pathname } = useLocation();
@@ -32,7 +35,7 @@ export const UserPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="User" />;
+    return <NotFoundPage entity={t("users.single")} />;
   }
 
   const user = data.data;

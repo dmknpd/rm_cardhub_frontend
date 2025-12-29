@@ -16,6 +16,7 @@ import {
   type SetCardEpisodesFormData,
 } from "../../../services/validation/card/set-card-episodes.schema";
 import { EpisodesChipsAutocomplete } from "./episode/EpisodeChipsField";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface SetCardEpisodesFormProps extends CloseModalProp {
   cardId: number;
@@ -27,6 +28,8 @@ export const SetCardEpisodesForm = ({
   episodes,
   closeModal,
 }: SetCardEpisodesFormProps) => {
+  const { t } = useI18n();
+
   const [setCardEpisode, { isLoading }] = useSetCardEpisodesMutation();
 
   const initialEpisodesIds = episodes?.map((episode) => episode.id);
@@ -58,14 +61,14 @@ export const SetCardEpisodesForm = ({
         data: cardEpisodesData,
       }).unwrap();
       closeModal();
-      toast.success("Card Episodes updated successfully!");
+      toast.success(t("card.episodesUpdatedSuccessfully"));
     } catch (error) {
       handleApiFormError<SetCardEpisodesFormData>(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Set Card Episodes" isLoading={isLoading}>
+    <FormContainer title={t("episodes.SetEpisodes")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
@@ -76,7 +79,7 @@ export const SetCardEpisodesForm = ({
         />
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.set")}</Button>
         </div>
       </form>
     </FormContainer>

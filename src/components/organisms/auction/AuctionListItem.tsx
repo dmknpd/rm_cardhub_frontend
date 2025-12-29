@@ -1,15 +1,18 @@
-import { NavLink } from "react-router-dom";
 import { CardItem } from "../card/CardItem";
 import type { Auction } from "../../../types/auctions/auction.type";
 import clsx from "clsx";
 import { getSecondsLeft } from "../../../utils/calculateTimeLeft";
 import { Countdown } from "../../molecules/auction/Countdown";
+import { useI18n } from "../../../hooks/i18n/useI18n";
+import { CardListItem } from "../card/CardListItem";
 
 interface AuctionListItemProps {
   auction: Auction;
 }
 
 export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
+  const { t } = useI18n();
+
   const card = auction.userCard.card;
   const seller = auction.createdBy;
 
@@ -21,32 +24,34 @@ export const AuctionListItem = ({ auction }: AuctionListItemProps) => {
   };
 
   return (
-    <li className="list-none transition-all duration-300 hover:scale-105">
-      <NavLink to={`/auctions/${auction.id}`}>
-        <div className="relative">
-          <CardItem card={cardForRender} />
+    <CardListItem linkTo={`/auctions/${auction.id}`}>
+      <div className="relative">
+        <CardItem card={cardForRender} />
 
-          {/* Countdown */}
-          <div
-            className={clsx(
-              "absolute top-[9px] right-3 badge badge-lg text-sm font-bold",
-              isEnded ? "badge-error" : "badge-accent"
-            )}
-          >
-            {isEnded ? "Ended" : <Countdown endTime={auction.end_time} />}
-          </div>
+        {/* Countdown */}
+        <div
+          className={clsx(
+            "absolute top-[9px] right-3 badge badge-lg text-sm font-bold",
+            isEnded ? "badge-error" : "badge-accent"
+          )}
+        >
+          {isEnded ? (
+            t("auctions.ended")
+          ) : (
+            <Countdown endTime={auction.end_time} />
+          )}
+        </div>
 
-          {/* Seller */}
-          <div className="absolute bottom-3 left-3 right-3 z-20">
-            <div className="bg-black/70 backdrop-blur rounded-lg px-3 py-1.5 text-white text-md text-center font-medium shadow-lg truncate">
-              Seller:{" "}
-              <span className={clsx(seller.id === 1 && "text-amber-400")}>
-                {seller.login}
-              </span>
-            </div>
+        {/* Seller */}
+        <div className="absolute bottom-3 left-3 right-3 z-20">
+          <div className="bg-black/70 light:bg-neutral-300 light:border-neutral-400 light:border light:text-black backdrop-blur rounded-lg px-3 py-1.5 text-white text-md text-center font-medium shadow-lg truncate">
+            {t("auctions.seller")}:{" "}
+            <span className={clsx(seller.id === 1 && "text-amber-400")}>
+              {seller.login}
+            </span>
           </div>
         </div>
-      </NavLink>
-    </li>
+      </div>
+    </CardListItem>
   );
 };

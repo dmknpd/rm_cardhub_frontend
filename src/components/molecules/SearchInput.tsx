@@ -1,6 +1,7 @@
 import { type ChangeEvent } from "react";
 import { Input } from "../atoms/Input";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useI18n } from "../../hooks/i18n/useI18n";
 
 interface SearchInputProps {
   search: string;
@@ -8,6 +9,8 @@ interface SearchInputProps {
 }
 
 export const SearchInput = ({ search, setSearch }: SearchInputProps) => {
+  const { t } = useI18n();
+
   const handleClear = () => {
     setSearch("");
   };
@@ -15,7 +18,7 @@ export const SearchInput = ({ search, setSearch }: SearchInputProps) => {
   return (
     <div className="w-full relative">
       <Input
-        placeholder="Search"
+        placeholder={t("common.search")}
         value={search}
         className="pr-10"
         onChange={(e: ChangeEvent<HTMLInputElement>) =>

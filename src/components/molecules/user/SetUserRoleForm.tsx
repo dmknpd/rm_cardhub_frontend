@@ -15,6 +15,7 @@ import toast from "react-hot-toast";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
 import type { UserRole } from "../../../types/user/user.type";
 import type { CloseModalProp } from "../Modal";
+import { t } from "i18next";
 
 interface SetUserRoleFormProps extends CloseModalProp {
   userId: number;
@@ -55,24 +56,27 @@ export const SetUserRoleForm = ({
       }).unwrap();
 
       closeModal();
-      toast.success("User role updated successfully!");
+      toast.success(t("users.roleUpdatedSuccessfully"));
     } catch (error) {
       handleApiFormError<SetUserRoleFormData>(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Set User Role" isLoading={isLoading}>
+    <FormContainer title={t("users.setRole")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <SelectField
-          label="Role"
-          options={["user", "admin"]}
+          label={t("users.form.role")}
+          options={[
+            { label: "User", value: "user" },
+            { label: "Admin", value: "admin" },
+          ]}
           {...register("role")}
         />
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.set")}</Button>
         </div>
       </form>
     </FormContainer>

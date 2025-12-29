@@ -9,8 +9,11 @@ import { useAuth } from "../../../hooks/auth/useAuth";
 import { SortSelect } from "../../molecules/SortSelect";
 import { SearchInput } from "../../molecules/SearchInput";
 import { useEffect, useState } from "react";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const UserCardSetTablePage = () => {
+  const { t } = useI18n();
+
   const { id } = useParams();
   const { userId } = useAuth();
   const { pathname } = useLocation();
@@ -50,7 +53,7 @@ export const UserCardSetTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Completed Card Sets" />;
+    return <NotFoundPage entity={t("cardSets.completed")} />;
   }
 
   const cardSets = data.data.cardSets;
@@ -61,8 +64,10 @@ export const UserCardSetTablePage = () => {
       <SectionHeader
         title={
           isProfilePage
-            ? "My Completed Card Sets"
-            : `${user.login} Completed Card Sets`
+            ? t("cardSets.myCompleted")
+            : t("cardSets.userCompleted", {
+                name: user.login,
+              })
         }
       />
 

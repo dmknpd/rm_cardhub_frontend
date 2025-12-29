@@ -11,9 +11,12 @@ import { SearchInput } from "../../molecules/SearchInput";
 import type { Filters } from "../../../types/pagination.type";
 import { CardFiltersBlock } from "../../molecules/card/CardFiltersBlock";
 import { CardSortSelect } from "../../molecules/card/CardSortSelect";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const CardListPage = () => {
   const { isAdmin } = useAuth();
+
+  const { t } = useI18n();
 
   const [search, setSearch] = useState("");
 
@@ -43,7 +46,7 @@ export const CardListPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Cards" />;
+    return <NotFoundPage entity={t("cards.title")} />;
   }
 
   const cards = data.data;
@@ -51,7 +54,7 @@ export const CardListPage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="All Cards">
+      <SectionHeader title={t("cards.allCards")}>
         {isAdmin && <CreateCardModal />}
       </SectionHeader>
       <div className="space-y-8">

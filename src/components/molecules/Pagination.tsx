@@ -20,7 +20,7 @@ export const Pagination = ({
     <div className="flex justify-center">
       <div className="join">
         <button
-          className="join-item btn hover:bg-turquoise-700/20 disabled:opacity-50"
+          className="join-item btn hover:bg-turquoise-700/20 disabled:opacity-50 light:border-neutral-400 light:bg-neutral-200 light:text-black"
           disabled={currentPage === 1}
           onClick={() => onPageChange(currentPage - 1)}
         >
@@ -40,10 +40,10 @@ export const Pagination = ({
             <button
               key={index}
               className={clsx(
-                "join-item btn",
+                "join-item btn light:border-neutral-400",
                 currentPage === page
-                  ? "btn-active bg-turquoise-700"
-                  : "hover:bg-turquoise-700/20"
+                  ? "btn-active bg-turquoise-700 light:bg-turquoise-500"
+                  : "hover:bg-turquoise-700/20 light:bg-neutral-200 light:text-black"
               )}
               onClick={() => onPageChange(page)}
             >
@@ -53,7 +53,7 @@ export const Pagination = ({
         )}
 
         <button
-          className="join-item btn hover:bg-turquoise-700/20 disabled:opacity-50"
+          className="join-item btn hover:bg-turquoise-700/20 disabled:opacity-50  light:border-neutral-400 light:bg-neutral-200 light:text-black"
           disabled={currentPage === totalPages}
           onClick={() => onPageChange(currentPage + 1)}
         >

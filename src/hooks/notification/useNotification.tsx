@@ -5,8 +5,11 @@ import type { Message } from "../../types/chat/chat.type";
 import notificationSound from "../../assets/sounds/notification.mp3";
 import type { Card } from "../../types/card/card.type";
 import type { CardSet } from "../../types/card-set/card-set.type";
+import { useI18n } from "../i18n/useI18n";
 
 export const useNotifications = () => {
+  const { t } = useI18n();
+
   const navigate = useNavigate();
   const notificationAudio = new Audio(notificationSound);
 
@@ -21,12 +24,12 @@ export const useNotifications = () => {
 
     playNotificationAudio();
 
-    toast((t) => (
+    toast((toastInstance) => (
       <NotificationToast
         title={sender}
         content={content}
         onClick={handleClick}
-        onDismiss={() => toast.dismiss(t.id)}
+        onDismiss={() => toast.dismiss(toastInstance.id)}
       />
     ));
   };
@@ -39,12 +42,12 @@ export const useNotifications = () => {
 
     playNotificationAudio();
 
-    toast((t) => (
+    toast((toastInstance) => (
       <NotificationToast
-        title="New Card Acquired!"
+        title={t("notifications.newCard")}
         content={card.name}
         onClick={handleClick}
-        onDismiss={() => toast.dismiss(t.id)}
+        onDismiss={() => toast.dismiss(toastInstance.id)}
       />
     ));
   };
@@ -56,12 +59,12 @@ export const useNotifications = () => {
 
     playNotificationAudio();
 
-    toast((t) => (
+    toast((toastInstance) => (
       <NotificationToast
-        title="Card Removed!"
+        title={t("notifications.cardRemoved")}
         content={card.name}
         onClick={handleClick}
-        onDismiss={() => toast.dismiss(t.id)}
+        onDismiss={() => toast.dismiss(toastInstance.id)}
       />
     ));
   };
@@ -74,12 +77,12 @@ export const useNotifications = () => {
 
     playNotificationAudio();
 
-    toast((t) => (
+    toast((toastInstance) => (
       <NotificationToast
-        title="Card Set Completed!"
+        title={t("notifications.cardSetCompleted")}
         content={cardSet.name}
         onClick={handleClick}
-        onDismiss={() => toast.dismiss(t.id)}
+        onDismiss={() => toast.dismiss(toastInstance.id)}
       />
     ));
   };
@@ -91,12 +94,12 @@ export const useNotifications = () => {
 
     playNotificationAudio();
 
-    toast((t) => (
+    toast((toastInstance) => (
       <NotificationToast
-        title="Card Set Broken!"
+        title={t("notifications.cardSetBroken")}
         content={cardSet.name}
         onClick={handleClick}
-        onDismiss={() => toast.dismiss(t.id)}
+        onDismiss={() => toast.dismiss(toastInstance.id)}
       />
     ));
   };

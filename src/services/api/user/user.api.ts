@@ -8,6 +8,7 @@ import type { User } from "../../../types/user/user.type";
 import type { SetUserRatingFormData } from "../../validation/user/set-user-rating,schema";
 import type { SetUserRoleFormData } from "../../validation/user/set-user-role.schema";
 import type { GetPaginatedParams } from "../../../types/pagination.type";
+import type { EditPasswordFormData } from "../../validation/user/edit-password.schema";
 
 const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -15,10 +16,10 @@ const userApi = baseApi.injectEndpoints({
       ApiResponseWithPagination<User[]>,
       GetPaginatedParams
     >({
-      query: ({ page = 1, limit = 20, search }) => ({
+      query: ({ page = 1, limit = 20, search, sortBy, sortDir }) => ({
         url: "/users",
         method: "GET",
-        params: { page, limit, search },
+        params: { page, limit, search, sortBy, sortDir },
       }),
       providesTags: ["User"],
     }),
@@ -35,6 +36,18 @@ const userApi = baseApi.injectEndpoints({
     >({
       query: ({ id, data }) => ({
         url: `/users/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["User"],
+    }),
+    // Password
+    updateUserPassword: builder.mutation<
+      ApiResponse<User>,
+      { id: number; data: EditPasswordFormData }
+    >({
+      query: ({ id, data }) => ({
+        url: `/users/${id}/password`,
         method: "PATCH",
         body: data,
       }),
@@ -79,6 +92,7 @@ export const {
   useGetUsersPaginatedQuery,
   useGetUserQuery,
   useUpdateUserMutation,
+  useUpdateUserPasswordMutation,
   useSetUserRatingMutation,
   useSetUserRoleMutation,
   useGetBalanceQuery,

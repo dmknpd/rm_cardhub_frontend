@@ -21,7 +21,7 @@ export const PaymentMethodTabs = ({
       <button
         onClick={() => setMethod("stripe")}
         className={clsx(
-          "w-full border-2 rounded-sm flex justify-center",
+          "w-full border-2 rounded-sm flex justify-center cursor-pointer",
           method === "stripe" ? "border-accent" : "border-white/20"
         )}
       >
@@ -30,7 +30,7 @@ export const PaymentMethodTabs = ({
       <button
         onClick={() => setMethod("paypal")}
         className={clsx(
-          "w-full border-2 rounded-sm flex justify-center",
+          "w-full border-2 rounded-sm flex justify-center cursor-pointer",
           method === "paypal" ? "border-accent" : "border-white/20"
         )}
       >

@@ -4,6 +4,7 @@ import type { SetCardEpisodesFormData } from "../../../../services/validation/ca
 import { useState } from "react";
 import { ChipsAutocompleteField, type Chip } from "../../ChipsAutocomplete";
 import { useGetEpisodesPaginatedQuery } from "../../../../services/api/card/episode/episode.api";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface EpisodesChipsAutocompleteProps {
   control: Control<SetCardEpisodesFormData>;
@@ -16,6 +17,8 @@ export const EpisodesChipsAutocomplete = ({
   name,
   initialEpisodes,
 }: EpisodesChipsAutocompleteProps) => {
+  const { t } = useI18n();
+
   const [search, setSearch] = useState("");
 
   const {
@@ -27,7 +30,7 @@ export const EpisodesChipsAutocomplete = ({
   });
 
   const { data, isFetching } = useGetEpisodesPaginatedQuery(
-    { search, orderDir: "ASC" },
+    { search, sortDir: "ASC" },
     { skip: search.length < 2 }
   );
 
@@ -51,7 +54,7 @@ export const EpisodesChipsAutocomplete = ({
 
   return (
     <ChipsAutocompleteField
-      label="Episodes"
+      label={t("episodes.title")}
       options={optionsEpisodes}
       selectedChips={initialChips}
       search={search}

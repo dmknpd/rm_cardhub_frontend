@@ -15,6 +15,7 @@ import { ErrorMessage } from "../../atoms/ErrorMessage";
 import toast from "react-hot-toast";
 import { isNothingChanged } from "../../../utils/isNothingChanged";
 import type { CloseModalProp } from "../Modal";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface EditUserFormProps extends CloseModalProp {
   user: User;
@@ -22,6 +23,8 @@ interface EditUserFormProps extends CloseModalProp {
 
 export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
   const [updateUser, { isLoading }] = useUpdateUserMutation();
+
+  const { t } = useI18n();
 
   const {
     register,
@@ -51,24 +54,24 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
       }).unwrap();
 
       closeModal();
-      toast.success("Profile updated successfully!");
+      toast.success(t("users.updatedSuccessfully"));
     } catch (error) {
       handleApiFormError<EditUserFormData>(error, setError);
     }
   };
 
   return (
-    <FormContainer title="Edit Profile" isLoading={isLoading}>
+    <FormContainer title={t("users.editProfile")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <FormField
-          label="Login"
+          label={t("auth.form.login")}
           type="text"
           error={errors.login}
           {...register("login")}
         />
 
         <FormField
-          label="Email"
+          label={t("auth.form.email")}
           type="email"
           error={errors.email}
           {...register("email")}
@@ -77,7 +80,7 @@ export const EditUserForm = ({ user, closeModal }: EditUserFormProps) => {
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Edit</Button>
+          <Button disabled={isLoading}>{t("common.edit")}</Button>
         </div>
       </form>
     </FormContainer>

@@ -6,6 +6,7 @@ import type { CloseModalProp } from "../Modal";
 import { useCreateChatMutation } from "../../../services/api/chat/chat.api";
 import { useNavigate } from "react-router-dom";
 import type { User } from "../../../types/user/user.type";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface CreateChatActionProps extends CloseModalProp {
   user: User;
@@ -15,6 +16,8 @@ export const CreateChatAction = ({
   user,
   closeModal,
 }: CreateChatActionProps) => {
+  const { t } = useI18n();
+
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
   const [createChat, { isLoading }] = useCreateChatMutation();
@@ -39,7 +42,7 @@ export const CreateChatAction = ({
 
   return (
     <FormContainer
-      title={`Open Chat With ${user.login}?`}
+      title={t("chat.openChat", { name: user.login })}
       isLoading={isLoading}
     >
       <div className="mb-6">{error && <ErrorMessage message={error} />}</div>
@@ -47,12 +50,12 @@ export const CreateChatAction = ({
       <div className="flex justify-between gap-10">
         <div className="w-full">
           <Button variant="neutral" onClick={closeModal}>
-            Cancel
+            {t("common.cancel")}
           </Button>
         </div>
         <div className="w-full">
           <Button variant="accent" onClick={handleCreate}>
-            Open
+            {t("common.open")}
           </Button>
         </div>
       </div>

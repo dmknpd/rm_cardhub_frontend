@@ -29,13 +29,9 @@ export const NavDropdown = ({ title, to, items }: NavDropdownProps) => {
       </NavItem>
 
       <div className="absolute left-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50">
-        <div className="bg-gray-800 border border-gray-700 rounded-md shadow-xl overflow-hidden flex flex-col py-1">
+        <div className="bg-gray-800 border border-gray-700 light:bg-neutral-50 light:border-neutral-200 rounded-md shadow-xl overflow-hidden flex flex-col py-1">
           {items.map((subItem) => (
-            <NavItem
-              key={subItem.to}
-              to={subItem.to}
-              className="rounded-none hover:bg-gray-700 text-sm px-4 py-2 block text-left text-gray-300 hover:text-white"
-            >
+            <NavItem key={subItem.to} to={subItem.to}>
               {subItem.name}
             </NavItem>
           ))}

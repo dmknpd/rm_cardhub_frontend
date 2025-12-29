@@ -10,6 +10,7 @@ import {
 } from "../../../types/card/card.type";
 import { SelectField } from "../SelectField";
 import type { CardFormData } from "../../../services/validation/card/card.schema";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface CardFormProps {
   register: UseFormRegister<CardFormData>;
@@ -28,32 +29,43 @@ export const CardForm = ({
   buttonText,
   onSubmit,
 }: CardFormProps) => {
+  const { t } = useI18n();
+
+  const CardRarity = CardRarityEnum.map((rarity) => ({
+    label: rarity,
+    value: rarity,
+  }));
+  const CharacterType = CharacterTypeEnum.map((type) => ({
+    label: type,
+    value: type,
+  }));
+
   return (
     <FormContainer title={title} isLoading={isLoading}>
       <form onSubmit={onSubmit} className="space-y-8">
         <FormField
-          label="Name"
+          label={t("cards.form.name")}
           type="text"
           error={errors.name}
           {...register("name")}
         />
 
         <FormField
-          label="image"
+          label={t("cards.form.image")}
           type="text"
           error={errors.image}
           {...register("image")}
         />
 
         <SelectField
-          label="Rarity"
-          options={CardRarityEnum}
+          label={t("cards.form.rarity")}
+          options={CardRarity}
           {...register("rarity")}
         />
 
         <SelectField
-          label="Character Type"
-          options={CharacterTypeEnum}
+          label={t("cards.form.characterType")}
+          options={CharacterType}
           {...register("character_type")}
         />
 

@@ -11,12 +11,15 @@ import {
   type CardFormData,
 } from "../../../services/validation/card/card.schema";
 import { CardForm } from "./CardForm";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface EditCardFormProps extends CloseModalProp {
   card: Card;
 }
 
 export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
+  const { t } = useI18n();
+
   const [updateCard, { isLoading }] = useUpdateCardMutation();
 
   const {
@@ -50,7 +53,8 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
 
       if (data) {
         closeModal();
-        toast.success(`Card "${data.name}" updated successfully!`);
+
+        toast.success(t("cards.updatedSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -62,8 +66,8 @@ export const EditCardForm = ({ card, closeModal }: EditCardFormProps) => {
       register={register}
       errors={errors}
       isLoading={isLoading}
-      title="Edit Card"
-      buttonText="Edit"
+      title={t("cards.editCard")}
+      buttonText={t("common.edit")}
       onSubmit={handleSubmit(onSubmit)}
     />
   );

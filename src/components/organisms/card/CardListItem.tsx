@@ -1,12 +1,14 @@
 import { NavLink } from "react-router-dom";
-import { CardItem, type CardItemProps } from "./CardItem";
+import type { ChildrenProps } from "../../../types/ChildrenProps.types";
 
-export const CardListItem = ({ card }: CardItemProps) => {
+interface CardListItemProps extends ChildrenProps {
+  linkTo: string;
+}
+
+export const CardListItem = ({ linkTo, children }: CardListItemProps) => {
   return (
-    <li className="list-none w-fit transition-all duration-300 hover:scale-105">
-      <NavLink to={`/cards/${card.id}`}>
-        <CardItem card={card} />
-      </NavLink>
+    <li className="list-none transition-all duration-300 hover:scale-105">
+      <NavLink to={linkTo}>{children}</NavLink>
     </li>
   );
 };

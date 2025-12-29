@@ -11,6 +11,7 @@ import {
 } from "../../../../services/validation/card/episode/episode.schema";
 import { isNothingChanged } from "../../../../utils/isNothingChanged";
 import type { CloseModalProp } from "../../Modal";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface EditEpisodeFormProps extends CloseModalProp {
   episode: Episode;
@@ -20,6 +21,8 @@ export const EditEpisodeForm = ({
   episode,
   closeModal,
 }: EditEpisodeFormProps) => {
+  const { t } = useI18n();
+
   const [updateEpisode, { isLoading }] = useUpdateEpisodeMutation();
 
   const {
@@ -52,7 +55,7 @@ export const EditEpisodeForm = ({
 
       if (data) {
         closeModal();
-        toast.success(`Episode "${data.name}" updated successfully!`);
+        toast.success(t("episodes.updatedSuccessfully", { name: data.name }));
       }
     } catch (error) {
       handleApiFormError(error, setError);
@@ -64,8 +67,8 @@ export const EditEpisodeForm = ({
       register={register}
       errors={errors}
       isLoading={isLoading}
-      title="Edit Episode"
-      buttonText="Edit"
+      title={t("episodes.editEpisode")}
+      buttonText={t("common.edit")}
       onSubmit={handleSubmit(onSubmit)}
     />
   );

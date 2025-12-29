@@ -17,7 +17,7 @@ export const InfoContainer = ({
   return (
     <div
       className={clsx(
-        "max-w-xl w-full bg-gray-800 rounded-lg shadow-lg p-6",
+        "max-w-xl w-full bg-gray-800 light:bg-neutral-100 light:border-neutral-200 light:border-2 rounded-lg shadow-lg p-6",
         className
       )}
     >

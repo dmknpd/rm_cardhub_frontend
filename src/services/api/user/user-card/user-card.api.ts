@@ -38,8 +38,21 @@ const userCardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["UserCard"],
     }),
+    deleteUserCard: builder.mutation<
+      ApiResponse<UserCard>,
+      { id: number; userCardId: number }
+    >({
+      query: ({ id, userCardId }) => ({
+        url: `/users/${id}/cards/${userCardId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["UserCard"],
+    }),
   }),
 });
 
-export const { useGetUserCardsPaginatedQuery, useAddUserCardMutation } =
-  userCardApi;
+export const {
+  useGetUserCardsPaginatedQuery,
+  useAddUserCardMutation,
+  useDeleteUserCardMutation,
+} = userCardApi;

@@ -4,6 +4,7 @@ import { Autocomplete } from "../../AutoComplete";
 import { type Card } from "../../../../types/card/card.type";
 import type { AddUserCardFormData } from "../../../../services/validation/user/user-card/add-user-card.schema";
 import { useGetCardsPaginatedQuery } from "../../../../services/api/card/card.api";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface UserCardAutocompleteProps {
   control: Control<AddUserCardFormData>;
@@ -14,6 +15,8 @@ export const UserCardAutocomplete = ({
   control,
   name,
 }: UserCardAutocompleteProps) => {
+  const { t } = useI18n();
+
   const [search, setSearch] = useState("");
 
   const {
@@ -38,7 +41,7 @@ export const UserCardAutocomplete = ({
 
   return (
     <Autocomplete
-      label="Card"
+      label={t("cards.single")}
       search={search}
       options={cards}
       onChange={setSearch}

@@ -12,7 +12,7 @@ export const Layout = ({ center, children }: LayoutProps) => {
   const { isAuthLoading } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-900 text-white">
+    <div className="min-h-screen flex flex-col bg-gray-900 text-white light:bg-neutral-50 light:text-black">
       <Header />
       <main
         className={clsx(

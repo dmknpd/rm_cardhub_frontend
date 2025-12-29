@@ -13,8 +13,11 @@ import {
 } from "../../../services/validation/chat/chat.schema";
 import { UserChatAutocomplete } from "./UserChatAutocomplete";
 import { useNavigate } from "react-router-dom";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
+  const { t } = useI18n();
+
   const navigate = useNavigate();
   const [createChat, { isLoading }] = useCreateChatMutation();
 
@@ -33,7 +36,7 @@ export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
 
       if (data) {
         closeModal();
-        toast.success(`Chat created successfully!`);
+        toast.success(t("chats.createdSuccessfully"));
         navigate("/chats", { state: { chatId: data.id } });
       }
     } catch (error) {
@@ -42,14 +45,14 @@ export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
   };
 
   return (
-    <FormContainer title="Add User Card" isLoading={isLoading}>
+    <FormContainer title={t("chats.createChat")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <UserChatAutocomplete control={control} name="targetUserId" />
 
         {errors.root && <ErrorMessage message={errors.root.message} />}
 
         <div>
-          <Button disabled={isLoading}>Set</Button>
+          <Button disabled={isLoading}>{t("common.create")}</Button>
         </div>
       </form>
     </FormContainer>

@@ -5,6 +5,7 @@ import { ErrorMessage } from "../../../atoms/ErrorMessage";
 import { Button } from "../../../atoms/Button";
 import type { FormEventHandler } from "react";
 import type { LocationFormData } from "../../../../services/validation/card/location/location.schema";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 interface LocationFormProps {
   register: UseFormRegister<LocationFormData>;
@@ -23,25 +24,27 @@ export const LocationForm = ({
   buttonText,
   onSubmit,
 }: LocationFormProps) => {
+  const { t } = useI18n();
+
   return (
     <FormContainer title={title} isLoading={isLoading}>
       <form onSubmit={onSubmit} className="space-y-8">
         <FormField
-          label="Name"
+          label={t("locations.form.name")}
           type="text"
           error={errors.name}
           {...register("name")}
         />
 
         <FormField
-          label="Type"
+          label={t("locations.form.type")}
           type="text"
           error={errors.type}
           {...register("type")}
         />
 
         <FormField
-          label="Dimension"
+          label={t("locations.form.dimension")}
           type="text"
           error={errors.dimension}
           {...register("dimension")}

@@ -6,6 +6,7 @@ import { Table } from "../Table";
 import { DeleteCardSetModal } from "./DeleteCardSetModal";
 import { EditCardSetModal } from "./EditCardSetModal";
 import { useNavigate } from "react-router-dom";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface CardSetTable extends BaseTable {
   cardSets: CardSet[];
@@ -18,6 +19,8 @@ export const CardSetTable = ({
   totalPages,
   onPageChange,
 }: CardSetTable) => {
+  const { t } = useI18n();
+
   const navigate = useNavigate();
 
   const isEmpty = cardSets.length === 0;
@@ -28,21 +31,25 @@ export const CardSetTable = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Table columns={["Name", "Bonus Rating"]} isAdmin={isAdmin} withActions>
+      <Table
+        columns={[t("cardSets.form.name"), t("cardSets.form.bonusRating")]}
+        isAdmin={isAdmin}
+        withActions
+      >
         {isEmpty ? (
           <tr>
             <td
               colSpan={isAdmin ? 4 : 2}
               className="text-center text-gray-400 py-8"
             >
-              Nothing found
+              {t("errors.nothingFound")}
             </td>
           </tr>
         ) : (
           cardSets.map((cardSet) => (
             <tr
               key={cardSet.id}
-              className="hover:bg-turquoise-500/10 transition-colors duration-200 cursor-pointer"
+              className="hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200 cursor-pointer"
             >
               <td onClick={() => handleClick(cardSet.id)}>{cardSet.name}</td>
               <td onClick={() => handleClick(cardSet.id)}>

@@ -4,6 +4,7 @@ import type { Chat } from "../../../types/chat/chat.type";
 import { ChatInput } from "../../molecules/chat/ChatInput";
 import { DeleteChatModal } from "./DeleteChatModal";
 import { MessageBlock } from "../../molecules/chat/message/MessageBlock";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface ChatWindowProps {
   chat: Chat | null;
@@ -20,6 +21,8 @@ export const ChatWindow = ({
   onEditMessage,
   loadMoreMessages,
 }: ChatWindowProps) => {
+  const { t } = useI18n();
+
   const { userId } = useAuth();
   const [editingMessage, setEditingMessage] = useState<{
     id: number;
@@ -63,8 +66,8 @@ export const ChatWindow = ({
 
   if (!chat)
     return (
-      <div className="bg-gray-700 flex-1 flex items-center justify-center font-semibold rounded-sm">
-        Select Chat
+      <div className="bg-gray-700 light:bg-neutral-200 light:border-neutral-400 light:text-black/30 flex-1 flex items-center justify-center font-semibold rounded-sm">
+        {t("chats.selectChat")}
       </div>
     );
 
@@ -74,8 +77,8 @@ export const ChatWindow = ({
   if (!otherUser) return null;
 
   return (
-    <div className="flex-1 flex flex-col bg-gray-700 rounded-sm">
-      <div className="bg-gray-800 px-6 py-4 flex items-center justify-between">
+    <div className="flex-1 flex flex-col bg-gray-700 light:bg-neutral-100 rounded-sm">
+      <div className="bg-gray-800 light:bg-neutral-200 px-6 py-4 flex items-center justify-between">
         <h3 className="font-bold text-xl">{otherUser.login}</h3>
         <div>
           <DeleteChatModal chat={chat} />
@@ -89,7 +92,7 @@ export const ChatWindow = ({
       >
         {messages.length === 0 ? (
           <div className="flex-1 flex items-center justify-center font-semibold text-gray-400">
-            There is no messages yet
+            {t("chats.noMessages")}
           </div>
         ) : (
           <div className="flex flex-col gap-2">

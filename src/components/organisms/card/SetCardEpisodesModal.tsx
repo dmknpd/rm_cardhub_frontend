@@ -4,6 +4,7 @@ import { ActionModal } from "../ActionModal";
 import type { Episode } from "../../../types/card/card.type";
 import type { ButtonVariant } from "../../atoms/Button";
 import { SetCardEpisodesForm } from "../../molecules/card/SetCardEpisodesForm";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface SetCardEpisodesModalProps extends ButtonVariant {
   cardId: number;
@@ -14,11 +15,17 @@ export const SetCardEpisodesModal = ({
   cardId,
   episodes,
   variant,
-}: SetCardEpisodesModalProps) => (
-  <ActionModal
-    title={variant ? "Add Episodes" : <Cog6ToothIcon className="h-4" />}
-    ActionComponent={SetCardEpisodesForm}
-    actionProps={{ cardId, episodes }}
-    variant={variant}
-  />
-);
+}: SetCardEpisodesModalProps) => {
+  const { t } = useI18n();
+
+  return (
+    <ActionModal
+      title={
+        variant ? t("episodes.addEpisodes") : <Cog6ToothIcon className="h-4" />
+      }
+      ActionComponent={SetCardEpisodesForm}
+      actionProps={{ cardId, episodes }}
+      variant={variant}
+    />
+  );
+};

@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import type { Transaction } from "../../../types/payment/payment.type";
 import clsx from "clsx";
 import { useAuth } from "../../../hooks/auth/useAuth";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface TransactionTable extends BaseTable {
   transactions: Transaction[];
@@ -16,13 +17,29 @@ export const TransactionTable = ({
   totalPages,
   onPageChange,
 }: TransactionTable) => {
-  const { userId } = useAuth();
+  const { t } = useI18n();
+
+  const { userId, login } = useAuth();
   const navigate = useNavigate();
+
+  const getUserLabel = (userLogin?: string) => {
+    if (!userLogin) return "";
+    return userLogin === login
+      ? `${userLogin} ${t("transactions.you")}`
+      : userLogin;
+  };
 
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Id", "CP", "Type", "From", "To", "Status", "Created At"]}
+        columns={[
+          t("transactions.type"),
+          t("transactions.cp"),
+          t("transactions.from"),
+          t("transactions.to"),
+          t("common.status"),
+          t("common.createdAt"),
+        ]}
       >
         {transactions.map((transaction) => {
           const isFailed =
@@ -51,16 +68,10 @@ export const TransactionTable = ({
             <tr
               key={transaction.id}
               className={clsx(
-                "hover:bg-turquoise-500/10 transition-colors duration-200",
+                "hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200",
                 isAuction && "cursor-pointer"
               )}
             >
-              <td>{transaction.id}</td>
-              <td>
-                {status === "completed" && transaction.type !== "auction_bid"
-                  ? `${isNegative ? "-" : "+"} ${transaction.cp}`
-                  : transaction.cp}
-              </td>
               {isAuction ? (
                 <td
                   onClick={() =>
@@ -73,8 +84,13 @@ export const TransactionTable = ({
               ) : (
                 <td>{transaction.type}</td>
               )}
-              <td>{transaction.fromUser?.login || ""}</td>
-              <td>{transaction.toUser?.login || ""}</td>
+              <td>
+                {status === "completed" && transaction.type !== "auction_bid"
+                  ? `${isNegative ? "-" : "+"} ${transaction.cp}`
+                  : transaction.cp}
+              </td>
+              <td>{getUserLabel(transaction.fromUser?.login)}</td>
+              <td>{getUserLabel(transaction.toUser?.login)}</td>
               <td className={clsx("uppercase", statusClass)}>{status}</td>
               <td>{`${new Date(
                 transaction.created_at

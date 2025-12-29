@@ -30,7 +30,7 @@ export const Input: React.FC<InputProps> = ({
       placeholder={placeholder}
       required={required}
       className={clsx(
-        "input input-md w-full outline-0 border bg-gray-800",
+        "input input-md w-full outline-0 border bg-gray-800 light:bg-neutral-100 light:border-neutral-400",
         error
           ? "border-red-500 focus:border-red-600"
           : " focus:border-turquoise-500 focus:border-2",

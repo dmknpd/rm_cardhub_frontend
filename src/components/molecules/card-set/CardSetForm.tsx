@@ -7,6 +7,7 @@ import type { FormEventHandler } from "react";
 import type { CardSetFormData } from "../../../services/validation/card-set/card-set.schema";
 import type { Card } from "../../../types/card/card.type";
 import { CardSetChipsAutocomplete } from "./CardSetChipsField";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface CardSetFormProps {
   register: UseFormRegister<CardSetFormData>;
@@ -29,18 +30,20 @@ export const CardSetForm = ({
   cards,
   onSubmit,
 }: CardSetFormProps) => {
+  const { t } = useI18n();
+
   return (
     <FormContainer title={title} isLoading={isLoading}>
       <form onSubmit={onSubmit} className="space-y-8">
         <FormField
-          label="Name"
+          label={t("cardSets.form.name")}
           type="text"
           error={errors.name}
           {...register("name")}
         />
 
         <FormField
-          label="Bonus Rating"
+          label={t("cardSets.form.bonusRating")}
           type="number"
           error={errors.bonus_rating}
           {...register("bonus_rating", {

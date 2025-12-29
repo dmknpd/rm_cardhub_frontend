@@ -6,6 +6,10 @@ import { Logo } from "../atoms/Logo";
 import { AuthButtons } from "../molecules/auth/AuthButtons";
 import { NavItem } from "../molecules/NavItem";
 import { NavDropdown } from "../molecules/NavDropdown";
+import { useI18n } from "../../hooks/i18n/useI18n";
+import { ThemeSwitcher } from "../molecules/ThemeSwitcher";
+import { LanguageSwitcher } from "../molecules/LanguageSwitcher";
+import { Button } from "../atoms/Button";
 
 interface menuItem extends navItem {
   submenu?: navItem[];
@@ -20,49 +24,51 @@ export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { login, isAuthLoading, accessToken } = useAuth();
 
+  const { t } = useI18n();
+
   const mobileNavigation = [
-    { name: "Cards", to: "/cards" },
-    { name: "Locations", to: "/locations" },
-    { name: "Episodes", to: "/episodes" },
-    { name: "Card Sets", to: "/card-sets" },
-    { name: "Auctions", to: "/auctions" },
-    { name: "All Users", to: "/users" },
-    { name: "Chats", to: "/chats" },
+    { name: t("header.cards"), to: "/cards" },
+    { name: t("header.locations"), to: "/locations" },
+    { name: t("header.episodes"), to: "/episodes" },
+    { name: t("header.card-sets"), to: "/card-sets" },
+    { name: t("header.auctions"), to: "/auctions" },
+    { name: t("header.all-users"), to: "/users" },
+    { name: t("header.chats"), to: "/chats" },
     { name: login, to: "/profile" },
-    { name: "My Transactions", to: "/profile/transactions" },
+    { name: t("header.my-transactions"), to: "/profile/transactions" },
   ];
 
   const navigation: menuItem[] = [
     {
-      name: "Cards",
+      name: t("header.cards"),
       to: "/cards",
       submenu: [
-        { name: "Locations", to: "/locations" },
-        { name: "Episodes", to: "/episodes" },
-        { name: "Card Sets", to: "/card-sets" },
+        { name: t("header.locations"), to: "/locations" },
+        { name: t("header.episodes"), to: "/episodes" },
+        { name: t("header.card-sets"), to: "/card-sets" },
       ],
     },
-    { name: "Auctions", to: "/auctions" },
-    { name: "Chats", to: "/chats" },
+    { name: t("header.auctions"), to: "/auctions" },
+    { name: t("header.chats"), to: "/chats" },
     {
       name: login!,
       to: "/profile",
       submenu: [
-        { name: "My Cards", to: "/profile/cards" },
-        { name: "My Card Sets", to: "/profile/card-sets" },
-        { name: "My Transactions", to: "/profile/transactions" },
-        { name: "All Users", to: "/users" },
+        { name: t("header.my-cards"), to: "/profile/cards" },
+        { name: t("header.my-card-sets"), to: "/profile/card-sets" },
+        { name: t("header.my-transactions"), to: "/profile/transactions" },
+        { name: t("header.all-users"), to: "/users" },
       ],
     },
   ];
 
   return (
-    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 shadow-md z-1000">
+    <header className="fixed top-0 navbar bg-gray-800 text-gray-200 light:bg-neutral-100 light:text-black shadow-md z-1000">
       <div className="container mx-auto flex items-center justify-between px-4 py-1">
         <Logo />
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex space-x-2 ml-auto">
+        <nav className="hidden md:flex lg:space-x-2 md:space-x-0 ml-auto items-center">
           {login &&
             navigation.map((item: menuItem) => {
               if (item.submenu) {
@@ -87,6 +93,11 @@ export const Header = () => {
           ) : (
             <AuthButtons isLoggedIn={!!accessToken} />
           )}
+
+          <div className="flex md:gap-2 items-center">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+          </div>
         </nav>
 
         {/* Mobile menu button */}
@@ -94,23 +105,25 @@ export const Header = () => {
           {isAuthLoading ? (
             <div className="header_loader"></div>
           ) : (
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="btn btn-ghost btn-square text-gray-300 hover:bg-gray-700"
-            >
-              {menuOpen ? (
-                <XMarkIcon className="h-6 w-6" />
-              ) : (
-                <Bars3Icon className="h-6 w-6" />
-              )}
-            </button>
+            <div className="flex gap-1 md:gap-2 items-center">
+              <LanguageSwitcher />
+              <ThemeSwitcher />
+
+              <Button onClick={() => setMenuOpen(!menuOpen)} variant="header">
+                {menuOpen ? (
+                  <XMarkIcon className="size-6 text-black" />
+                ) : (
+                  <Bars3Icon className="size-6 text-black" />
+                )}
+              </Button>
+            </div>
           )}
         </div>
       </div>
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-gray-800 border-t border-gray-700 z-10 shadow-lg">
+        <div className="md:hidden absolute top-full left-0 w-full bg-gray-800 light:bg-neutral-50 border-t border-gray-700 z-10 shadow-lg">
           <ul className="menu menu-sm px-2 py-2 w-full">
             {login &&
               mobileNavigation.map((item) => (

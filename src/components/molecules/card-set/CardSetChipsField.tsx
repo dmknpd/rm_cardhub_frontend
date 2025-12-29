@@ -4,6 +4,7 @@ import { ChipsAutocompleteField, type Chip } from "../ChipsAutocomplete";
 import type { CardSetFormData } from "../../../services/validation/card-set/card-set.schema";
 import type { Card } from "../../../types/card/card.type";
 import { useGetCardsPaginatedQuery } from "../../../services/api/card/card.api";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface CardSetChipsAutocompleteProps {
   control: Control<CardSetFormData>;
@@ -16,6 +17,8 @@ export const CardSetChipsAutocomplete = ({
   name,
   initialCards,
 }: CardSetChipsAutocompleteProps) => {
+  const { t } = useI18n();
+
   const [search, setSearch] = useState("");
 
   const {
@@ -27,7 +30,7 @@ export const CardSetChipsAutocomplete = ({
   });
 
   const { data, isFetching } = useGetCardsPaginatedQuery(
-    { search, orderDir: "ASC" },
+    { search, sortDir: "ASC" },
     { skip: search.length < 2 }
   );
 
@@ -51,7 +54,7 @@ export const CardSetChipsAutocomplete = ({
 
   return (
     <ChipsAutocompleteField
-      label="Cards"
+      label={t("cards.title")}
       options={optionsCards}
       selectedChips={initialChips}
       search={search}

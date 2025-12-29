@@ -38,7 +38,7 @@ export const Select = ({
       value={value}
       onChange={onChange}
       className={clsx(
-        "select w-full outline-0 border bg-gray-800 cursor-pointer",
+        "select w-full outline-0 border bg-gray-800 cursor-pointer light:bg-neutral-100 light:border-neutral-400",
         error
           ? "border-red-500 focus:border-red-600"
           : " focus:border-turquoise-500 focus:border-2",
@@ -47,7 +47,7 @@ export const Select = ({
     >
       <option disabled>Select {label}</option>
       {normalizedOptions.map(({ label, value }) => (
-        <option key={value} value={value}>
+        <option key={value} value={value} className="hover:bg-neutral-200">
           {label}
         </option>
       ))}

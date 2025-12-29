@@ -5,8 +5,8 @@ import { useAppDispatch } from "../../../store/hooks";
 import { useLogoutUserMutation } from "../../../services/api/auth/auth.api";
 import { clearAuth } from "../../../store/auth/auth.slice";
 import { baseApi } from "../../../services/api/api";
-import toast from "react-hot-toast";
 import clsx from "clsx";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface LogoutButtonProps {
   className?: string;
@@ -18,6 +18,8 @@ export const LogoutButton = ({ className }: LogoutButtonProps) => {
 
   const [logoutUser] = useLogoutUserMutation();
 
+  const { t } = useI18n();
+
   const handleLogout = async () => {
     try {
       await logoutUser().unwrap();
@@ -27,7 +29,6 @@ export const LogoutButton = ({ className }: LogoutButtonProps) => {
       dispatch(clearAuth());
       dispatch(baseApi.util.resetApiState());
       navigate("/");
-      toast.success("Logged out successfully!");
     }
   };
 
@@ -37,7 +38,7 @@ export const LogoutButton = ({ className }: LogoutButtonProps) => {
       className={clsx("text-sm lg:text-base", className)}
       onClick={handleLogout}
     >
-      Logout
+      {t("auth.logout")}
     </Button>
   );
 };

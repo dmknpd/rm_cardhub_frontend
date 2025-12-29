@@ -5,8 +5,11 @@ import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Loader } from "../../atoms/Loader";
 import { CheckIcon } from "@heroicons/react/24/outline";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const PaymentSuccessPage = () => {
+  const { t } = useI18n();
+
   const [params] = useSearchParams();
   const sessionId = params.get("session_id");
 
@@ -23,7 +26,7 @@ export const PaymentSuccessPage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Payment" />;
+    return <NotFoundPage entity={t("transactions.payment")} />;
   }
 
   const payment = data.data;
@@ -43,7 +46,9 @@ export const PaymentSuccessPage = () => {
             </div>
           </div>
         )}
-        <h2 className="text-4xl">Payment {status}</h2>
+        <h2 className="text-4xl">
+          {t("transactions.payment")} {t(`transactions.status.${status}`)}
+        </h2>
       </div>
     </Layout>
   );

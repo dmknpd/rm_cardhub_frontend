@@ -9,8 +9,11 @@ import { LocationTable } from "../../../organisms/card/location/LocationTable";
 import { CreateLocationModal } from "../../../organisms/card/location/CreateLocationModal";
 import { SearchInput } from "../../../molecules/SearchInput";
 import { SortSelect } from "../../../molecules/SortSelect";
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 
 export const LocationTablePage = () => {
+  const { t } = useI18n();
+
   const { isAdmin } = useAuth();
 
   const [search, setSearch] = useState("");
@@ -38,7 +41,7 @@ export const LocationTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Location" />;
+    return <NotFoundPage entity={t("locations.single")} />;
   }
 
   const locations = data.data;
@@ -46,7 +49,7 @@ export const LocationTablePage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="All Locations">
+      <SectionHeader title={t("locations.allLocations")}>
         {isAdmin && <CreateLocationModal />}
       </SectionHeader>
 

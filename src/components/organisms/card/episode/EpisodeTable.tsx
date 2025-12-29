@@ -1,3 +1,4 @@
+import { useI18n } from "../../../../hooks/i18n/useI18n";
 import type { Episode } from "../../../../types/card/card.type";
 import type { BaseTable } from "../../../../types/Table.type";
 import { Pagination } from "../../../molecules/Pagination";
@@ -17,12 +18,18 @@ export const EpisodeTable = ({
   totalPages,
   onPageChange,
 }: EpisodeTable) => {
+  const { t } = useI18n();
+
   const isEmpty = episodes.length === 0;
 
   return (
     <div className="flex flex-col gap-4">
       <Table
-        columns={["Name", "Episode", "Air Date"]}
+        columns={[
+          t("episodes.form.name"),
+          t("episodes.form.episode"),
+          t("episodes.form.airDate"),
+        ]}
         isAdmin={isAdmin}
         withActions
       >
@@ -32,14 +39,14 @@ export const EpisodeTable = ({
               colSpan={isAdmin ? 6 : 4}
               className="text-center text-gray-400 py-8"
             >
-              Nothing found
+              {t("errors.nothingFound")}
             </td>
           </tr>
         ) : (
           episodes.map((episode) => (
             <tr
               key={episode.id}
-              className="hover:bg-turquoise-500/10 transition-colors duration-200"
+              className="hover:bg-turquoise-500/10 light:hover:bg-turquoise-500/30 light:border-black/30 transition-colors duration-200"
             >
               <td>{episode.name}</td>
               <td>{episode.episode}</td>

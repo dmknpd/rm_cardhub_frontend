@@ -5,6 +5,7 @@ import type { AuctionFormData } from "../../../services/validation/auction/aucti
 import { useGetUserCardsPaginatedQuery } from "../../../services/api/user/user-card/user-card.api";
 import { useAuth } from "../../../hooks/auth/useAuth";
 import type { Card } from "../../../types/card/card.type";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 interface UserCardAutocompleteProps {
   control: Control<AuctionFormData>;
@@ -15,6 +16,8 @@ export const AuctionCardAutocomplete = ({
   control,
   name,
 }: UserCardAutocompleteProps) => {
+  const { t } = useI18n();
+
   const { userId } = useAuth();
   const [search, setSearch] = useState("");
 
@@ -43,7 +46,7 @@ export const AuctionCardAutocomplete = ({
 
   return (
     <Autocomplete
-      label="UserCard"
+      label={t("userCard.single")}
       search={search}
       options={cards}
       onChange={setSearch}

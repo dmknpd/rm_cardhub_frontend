@@ -14,8 +14,10 @@ export const NavItem = ({ to, onClick, children, className }: NavItemProps) => (
     onClick={onClick}
     className={({ isActive }) =>
       clsx(
-        "rounded-md px-3 py-2 text-sm lg:text-base font-medium transition-colors duration-200",
-        isActive ? "bg-gray-950/50" : "hover:bg-white/10",
+        "rounded-md px-2.5 py-2 text-sm lg:text-base font-medium transition-colors duration-200",
+        isActive
+          ? "bg-gray-950/50 light:bg-neutral-400/40"
+          : "hover:bg-white/10 light:hover:bg-neutral-200",
         className
       )
     }

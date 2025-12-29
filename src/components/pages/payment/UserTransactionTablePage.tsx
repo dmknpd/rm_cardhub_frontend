@@ -5,8 +5,11 @@ import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
 import { useGetMyTransactionsPaginatedQuery } from "../../../services/api/payment/transaction.api";
 import { TransactionTable } from "../../organisms/payment/TransactionTable";
+import { useI18n } from "../../../hooks/i18n/useI18n";
 
 export const UserTransactionTablePage = () => {
+  const { t } = useI18n();
+
   const [page, setPage] = useState(1);
   const limit = 20;
 
@@ -20,7 +23,7 @@ export const UserTransactionTablePage = () => {
   }
 
   if (isError || !data?.data) {
-    return <NotFoundPage entity="Transactions" />;
+    return <NotFoundPage entity={t("transactions.title")} />;
   }
 
   const transactions = data.data;
@@ -28,7 +31,7 @@ export const UserTransactionTablePage = () => {
 
   return (
     <Layout>
-      <SectionHeader title="My Transactions"></SectionHeader>
+      <SectionHeader title={t("transactions.myTransactions")}></SectionHeader>
       <TransactionTable
         transactions={transactions}
         currentPage={page}

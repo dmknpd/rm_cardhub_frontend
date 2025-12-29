@@ -12,7 +12,7 @@ export const FormContainer = ({
 }: FormContainer) => {
   return (
     <div className="sm:mx-auto sm:w-full sm:max-w-md">
-      <h2 className="text-center text-2xl/9 font-bold tracking-tight text-white mb-6">
+      <h2 className="text-center text-2xl/9 font-bold tracking-tight text-white light:text-black mb-6">
         {title}
       </h2>
       {children}
