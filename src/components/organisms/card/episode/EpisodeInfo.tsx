@@ -14,7 +14,7 @@ export const EpisodeInfo = ({ cardId, episodes }: EpisodeInfoProps) => {
 
   return (
     <InfoContainer
-      title={t("card.title")}
+      title={t("cards.title")}
       actions={
         !!episodes?.length && (
           <SetCardEpisodesModal cardId={cardId} episodes={episodes} />
