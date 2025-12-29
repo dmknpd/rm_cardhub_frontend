@@ -57,6 +57,16 @@ const auctionApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["AuctionList"],
     }),
+    cancelAuction: builder.mutation<ApiResponse<Auction>, number>({
+      query: (id) => ({
+        url: `/auctions/${id}/cancel`,
+        method: "POST",
+      }),
+      invalidatesTags: (result, error, id) => [
+        { type: "Auction", id },
+        "AuctionList",
+      ],
+    }),
 
     getRandomActiveAuctions: builder.query<ApiResponse<Auction[]>, void>({
       query: () => ({
@@ -89,6 +99,7 @@ export const {
   useGetAuctionByIdQuery,
   useCreateAuctionMutation,
   useDeleteAuctionMutation,
+  useCancelAuctionMutation,
   useGetRandomActiveAuctionsQuery,
   useCreateBidMutation,
 } = auctionApi;

@@ -10,6 +10,7 @@ export interface Auction {
   extension_seconds: number;
   end_time: Date;
   active: boolean;
+  canceled: boolean;
   userCard: UserCard;
   createdBy: User;
   created_at: Date;
