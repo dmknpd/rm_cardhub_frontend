@@ -14,19 +14,19 @@ export const LocationInfo = ({ cardId, location }: LocationInfoProps) => {
 
   return (
     <InfoContainer
-      title={t("location.single")}
+      title={t("locations.single")}
       actions={
         location && <SetCardLocationModal cardId={cardId} location={location} />
       }
     >
       {location ? (
         <div className="space-y-4">
-          <InfoField label={t("location.form.name")} value={location.name} />
+          <InfoField label={t("locations.form.name")} value={location.name} />
 
-          <InfoField label={t("location.form.type")} value={location.type} />
+          <InfoField label={t("locations.form.type")} value={location.type} />
 
           <InfoField
-            label={t("location.form.dimension")}
+            label={t("locations.form.dimension")}
             value={location.dimension}
           />
         </div>

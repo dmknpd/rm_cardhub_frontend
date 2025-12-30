@@ -147,9 +147,10 @@
     "allAuctions": "Subastas",
     "createAuction": "Nueva Subasta",
     "createdSuccessfully": "Subasta creada",
+    "canceledSuccessfully": "¡Subasta cancelada con éxito!",
+    "cancel": "¿Cancelar la subasta?",
     "placeBid": "Pujar",
     "bidPlacedSuccessfully": "Puja realizada",
-    "ended": "Finalizada",
     "seller": "Vendedor",
     "auctionBy": "Por {{name}}",
     "currentMaxBid": "Puja actual",
@@ -157,6 +158,7 @@
     "noBids": "Sin pujas",
     "winner": "Ganador",
     "auctionEndedWithNoBids": "Terminó sin pujas",
+    "auctionCanceled": "La subasta ha sido cancelada",
     "yourBidHighest": "Tu puja es la mayor",
     "amount": "Monto (cp)",
     "placedAt": "Fecha",
@@ -171,7 +173,8 @@
     },
     "status": {
       "active": "Activa",
-      "ended": "Finalizada"
+      "ended": "Finalizada",
+      "canceled": "Cancelada"
     },
     "startedAt": "Inicio",
     "endsAt": "Fin"
@@ -197,7 +200,23 @@
     "newCard": "Nueva carta",
     "cardRemoved": "Carta eliminada",
     "cardSetCompleted": "Set completado",
-    "cardSetBroken": "Set incompleto"
+    "cardSetBroken": "Set incompleto",
+    "auctionEnded": {
+      "title": "Subasta Finalizada",
+      "content": "Tu subasta de {{name}} ha finalizado"
+    },
+    "auctionCanceled": {
+      "title": "Subasta Cancelada",
+      "content": "Tu subasta de {{name}} ha sido cancelada"
+    },
+    "bidOutbid": {
+      "title": "Superado",
+      "content": "Has sido superado en {{name}}"
+    },
+    "bidRefund": {
+      "title": "Oferta reembolsada",
+      "content": "Tu oferta en {{name}} ha sido reembolsada"
+    }
   },
   "transactions": {
     "title": "Transacciones",
@@ -227,6 +246,8 @@
     "edit": "Editar",
     "delete": "Eliminar",
     "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
     "search": "Buscar",
     "set": "Asignar",
     "yes": "Sí",

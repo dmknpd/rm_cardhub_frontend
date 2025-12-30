@@ -4,24 +4,27 @@ import clsx from "clsx";
 
 interface CountdownProps {
   endTime: Date;
+  onEnd?: () => void;
   className?: string;
 }
 
-export const Countdown = ({ endTime, className }: CountdownProps) => {
+export const Countdown = ({ endTime, onEnd, className }: CountdownProps) => {
   const [secondsLeft, setSecondsLeft] = useState<number>(() =>
     getSecondsLeft(endTime)
   );
 
   useEffect(() => {
-    if (secondsLeft <= 0) return;
+    if (secondsLeft <= 0) {
+      onEnd?.();
+      return;
+    }
 
     const timer = setInterval(() => {
-      const newSecondsLeft = getSecondsLeft(endTime);
-      setSecondsLeft(newSecondsLeft);
+      setSecondsLeft(getSecondsLeft(endTime));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [endTime]);
+  }, [secondsLeft, endTime, onEnd]);
 
   return (
     <span className={clsx("countdown font-mono", className)}>

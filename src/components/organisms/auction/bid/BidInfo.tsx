@@ -17,6 +17,16 @@ export const BidInfo = ({ auction, maxBid }: BidInfoProps) => {
 
   const { userId } = useAuth();
 
+  if (!auction.active && auction.canceled) {
+    return (
+      <InfoContainer title={t("auctions.currentMaxBid")}>
+        <div className="text-center text-gray-400">
+          {t("auctions.auctionCanceled")}
+        </div>
+      </InfoContainer>
+    );
+  }
+
   if (!maxBid && !auction.active) {
     return (
       <InfoContainer title={t("auctions.currentMaxBid")}>

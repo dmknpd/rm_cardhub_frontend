@@ -147,9 +147,10 @@
     "allAuctions": "Enchères",
     "createAuction": "Nouvelle Enchère",
     "createdSuccessfully": "Enchère créée",
+    "canceledSuccessfully": "Enchère annulée avec succès !",
+    "cancel": "Annuler l’enchère ?",
     "placeBid": "Enchérir",
     "bidPlacedSuccessfully": "Enchère placée",
-    "ended": "Terminée",
     "seller": "Vendeur",
     "auctionBy": "Par {{name}}",
     "currentMaxBid": "Offre actuelle",
@@ -157,6 +158,7 @@
     "noBids": "Aucune offre",
     "winner": "Gagnant",
     "auctionEndedWithNoBids": "Terminée sans offres",
+    "auctionCanceled": "L’enchère a été annulée",
     "yourBidHighest": "Votre offre est la plus haute",
     "amount": "Montant (cp)",
     "placedAt": "Date",
@@ -171,7 +173,8 @@
     },
     "status": {
       "active": "Active",
-      "ended": "Terminée"
+      "ended": "Terminée",
+      "canceled": "Annulée"
     },
     "startedAt": "Début",
     "endsAt": "Fin"
@@ -197,7 +200,23 @@
     "newCard": "Nouvelle carte",
     "cardRemoved": "Carte supprimée",
     "cardSetCompleted": "Set complété",
-    "cardSetBroken": "Set incomplet"
+    "cardSetBroken": "Set incomplet",
+    "auctionEnded": {
+      "title": "Enchère Terminée",
+      "content": "Votre enchère pour {{name}} est terminée"
+    },
+    "auctionCanceled": {
+      "title": "Enchère Annulée",
+      "content": "Votre enchère pour {{name}} a été annulée"
+    },
+    "bidOutbid": {
+      "title": "Surenchéri",
+      "content": "Vous avez été surenchéri sur {{name}}"
+    },
+    "bidRefund": {
+      "title": "Offre remboursée",
+      "content": "Votre offre sur {{name}} a été remboursée"
+    }
   },
   "transactions": {
     "title": "Transactions",
@@ -227,6 +246,8 @@
     "edit": "Modifier",
     "delete": "Supprimer",
     "cancel": "Annuler",
+    "close": "Fermer",
+    "confirm": "Confirmer",
     "search": "Rechercher",
     "set": "Définir",
     "yes": "Oui",

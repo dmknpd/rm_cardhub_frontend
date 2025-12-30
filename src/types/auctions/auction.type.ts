@@ -10,6 +10,7 @@ export interface Auction {
   extension_seconds: number;
   end_time: Date;
   active: boolean;
+  canceled: boolean;
   userCard: UserCard;
   createdBy: User;
   created_at: Date;
@@ -25,4 +26,9 @@ export interface Bid {
   amount: number;
   user: User;
   created_at: Date;
+}
+
+export interface PriceHistory {
+  date: Date;
+  price: number;
 }

@@ -8,6 +8,7 @@ import { AuctionInfoBlock } from "../../organisms/auction/AuctionInfoBlock";
 import { BidInfo } from "../../organisms/auction/bid/BidInfo";
 import { AuctionBidPanel } from "../../organisms/auction/AuctionBidPanel";
 import { useI18n } from "../../../hooks/i18n/useI18n";
+import { CardPriceChart } from "../../organisms/card/CardPriceChart";
 
 export const AuctionPage = () => {
   const { t } = useI18n();
@@ -48,6 +49,7 @@ export const AuctionPage = () => {
           <div className="flex flex-col items-center w-full gap-6">
             <AuctionBidPanel auction={auction} maxBid={maxBid} />
             <AuctionInfoBlock auction={auction} />
+            <CardPriceChart cardId={card.id} />
           </div>
         </div>
       </div>
