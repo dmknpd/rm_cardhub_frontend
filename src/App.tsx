@@ -22,6 +22,7 @@ import { PaymentSuccessPage } from "./components/pages/payment/PaymentSuccessPag
 import { PaymentCancelPage } from "./components/pages/payment/PaymentCancelPage";
 import { UserTransactionTablePage } from "./components/pages/payment/UserTransactionTablePage";
 import { HomePage } from "./components/pages/HomePage";
+import { NotificationListPage } from "./components/pages/notification/NotificationListPage";
 
 function App() {
   useInitAuth();
@@ -77,6 +78,9 @@ function App() {
               path="/profile/transactions"
               element={<UserTransactionTablePage />}
             />
+
+            {/* Notifications */}
+            <Route path="/notifications" element={<NotificationListPage />} />
           </Route>
 
           {/* --- Public --- */}

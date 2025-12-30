@@ -203,6 +203,8 @@
     "enterMessage": "Écrire un message"
   },
   "notifications": {
+    "title": "Notifications",
+    "allNotifications": "Toutes les notifications",
     "newCard": "Nouvelle carte",
     "cardRemoved": "Carte supprimée",
     "cardSetCompleted": "Set complété",
