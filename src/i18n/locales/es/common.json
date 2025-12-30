@@ -72,7 +72,13 @@
       "image": "Imagen"
     },
     "active": "Activa",
-    "source": "Origen"
+    "source": "Origen",
+    "rarity": {
+      "common": "Común",
+      "rare": "Raro",
+      "epic": "Épico",
+      "legendary": "Legendario"
+    }
   },
   "locations": {
     "title": "Lugares",
@@ -256,6 +262,7 @@
     "name": "Nombre",
     "status": "Estado",
     "open": "Abrir",
+    "total": "Total",
     "createdSuccessfully": "creado",
     "updatedSuccessfully": "actualizado",
     "deletedSuccessfully": "eliminado"

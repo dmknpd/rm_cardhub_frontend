@@ -7,3 +7,13 @@ export interface UserCard {
   user?: User;
   obtained_at: Date;
 }
+
+export interface UserCardsStats {
+  total: number;
+  byRarity: {
+    common: number;
+    rare: number;
+    epic: number;
+    legendary: number;
+  };
+}

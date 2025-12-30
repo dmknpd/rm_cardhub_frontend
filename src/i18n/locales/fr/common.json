@@ -72,7 +72,13 @@
       "image": "Image"
     },
     "active": "Active",
-    "source": "Source"
+    "source": "Source",
+    "rarity": {
+      "common": "Commun",
+      "rare": "Rare",
+      "epic": "Épique",
+      "legendary": "Légendaire"
+    }
   },
   "locations": {
     "title": "Lieux",
@@ -256,6 +262,7 @@
     "name": "Nom",
     "status": "Statut",
     "open": "Ouvrir",
+    "total": "Total",
     "createdSuccessfully": "créé",
     "updatedSuccessfully": "mis à jour",
     "deletedSuccessfully": "supprimé"

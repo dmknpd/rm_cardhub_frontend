@@ -72,7 +72,13 @@
       "image": "Image"
     },
     "active": "Active",
-    "source": "Source"
+    "source": "Source",
+    "rarity": {
+      "common": "Common",
+      "rare": "Rare",
+      "epic": "Epic",
+      "legendary": "Legendary"
+    }
   },
   "locations": {
     "title": "Locations",
@@ -256,6 +262,7 @@
     "name": "Name",
     "status": "Status",
     "open": "Open",
+    "total": "Total",
     "createdSuccessfully": "created successfully",
     "updatedSuccessfully": "updated successfully",
     "deletedSuccessfully": "deleted successfully"
