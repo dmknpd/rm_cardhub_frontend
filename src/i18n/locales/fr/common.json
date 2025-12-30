@@ -209,6 +209,8 @@
     "cardRemoved": "Carte supprimée",
     "cardSetCompleted": "Set complété",
     "cardSetBroken": "Set incomplet",
+    "click": "Cliquez pour voir les détails",
+    "allLoaded": "Toutes les notifications sont chargées",
     "auctionEnded": {
       "title": "Enchère Terminée",
       "content": "Votre enchère pour {{name}} est terminée"
@@ -265,6 +267,7 @@
     "status": "Statut",
     "open": "Ouvrir",
     "total": "Total",
+    "scrollToLoad": "Faites défiler pour charger plus",
     "createdSuccessfully": "créé",
     "updatedSuccessfully": "mis à jour",
     "deletedSuccessfully": "supprimé"

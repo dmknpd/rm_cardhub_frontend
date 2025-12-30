@@ -4,6 +4,7 @@ import type {
   Notification,
   NotificationType,
 } from "../../../types/notifications/notification.type";
+import clsx from "clsx";
 
 export interface NotificationListItemProps {
   notification: Notification;
@@ -59,8 +60,22 @@ export const NotificationListItem = ({
   };
 
   return (
-    <NavLink to={notificationTextMap[notification.type].linkTo}>
-      <div>{notificationTextMap[notification.type].title}</div>
-    </NavLink>
+    <li
+      className={clsx(
+        "bg-gray-800 border border-gray-700 light:bg-neutral-50 light:border-neutral-200 rounded-md shadow-xl w-full p-6 transition-all duration-300 hover:scale-101",
+        className
+      )}
+    >
+      <NavLink to={notificationTextMap[notification.type].linkTo}>
+        <div className="space-y-1">
+          <h3 className="text-2xl font-semibold light:text-black">
+            {notificationTextMap[notification.type].title}
+          </h3>
+          <p className="text-gray-400 light:text-black/50">
+            {t("notifications.click")}
+          </p>
+        </div>
+      </NavLink>
+    </li>
   );
 };

@@ -209,6 +209,8 @@
     "cardRemoved": "Card Removed!",
     "cardSetCompleted": "Card Set Completed!",
     "cardSetBroken": "Card Set Broken!",
+    "click": "Click for details",
+    "allLoaded": "All Notifications Loaded",
     "auctionEnded": {
       "title": "Auction Ended",
       "content": "Your auction for {{name}} has been ended"
@@ -265,6 +267,7 @@
     "status": "Status",
     "open": "Open",
     "total": "Total",
+    "scrollToLoad": "Scroll to load more",
     "createdSuccessfully": "created successfully",
     "updatedSuccessfully": "updated successfully",
     "deletedSuccessfully": "deleted successfully"

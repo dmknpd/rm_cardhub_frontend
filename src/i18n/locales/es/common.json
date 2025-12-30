@@ -209,6 +209,8 @@
     "cardRemoved": "Carta eliminada",
     "cardSetCompleted": "Set completado",
     "cardSetBroken": "Set incompleto",
+    "click": "Haz clic para ver los detalles",
+    "allLoaded": "Todas las notificaciones cargadas",
     "auctionEnded": {
       "title": "Subasta Finalizada",
       "content": "Tu subasta de {{name}} ha finalizado"
@@ -265,6 +267,7 @@
     "status": "Estado",
     "open": "Abrir",
     "total": "Total",
+    "scrollToLoad": "Desplázate para cargar más",
     "createdSuccessfully": "creado",
     "updatedSuccessfully": "actualizado",
     "deletedSuccessfully": "eliminado"
