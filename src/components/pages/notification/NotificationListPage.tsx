@@ -15,7 +15,7 @@ export const NotificationListPage = () => {
   const { t } = useI18n();
 
   const [page, setPage] = useState(1);
-  const limit = 1;
+  const limit = 10;
   const { data, isLoading, isError, isFetching } =
     useGetAllUserNotificationsQuery({
       page,

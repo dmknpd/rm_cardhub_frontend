@@ -53,8 +53,8 @@ export const NotificationList = ({
   }
 
   return (
-    <div className="space-y-6 w-full">
-      <ul className="flex flex-col gap-4">
+    <div className="space-y-4 w-full">
+      <ul className="flex flex-col gap-2">
         {notifications.map((notification) => (
           <NotificationListItem
             key={notification.id}

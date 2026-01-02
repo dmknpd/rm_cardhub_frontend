@@ -86,7 +86,7 @@ export const NotificationListItem = ({
     <li
       onClick={handleClick}
       className={clsx(
-        "bg-gray-800 border border-gray-700 light:bg-neutral-50 light:border-neutral-200 rounded-md shadow-xl w-full p-6 transition-all duration-300 hover:scale-101",
+        "bg-gray-800 border border-gray-700 light:bg-neutral-50 light:border-neutral-200 rounded-md shadow-xl w-full p-3 transition-all duration-300 hover:scale-101",
         className
       )}
     >
@@ -95,13 +95,13 @@ export const NotificationListItem = ({
         className="relative"
       >
         <div className="space-y-1">
-          <h3 className="text-xl sm:text-2xl font-semibold light:text-black">
+          <h3 className="text-xl font-semibold light:text-black">
             {notificationTextMap[notification.type].title}
           </h3>
-          <h3 className="text-sm sm:text-lg light:text-black">
+          <h3 className="text-sm light:text-black">
             {notificationTextMap[notification.type].content}
           </h3>
-          <div className="flex justify-between text-sm sm:text-base text-gray-400 light:text-black/50">
+          <div className="flex justify-between text-xs text-gray-400 light:text-black/50">
             <p>{t("notifications.click")}</p>
             <p>
               {new Date(created_at).toLocaleTimeString()}{" "}
