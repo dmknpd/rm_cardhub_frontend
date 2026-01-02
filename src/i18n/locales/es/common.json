@@ -207,31 +207,43 @@
   "notifications": {
     "title": "Notificaciones",
     "allNotifications": "Todas las notificaciones",
-    "newCard": "Nueva carta",
-    "cardRemoved": "Carta eliminada",
-    "cardSetCompleted": "Set completado",
-    "cardSetBroken": "Set incompleto",
     "click": "Haz clic para ver los detalles",
     "allLoaded": "Todas las notificaciones cargadas",
+    "newCard": {
+      "title": "Nueva carta adquirida",
+      "content": "La carta '{{name}}' ha sido añadida a tu colección"
+    },
+    "cardRemoved": {
+      "title": "Carta eliminada",
+      "content": "La carta '{{name}}' ha sido eliminada de tu colección"
+    },
+    "cardSetCompleted": {
+      "title": "Conjunto de cartas completado",
+      "content": "Has completado el conjunto de cartas '{{name}}'"
+    },
+    "cardSetBroken": {
+      "title": "Conjunto de cartas incompleto",
+      "content": "El conjunto de cartas '{{name}}' ya no está completo"
+    },
     "auctionStarted": {
       "title": "Subasta iniciada",
-      "content": "Tu subasta para {{name}} ha comenzado"
+      "content": "Tu subasta para '{{name}}' ha comenzado"
     },
     "auctionEnded": {
       "title": "Subasta Finalizada",
-      "content": "Tu subasta de {{name}} ha finalizado"
+      "content": "Tu subasta de '{{name}}' ha finalizado"
     },
     "auctionCanceled": {
       "title": "Subasta Cancelada",
-      "content": "Tu subasta de {{name}} ha sido cancelada"
+      "content": "Tu subasta de '{{name}}' ha sido cancelada"
     },
     "bidOutbid": {
       "title": "Superado",
-      "content": "Has sido superado en {{name}}"
+      "content": "Has sido superado en '{{name}}'"
     },
     "bidRefund": {
       "title": "Oferta reembolsada",
-      "content": "Tu oferta en {{name}} ha sido reembolsada"
+      "content": "Tu oferta en '{{name}}' ha sido reembolsada"
     }
   },
   "transactions": {

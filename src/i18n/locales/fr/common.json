@@ -207,31 +207,43 @@
   "notifications": {
     "title": "Notifications",
     "allNotifications": "Toutes les notifications",
-    "newCard": "Nouvelle carte",
-    "cardRemoved": "Carte supprimée",
-    "cardSetCompleted": "Set complété",
-    "cardSetBroken": "Set incomplet",
     "click": "Cliquez pour voir les détails",
     "allLoaded": "Toutes les notifications sont chargées",
+    "newCard": {
+      "title": "Nouvelle carte acquise",
+      "content": "La carte '{{name}}' a été ajoutée à votre collection"
+    },
+    "cardRemoved": {
+      "title": "Carte supprimée",
+      "content": "La carte '{{name}}' a été retirée de votre collection"
+    },
+    "cardSetCompleted": {
+      "title": "Ensemble de cartes terminé",
+      "content": "Vous avez complété l'ensemble de cartes '{{name}}'"
+    },
+    "cardSetBroken": {
+      "title": "Ensemble de cartes incomplet",
+      "content": "L'ensemble de cartes '{{name}}' n'est plus complet"
+    },
     "auctionStarted": {
       "title": "Enchère commencée",
-      "content": "Votre enchère pour {{name}} a commencé"
+      "content": "Votre enchère pour '{{name}}' a commencé"
     },
     "auctionEnded": {
       "title": "Enchère Terminée",
-      "content": "Votre enchère pour {{name}} est terminée"
+      "content": "Votre enchère pour '{{name}}' est terminée"
     },
     "auctionCanceled": {
       "title": "Enchère Annulée",
-      "content": "Votre enchère pour {{name}} a été annulée"
+      "content": "Votre enchère pour '{{name}}' a été annulée"
     },
     "bidOutbid": {
       "title": "Surenchéri",
-      "content": "Vous avez été surenchéri sur {{name}}"
+      "content": "Vous avez été surenchéri sur '{{name}}'"
     },
     "bidRefund": {
       "title": "Offre remboursée",
-      "content": "Votre offre sur {{name}} a été remboursée"
+      "content": "Votre offre sur '{{name}}' a été remboursée"
     }
   },
   "transactions": {

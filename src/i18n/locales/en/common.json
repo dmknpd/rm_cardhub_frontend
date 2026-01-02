@@ -207,31 +207,43 @@
   "notifications": {
     "title": "Notifications",
     "allNotifications": "All Notifications",
-    "newCard": "New Card Acquired!",
-    "cardRemoved": "Card Removed!",
-    "cardSetCompleted": "Card Set Completed!",
-    "cardSetBroken": "Card Set Broken!",
     "click": "Click for details",
     "allLoaded": "All Notifications Loaded",
+    "newCard": {
+      "title": "New Card Acquired",
+      "content": "The '{{name}}' card has been added to your collection"
+    },
+    "cardRemoved": {
+      "title": "Card Removed",
+      "content": "The '{{name}}' card has been removed from your collection"
+    },
+    "cardSetCompleted": {
+      "title": "Card Set Completed",
+      "content": "You have completed the '{{name}}' card set"
+    },
+    "cardSetBroken": {
+      "title": "Card Set Broken",
+      "content": "The '{{name}}' card set is no longer complete"
+    },
     "auctionStarted": {
       "title": "Auction Started",
-      "content": "Your auction for {{name}} has been started"
+      "content": "Your auction for '{{name}}' has been started"
     },
     "auctionEnded": {
       "title": "Auction Ended",
-      "content": "Your auction for {{name}} has been ended"
+      "content": "Your auction for '{{name}}' has been ended"
     },
     "auctionCanceled": {
       "title": "Auction Canceled",
-      "content": "Your auction for {{name}} has been canceled"
+      "content": "Your auction for '{{name}}' has been canceled"
     },
     "bidOutbid": {
       "title": "Outbid",
-      "content": "You have been outbid on {{name}}"
+      "content": "You have been outbid on '{{name}}'"
     },
     "bidRefund": {
       "title": "Bid Refunded",
-      "content": "Your bid on {{name}} has been refunded"
+      "content": "Your bid on '{{name}}' has been refunded"
     }
   },
   "transactions": {

@@ -26,28 +26,44 @@ export const useNotifications = () => {
 
   // Card
   const showCardAcquiredNotification = (card: Card) => {
-    showNotification(t("notifications.newCard"), card.name, () => {
-      navigate(`/cards/${card.id}`);
-    });
+    showNotification(
+      t("notifications.newCard.title"),
+      t("notifications.newCard.content", { name: card.name }),
+      () => {
+        navigate(`/cards/${card.id}`);
+      }
+    );
   };
 
   const showCardRemovedNotification = (card: Card) => {
-    showNotification(t("notifications.cardRemoved"), card.name, () => {
-      navigate(`/cards/${card.id}`);
-    });
+    showNotification(
+      t("notifications.cardRemoved.title"),
+      t("notifications.cardRemoved.content", { name: card.name }),
+      () => {
+        navigate(`/cards/${card.id}`);
+      }
+    );
   };
 
   // Card Set
   const showCardSetCompletedNotification = (cardSet: CardSet) => {
-    showNotification(t("notifications.cardSetCompleted"), cardSet.name, () => {
-      navigate(`/card-sets/${cardSet.id}`);
-    });
+    showNotification(
+      t("notifications.cardSetCompleted.title"),
+      t("notifications.cardSetCompleted.content", { name: cardSet.name }),
+      () => {
+        navigate(`/card-sets/${cardSet.id}`);
+      }
+    );
   };
 
   const showCardSetBrokenNotification = (cardSet: CardSet) => {
-    showNotification(t("notifications.cardSetBroken"), cardSet.name, () => {
-      navigate(`/card-sets/${cardSet.id}`);
-    });
+    showNotification(
+      t("notifications.cardSetBroken.title"),
+      t("notifications.cardSetBroken.content", { name: cardSet.name }),
+      () => {
+        navigate(`/card-sets/${cardSet.id}`);
+      }
+    );
   };
 
   // Auctions

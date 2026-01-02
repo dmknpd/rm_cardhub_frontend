@@ -1,6 +1,7 @@
 export interface Notification {
   id: number;
-  payload: Record<string, string | number>;
+  referenceId: number;
+  name?: string;
   type: NotificationType;
   isRead: boolean;
   created_at: Date;
