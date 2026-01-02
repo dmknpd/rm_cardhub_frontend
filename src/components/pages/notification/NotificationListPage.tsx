@@ -1,34 +1,28 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { NotFoundPage } from "../../templates/NotFoundPage";
 import { Layout } from "../../templates/Layout";
 import { SectionHeader } from "../../atoms/SectionHeader";
 import { useI18n } from "../../../hooks/i18n/useI18n";
-import { useGetAllUserNotificationsQuery } from "../../../services/api/notification/notification.api";
+import {
+  useGetAllUserNotificationsQuery,
+  useMarkAllAsReadMutation,
+} from "../../../services/api/notification/notification.api";
 import { NotificationList } from "../../organisms/notification/NotificationList";
-import type { Notification } from "../../../types/notifications/notification.type";
+import { Button } from "../../atoms/Button";
 
 export const NotificationListPage = () => {
   const { t } = useI18n();
 
   const [page, setPage] = useState(1);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
-  const limit = 20;
-
+  const limit = 1;
   const { data, isLoading, isError, isFetching } =
     useGetAllUserNotificationsQuery({
       page,
       limit,
     });
 
-  useEffect(() => {
-    const newItems = data?.data;
-    if (!newItems) return;
-
-    setNotifications((prev) =>
-      page === 1 ? newItems : [...prev, ...newItems]
-    );
-  }, [data, page]);
+  const [markAllAsRead] = useMarkAllAsReadMutation();
 
   if (isLoading) {
     return <LoadingPage />;
@@ -39,16 +33,25 @@ export const NotificationListPage = () => {
   }
 
   const handleLoadMore = () => {
-    if (!isFetching && page < (data?.pagination.totalPages ?? 1)) {
+    if (!isFetching && page < (data.pagination.totalPages ?? 1)) {
       setPage((p) => p + 1);
     }
   };
 
+  const handleReadAll = async () => {
+    await markAllAsRead();
+  };
+
+  const notifications = data.data;
   const totalPages = data.pagination.totalPages;
 
   return (
     <Layout>
-      <SectionHeader title={t("notifications.allNotifications")} />
+      <SectionHeader title={t("notifications.allNotifications")}>
+        <div>
+          <Button onClick={handleReadAll}>Mark All As Read</Button>
+        </div>
+      </SectionHeader>
 
       <NotificationList
         notifications={notifications}

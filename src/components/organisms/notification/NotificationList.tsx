@@ -26,21 +26,23 @@ export const NotificationList = ({
   const hasMore = currentPage && totalPages && currentPage < totalPages;
 
   useEffect(() => {
-    if (!loaderRef.current || !hasMore) return;
+    if (!loaderRef.current || !hasMore || isFetching) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !isFetching) {
           onLoadMore?.();
         }
       },
-      { threshold: 1 }
+      {
+        rootMargin: "200px",
+      }
     );
 
     observer.observe(loaderRef.current);
 
     return () => observer.disconnect();
-  }, [hasMore, onLoadMore]);
+  }, [hasMore, onLoadMore, isFetching]);
 
   if (isEmpty) {
     return (
