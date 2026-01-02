@@ -69,6 +69,13 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
+    getNewestCards: builder.query<ApiResponse<Card[]>, void>({
+      query: () => ({
+        url: "/cards/newest",
+        method: "GET",
+      }),
+      providesTags: ["Card"],
+    }),
     // Tracked
     trackCard: builder.mutation<ApiResponse<Card>, number>({
       query: (id) => ({
@@ -118,6 +125,7 @@ export const {
   useUpdateCardMutation,
   useDeleteCardMutation,
   useGetRandomCardsQuery,
+  useGetNewestCardsQuery,
   useTrackCardMutation,
   useUnTrackCardMutation,
   useSetCardLocationMutation,
