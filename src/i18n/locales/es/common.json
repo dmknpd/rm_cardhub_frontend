@@ -213,6 +213,10 @@
     "cardSetBroken": "Set incompleto",
     "click": "Haz clic para ver los detalles",
     "allLoaded": "Todas las notificaciones cargadas",
+    "auctionStarted": {
+      "title": "Subasta iniciada",
+      "content": "Tu subasta para {{name}} ha comenzado"
+    },
     "auctionEnded": {
       "title": "Subasta Finalizada",
       "content": "Tu subasta de {{name}} ha finalizado"

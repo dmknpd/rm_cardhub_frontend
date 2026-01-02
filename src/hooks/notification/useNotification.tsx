@@ -51,6 +51,18 @@ export const useNotifications = () => {
   };
 
   // Auctions
+  const showAuctionStartedNotification = (auction: AuctionFullInfo) => {
+    const card = auction.userCard.card;
+
+    showNotification(
+      t("notifications.auctionStarted.title"),
+      t("notifications.auctionStarted.content", { name: card.name }),
+      () => {
+        navigate(`/auctions/${auction.id}`);
+      }
+    );
+  };
+
   const showAuctionEndedNotification = (auction: AuctionFullInfo) => {
     const card = auction.userCard.card;
 
@@ -128,6 +140,7 @@ export const useNotifications = () => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showAuctionStartedNotification,
     showAuctionEndedNotification,
     showAuctionCanceledNotification,
     showBidOutbidNotification,

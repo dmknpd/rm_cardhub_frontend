@@ -44,6 +44,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showAuctionStartedNotification,
     showAuctionEndedNotification,
     showAuctionCanceledNotification,
     showBidOutbidNotification,
@@ -124,6 +125,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     newSocket.on("cardSetBrokenNotification", handleCardSetBrokenNotification);
 
     // Auction
+    newSocket.on(
+      "auctionStartedNotification",
+      handleAuctionStartedNotification
+    );
     newSocket.on("auctionEndedNotification", handleAuctionEndedNotification);
     newSocket.on(
       "auctionCanceledNotification",
@@ -150,6 +155,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       newSocket.off("cardSetCompleted", handleCardSetCompletedNotification);
       newSocket.off("cardSetBroken", handleCardSetBrokenNotification);
 
+      newSocket.off(
+        "auctionStartedNotification",
+        handleAuctionStartedNotification
+      );
       newSocket.off("auctionEndedNotification", handleAuctionEndedNotification);
       newSocket.off(
         "auctionCanceledNotification",
@@ -199,6 +208,12 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Auction
+  const handleAuctionStartedNotification = (data: AuctionFullInfo) => {
+    showAuctionStartedNotification(data);
+
+    dispatch(baseApi.util.invalidateTags(["AuctionList"]));
+  };
+
   const handleAuctionEndedNotification = (data: AuctionFullInfo) => {
     showAuctionEndedNotification(data);
 

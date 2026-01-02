@@ -213,6 +213,10 @@
     "cardSetBroken": "Set incomplet",
     "click": "Cliquez pour voir les détails",
     "allLoaded": "Toutes les notifications sont chargées",
+    "auctionStarted": {
+      "title": "Enchère commencée",
+      "content": "Votre enchère pour {{name}} a commencé"
+    },
     "auctionEnded": {
       "title": "Enchère Terminée",
       "content": "Votre enchère pour {{name}} est terminée"

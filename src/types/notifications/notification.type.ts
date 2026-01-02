@@ -11,6 +11,7 @@ export type NotificationType =
   | "cardRemoved"
   | "cardSetCompleted"
   | "cardSetBroken"
+  | "auctionStarted"
   | "auctionEnded"
   | "auctionCanceled"
   | "bidOutbid"
@@ -21,6 +22,7 @@ export const NotificationTypeEnum: Record<string, NotificationType> = {
   CARD_REMOVED: "cardRemoved",
   CARD_SET_COMPLETED: "cardSetCompleted",
   CARD_SET_BROKEN: "cardSetBroken",
+  AUCTION_STARTED: "auctionStarted",
   AUCTION_ENDED: "auctionEnded",
   AUCTION_CANCELED: "auctionCanceled",
   BID_OUTBID: "bidOutbid",

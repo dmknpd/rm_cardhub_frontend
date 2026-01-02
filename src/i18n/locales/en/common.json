@@ -213,6 +213,10 @@
     "cardSetBroken": "Card Set Broken!",
     "click": "Click for details",
     "allLoaded": "All Notifications Loaded",
+    "auctionStarted": {
+      "title": "Auction Started",
+      "content": "Your auction for {{name}} has been started"
+    },
     "auctionEnded": {
       "title": "Auction Ended",
       "content": "Your auction for {{name}} has been ended"

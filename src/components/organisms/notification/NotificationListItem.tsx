@@ -45,6 +45,10 @@ export const NotificationListItem = ({
       title: t("notifications.auctionEnded.title"),
       linkTo: `/auctions/${linkId}`,
     },
+    auctionStarted: {
+      title: t("notifications.auctionStarted.title"),
+      linkTo: `/auctions/${linkId}`,
+    },
     auctionCanceled: {
       title: t("notifications.auctionCanceled.title"),
       linkTo: `/auctions/${linkId}`,
