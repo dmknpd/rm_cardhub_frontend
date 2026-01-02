@@ -69,6 +69,21 @@ const cardApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Card"],
     }),
+    // Tracked
+    trackCard: builder.mutation<ApiResponse<Card>, number>({
+      query: (id) => ({
+        url: `/cards/${id}/tracked`,
+        method: "PATCH",
+      }),
+      invalidatesTags: ["Card"],
+    }),
+    unTrackCard: builder.mutation<ApiResponse<Card>, number>({
+      query: (id) => ({
+        url: `/cards/${id}/tracked`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Card"],
+    }),
     // Location
     setCardLocation: builder.mutation<
       ApiResponse<Card>,
@@ -103,6 +118,8 @@ export const {
   useUpdateCardMutation,
   useDeleteCardMutation,
   useGetRandomCardsQuery,
+  useTrackCardMutation,
+  useUnTrackCardMutation,
   useSetCardLocationMutation,
   useSetCardEpisodesMutation,
 } = cardApi;

@@ -13,6 +13,7 @@ export interface Card {
 export interface CardFullInfo extends Card {
   location: Location;
   episodes: Episode[];
+  isTracked: boolean;
 }
 
 export interface Location {
