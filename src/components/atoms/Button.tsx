@@ -9,7 +9,7 @@ interface ButtonProps extends ChildrenProps, ButtonVariant {
 }
 
 export interface ButtonVariant {
-  variant?: "accent" | "header" | "danger" | "neutral";
+  variant?: "accent" | "header" | "danger" | "neutral" | "ghost";
 }
 
 export const Button = ({
@@ -29,6 +29,8 @@ export const Button = ({
         "btn btn-soft bg-turquoise-600 hover:bg-turquoise-500 w-full disabled:bg-gray-600 light:disabled:bg-neutral-200 light:disabled:text-black/30 light:border-neutral-200 light:hover:shadow-none",
       variant === "danger" && "btn btn-soft btn-error w-full",
       variant === "neutral" && "btn btn-soft w-full",
+      variant === "ghost" &&
+        "transition-colors duration-200 hover:bg-white/10 light:hover:bg-neutral-300 cursor-pointer",
       className
     )}
   >

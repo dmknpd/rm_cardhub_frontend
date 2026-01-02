@@ -65,6 +65,8 @@
     "locationUpdatedSuccessfully": "Card Location updated successfully!",
     "episodesUpdatedSuccessfully": "Card Episodes updated successfully!",
     "delete": "Delete '{{name}}' Card?",
+    "track": "You will now receive notifications for new auctions featuring this card",
+    "unTrack": "You will no longer receive notifications for new auctions featuring this card",
     "form": {
       "name": "Name",
       "rarity": "Rarity",

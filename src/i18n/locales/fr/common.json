@@ -64,7 +64,9 @@
     "deletedSuccessfully": "Carte supprimée",
     "locationUpdatedSuccessfully": "Lieu mis à jour",
     "episodesUpdatedSuccessfully": "Épisodes mis à jour",
-    "delete": "Supprimer « {{name}} » ?",
+    "delete": "Supprimer '{{name}}' ?",
+    "track": "Vous recevrez désormais des notifications pour les nouvelles enchères concernant cette carte",
+    "unTrack": "Vous ne recevrez plus de notifications pour les nouvelles enchères concernant cette carte",
     "form": {
       "name": "Nom",
       "rarity": "Rareté",

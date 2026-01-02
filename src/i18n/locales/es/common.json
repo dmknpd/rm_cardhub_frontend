@@ -65,6 +65,8 @@
     "locationUpdatedSuccessfully": "Ubicación actualizada",
     "episodesUpdatedSuccessfully": "Episodios actualizados",
     "delete": "¿Eliminar '{{name}}'?",
+    "track": "Ahora recibirás notificaciones de nuevas subastas que incluyan esta carta",
+    "unTrack": "Ya no recibirás notificaciones de nuevas subastas que incluyan esta carta",
     "form": {
       "name": "Nombre",
       "rarity": "Rareza",
