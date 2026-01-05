@@ -5,10 +5,31 @@ import { useAuth } from "../../../../hooks/auth/useAuth";
 
 interface SearchMessageItemProps {
   message: Message;
+  search: string;
 }
 
-export const SearchMessageItem = ({ message }: SearchMessageItemProps) => {
+export const SearchMessageItem = ({
+  message,
+  search,
+}: SearchMessageItemProps) => {
   const { userId } = useAuth();
+
+  const getHighlightedText = (text: string, highlight?: string) => {
+    if (!highlight) return text;
+
+    const regex = new RegExp(`(${highlight})`, "gi");
+    const parts = text.split(regex);
+
+    return parts.map((part, i) =>
+      regex.test(part) ? (
+        <span key={i} className="text-accent">
+          {part}
+        </span>
+      ) : (
+        part
+      )
+    );
+  };
 
   return (
     <div
@@ -26,7 +47,9 @@ export const SearchMessageItem = ({ message }: SearchMessageItemProps) => {
           </p>
         </div>
       </div>
-      <p className="text-gray-400">{message.content}</p>
+      <p className="text-gray-400 truncate">
+        {getHighlightedText(message.content, search)}
+      </p>
     </div>
   );
 };

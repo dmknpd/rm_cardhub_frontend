@@ -16,6 +16,7 @@ interface ChatWindowProps {
   loadMoreMessages: () => void;
   readMessages: (lastSeenMessageId: number) => void;
   onSearchMessage: () => void;
+  highlightedMessageId?: number | null;
 }
 
 export const ChatWindow = ({
@@ -26,6 +27,7 @@ export const ChatWindow = ({
   loadMoreMessages,
   readMessages,
   onSearchMessage,
+  highlightedMessageId,
 }: ChatWindowProps) => {
   const { t } = useI18n();
 
@@ -119,6 +121,21 @@ export const ChatWindow = ({
     }
   };
 
+  useEffect(() => {
+    if (highlightedMessageId && scrollContainerRef.current) {
+      const element = scrollContainerRef.current.querySelector(
+        `[data-message-id="${highlightedMessageId}"]`
+      );
+
+      if (element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+    }
+  }, [highlightedMessageId]);
+
   if (!chat)
     return (
       <div className="bg-gray-700 light:bg-neutral-200 light:border-neutral-400 light:text-black/30 flex-1 flex items-center justify-center font-semibold rounded-sm">
@@ -163,6 +180,7 @@ export const ChatWindow = ({
                   setEditingMessage({ id, content })
                 }
                 observer={observerRef.current}
+                isHighlighted={message.id === highlightedMessageId}
                 key={message.id}
               />
             ))}

@@ -25,6 +25,15 @@ export const ChatPage = () => {
     readMessages,
   } = useChatSocket(chatId);
 
+  const [highlightedMessageId, setHighlightedMessageId] = useState<
+    number | null
+  >(null);
+
+  const handleSelectSearchMessage = (id: number) => {
+    setHighlightedMessageId(id);
+    setTimeout(() => setHighlightedMessageId(null), 2000);
+  };
+
   useEffect(() => {
     const newChatId =
       (location.state as { chatId?: number | null })?.chatId ?? null;
@@ -39,6 +48,7 @@ export const ChatPage = () => {
           <SearchMessagesBlock
             chat={chat}
             onClose={() => setMessageSearchActive(false)}
+            onMessageClick={handleSelectSearchMessage}
           />
         ) : (
           <ChatList setChatId={setChatId} selectedChatId={chat?.id} />
@@ -52,6 +62,7 @@ export const ChatPage = () => {
           loadMoreMessages={loadMoreMessages}
           readMessages={readMessages}
           onSearchMessage={() => setMessageSearchActive(true)}
+          highlightedMessageId={highlightedMessageId}
         />
       </div>
     </Layout>

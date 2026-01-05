@@ -12,11 +12,13 @@ import { SearchMessageItem } from "../../../molecules/chat/message/SearchMessage
 interface SearchMessagesBlockProps {
   chat: Chat;
   onClose: () => void;
+  onMessageClick: (id: number) => void;
 }
 
 export const SearchMessagesBlock = ({
   chat,
   onClose,
+  onMessageClick,
 }: SearchMessagesBlockProps) => {
   const { t } = useI18n();
   const { userId } = useAuth();
@@ -75,10 +77,10 @@ export const SearchMessagesBlock = ({
           <p className="text-gray-400 text-sm">
             Found {data?.pagination.total} messages
           </p>
-          <ul className="flex flex-col gap-4 overflow-y-auto overflow-x-hidden">
+          <ul className="flex flex-col gap-4 w-64 overflow-y-auto overflow-x-hidden">
             {messages.map((message) => (
-              <li key={message.id}>
-                <SearchMessageItem message={message} />
+              <li key={message.id} onClick={() => onMessageClick(message.id)}>
+                <SearchMessageItem search={search} message={message} />
               </li>
             ))}
           </ul>

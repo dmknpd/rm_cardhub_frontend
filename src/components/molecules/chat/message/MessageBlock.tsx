@@ -4,6 +4,7 @@ import { DeleteMessageModal } from "../../../organisms/chat/message/DeleteMessag
 import { useEffect, useRef, useState } from "react";
 import { EllipsisVerticalIcon, PencilIcon } from "@heroicons/react/24/outline";
 import { Button } from "../../../atoms/Button";
+import clsx from "clsx";
 
 interface MessageBlockProps {
   message: Message;
@@ -11,6 +12,7 @@ interface MessageBlockProps {
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, content: string) => void;
   observer?: IntersectionObserver | null;
+  isHighlighted?: boolean;
 }
 
 export const MessageBlock = ({
@@ -19,6 +21,7 @@ export const MessageBlock = ({
   onDeleteMessage,
   onEditMessage,
   observer,
+  isHighlighted,
 }: MessageBlockProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -53,7 +56,10 @@ export const MessageBlock = ({
 
   return (
     <div
-      className="flex gap-1 relative"
+      className={clsx(
+        "flex gap-1 relative transition-all duration-500 ease-out",
+        isHighlighted && "bg-accent/50 rounded-xl"
+      )}
       data-message-id={message.id}
       ref={(el) => {
         if (el && observer) {
