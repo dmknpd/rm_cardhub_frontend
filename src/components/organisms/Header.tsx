@@ -10,6 +10,7 @@ import { useI18n } from "../../hooks/i18n/useI18n";
 import { ThemeSwitcher } from "../molecules/ThemeSwitcher";
 import { LanguageSwitcher } from "../molecules/LanguageSwitcher";
 import { Button } from "../atoms/Button";
+import { NotificationDropdown } from "./notification/NotificationDropdown";
 
 interface menuItem extends navItem {
   submenu?: navItem[];
@@ -87,6 +88,7 @@ export const Header = () => {
                 </NavItem>
               );
             })}
+          {accessToken && <NotificationDropdown />}
 
           {isAuthLoading ? (
             <div className="header_loader"></div>
@@ -106,14 +108,16 @@ export const Header = () => {
             <div className="header_loader"></div>
           ) : (
             <div className="flex gap-1 md:gap-2 items-center">
+              {accessToken && <NotificationDropdown />}
+
               <LanguageSwitcher />
               <ThemeSwitcher />
 
               <Button onClick={() => setMenuOpen(!menuOpen)} variant="header">
                 {menuOpen ? (
-                  <XMarkIcon className="size-6 text-black" />
+                  <XMarkIcon className="size-6 light:text-black" />
                 ) : (
-                  <Bars3Icon className="size-6 text-black" />
+                  <Bars3Icon className="size-6 light:text-black" />
                 )}
               </Button>
             </div>

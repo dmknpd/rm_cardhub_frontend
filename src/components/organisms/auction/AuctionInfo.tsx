@@ -10,11 +10,13 @@ interface AuctionInfoProps {
 export const AuctionInfo = ({ auction }: AuctionInfoProps) => {
   const { t } = useI18n();
 
-  const status = auction.active
-    ? t("auctions.status.active")
-    : auction.canceled
-    ? t("auctions.status.canceled")
-    : t("auctions.status.ended");
+  const status = auction.active ? (
+    <div className="badge badge-accent">{t("auctions.status.active")}</div>
+  ) : auction.canceled ? (
+    <div className="badge badge-error">{t("auctions.status.canceled")}</div>
+  ) : (
+    <div className="badge badge-error">{t("auctions.status.ended")}</div>
+  );
 
   return (
     <InfoContainer

@@ -7,6 +7,7 @@ import { NotFoundPage } from "../../templates/NotFoundPage";
 import { LoadingPage } from "../../templates/LoadingPage";
 import { CardItem } from "../../organisms/card/CardItem";
 import { CardInfoBlock } from "../../organisms/card/CardInfoBlock";
+import { TrackButton } from "../../molecules/card/TrackButton";
 
 export const CardPage = () => {
   const { id } = useParams();
@@ -30,8 +31,11 @@ export const CardPage = () => {
       <div className="container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
           <div className="flex justify-center">
-            <div className="md:w-full max-w-sm h-fit md:sticky md:top-20">
+            <div className="max-w-sm h-fit md:sticky md:top-20 relative">
               <CardItem card={card} />
+              <div className="absolute -top-3 -right-3 bg-gray-800 rounded-full">
+                <TrackButton cardId={card.id} isTracked={card.isTracked} />
+              </div>
             </div>
           </div>
 

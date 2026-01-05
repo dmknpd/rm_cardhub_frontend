@@ -4,7 +4,10 @@ import type {
 } from "../../../../types/ApiResponse.type";
 import type { GetPaginatedParams } from "../../../../types/pagination.type";
 import type { User } from "../../../../types/user/user.type";
-import type { UserCard } from "../../../../types/user/user-card/user-card.type";
+import type {
+  UserCard,
+  UserCardsStats,
+} from "../../../../types/user/user-card/user-card.type";
 import { baseApi } from "../../api";
 import type { AddUserCardFormData } from "../../../validation/user/user-card/add-user-card.schema";
 
@@ -25,6 +28,13 @@ const userCardApi = baseApi.injectEndpoints({
           sortDir: data.sortDir,
           filters: data.filters ? JSON.stringify(data.filters) : undefined,
         },
+      }),
+      providesTags: ["UserCard"],
+    }),
+    getUserCardsStats: builder.query<ApiResponse<UserCardsStats>, number>({
+      query: (id) => ({
+        url: `/users/${id}/cards/stats`,
+        method: "GET",
       }),
       providesTags: ["UserCard"],
     }),
@@ -53,6 +63,7 @@ const userCardApi = baseApi.injectEndpoints({
 
 export const {
   useGetUserCardsPaginatedQuery,
+  useGetUserCardsStatsQuery,
   useAddUserCardMutation,
   useDeleteUserCardMutation,
 } = userCardApi;

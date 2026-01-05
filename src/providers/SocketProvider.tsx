@@ -44,6 +44,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     showCardRemovedNotification,
     showCardSetCompletedNotification,
     showCardSetBrokenNotification,
+    showAuctionStartedNotification,
     showAuctionEndedNotification,
     showAuctionCanceledNotification,
     showBidOutbidNotification,
@@ -124,6 +125,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     newSocket.on("cardSetBrokenNotification", handleCardSetBrokenNotification);
 
     // Auction
+    newSocket.on(
+      "auctionStartedNotification",
+      handleAuctionStartedNotification
+    );
     newSocket.on("auctionEndedNotification", handleAuctionEndedNotification);
     newSocket.on(
       "auctionCanceledNotification",
@@ -150,6 +155,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       newSocket.off("cardSetCompleted", handleCardSetCompletedNotification);
       newSocket.off("cardSetBroken", handleCardSetBrokenNotification);
 
+      newSocket.off(
+        "auctionStartedNotification",
+        handleAuctionStartedNotification
+      );
       newSocket.off("auctionEndedNotification", handleAuctionEndedNotification);
       newSocket.off(
         "auctionCanceledNotification",
@@ -176,52 +185,78 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const handleCardAcquiredNotification = (data: Card) => {
     showCardAcquiredNotification(data);
 
-    dispatch(baseApi.util.invalidateTags(["UserCard"]));
+    dispatch(baseApi.util.invalidateTags(["UserCard", "Notification"]));
   };
 
   const handleCardRemovedNotification = (data: Card) => {
     showCardRemovedNotification(data);
 
-    dispatch(baseApi.util.invalidateTags(["UserCard"]));
+    dispatch(baseApi.util.invalidateTags(["UserCard", "Notification"]));
   };
 
   // Card Set
   const handleCardSetCompletedNotification = (data: CardSet) => {
     showCardSetCompletedNotification(data);
 
-    dispatch(baseApi.util.invalidateTags(["CardSet"]));
+    dispatch(baseApi.util.invalidateTags(["CardSet", "Notification"]));
   };
 
   const handleCardSetBrokenNotification = (data: CardSet) => {
     showCardSetBrokenNotification(data);
 
-    dispatch(baseApi.util.invalidateTags(["CardSet"]));
+    dispatch(baseApi.util.invalidateTags(["CardSet", "Notification"]));
   };
 
   // Auction
+  const handleAuctionStartedNotification = (data: AuctionFullInfo) => {
+    showAuctionStartedNotification(data);
+
+    dispatch(baseApi.util.invalidateTags(["AuctionList", "Notification"]));
+  };
+
   const handleAuctionEndedNotification = (data: AuctionFullInfo) => {
     showAuctionEndedNotification(data);
 
-    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
+    dispatch(
+      baseApi.util.invalidateTags([
+        { type: "Auction", id: data.id },
+        "Notification",
+      ])
+    );
   };
 
   const handleAuctionCanceledNotification = (data: AuctionFullInfo) => {
     showAuctionCanceledNotification(data);
 
-    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
+    dispatch(
+      baseApi.util.invalidateTags([
+        { type: "Auction", id: data.id },
+        "Notification",
+      ])
+    );
   };
 
   // Bid
   const handleBidOutbidNotification = (data: AuctionFullInfo) => {
     showBidOutbidNotification(data);
 
-    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
+    dispatch(
+      baseApi.util.invalidateTags([
+        { type: "Auction", id: data.id },
+        "Notification",
+      ])
+    );
   };
 
   const handleBidRefundNotification = (data: AuctionFullInfo) => {
     showBidRefundNotification(data);
 
-    dispatch(baseApi.util.invalidateTags([{ type: "Auction", id: data.id }]));
+    dispatch(
+      baseApi.util.invalidateTags([
+        { type: "Auction", id: data.id },
+        "Notification",
+      ])
+    );
   };
 
   return (

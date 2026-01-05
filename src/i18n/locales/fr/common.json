@@ -64,7 +64,9 @@
     "deletedSuccessfully": "Carte supprimée",
     "locationUpdatedSuccessfully": "Lieu mis à jour",
     "episodesUpdatedSuccessfully": "Épisodes mis à jour",
-    "delete": "Supprimer « {{name}} » ?",
+    "delete": "Supprimer '{{name}}' ?",
+    "track": "Vous recevrez désormais des notifications pour les nouvelles enchères concernant cette carte",
+    "unTrack": "Vous ne recevrez plus de notifications pour les nouvelles enchères concernant cette carte",
     "form": {
       "name": "Nom",
       "rarity": "Rareté",
@@ -72,7 +74,13 @@
       "image": "Image"
     },
     "active": "Active",
-    "source": "Source"
+    "source": "Source",
+    "rarity": {
+      "common": "Commun",
+      "rare": "Rare",
+      "epic": "Épique",
+      "legendary": "Légendaire"
+    }
   },
   "locations": {
     "title": "Lieux",
@@ -197,25 +205,45 @@
     "enterMessage": "Écrire un message"
   },
   "notifications": {
-    "newCard": "Nouvelle carte",
-    "cardRemoved": "Carte supprimée",
-    "cardSetCompleted": "Set complété",
-    "cardSetBroken": "Set incomplet",
+    "title": "Notifications",
+    "allNotifications": "Toutes les notifications",
+    "click": "Cliquez pour voir les détails",
+    "allLoaded": "Toutes les notifications sont chargées",
+    "newCard": {
+      "title": "Nouvelle carte acquise",
+      "content": "La carte '{{name}}' a été ajoutée à votre collection"
+    },
+    "cardRemoved": {
+      "title": "Carte supprimée",
+      "content": "La carte '{{name}}' a été retirée de votre collection"
+    },
+    "cardSetCompleted": {
+      "title": "Ensemble de cartes terminé",
+      "content": "Vous avez complété l'ensemble de cartes '{{name}}'"
+    },
+    "cardSetBroken": {
+      "title": "Ensemble de cartes incomplet",
+      "content": "L'ensemble de cartes '{{name}}' n'est plus complet"
+    },
+    "auctionStarted": {
+      "title": "Enchère commencée",
+      "content": "Votre enchère pour '{{name}}' a commencé"
+    },
     "auctionEnded": {
       "title": "Enchère Terminée",
-      "content": "Votre enchère pour {{name}} est terminée"
+      "content": "Votre enchère pour '{{name}}' est terminée"
     },
     "auctionCanceled": {
       "title": "Enchère Annulée",
-      "content": "Votre enchère pour {{name}} a été annulée"
+      "content": "Votre enchère pour '{{name}}' a été annulée"
     },
     "bidOutbid": {
       "title": "Surenchéri",
-      "content": "Vous avez été surenchéri sur {{name}}"
+      "content": "Vous avez été surenchéri sur '{{name}}'"
     },
     "bidRefund": {
       "title": "Offre remboursée",
-      "content": "Votre offre sur {{name}} a été remboursée"
+      "content": "Votre offre sur '{{name}}' a été remboursée"
     }
   },
   "transactions": {
@@ -256,6 +284,8 @@
     "name": "Nom",
     "status": "Statut",
     "open": "Ouvrir",
+    "total": "Total",
+    "scrollToLoad": "Faites défiler pour charger plus",
     "createdSuccessfully": "créé",
     "updatedSuccessfully": "mis à jour",
     "deletedSuccessfully": "supprimé"
