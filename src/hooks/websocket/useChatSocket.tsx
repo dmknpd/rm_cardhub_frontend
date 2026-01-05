@@ -93,6 +93,39 @@ export const useChatSocket = (chatId: number | null) => {
       }
     };
 
+    const handleMessagesRead = ({
+      chatId: id,
+      userId,
+      lastSeenMessageId,
+    }: {
+      chatId: number;
+      userId: number;
+      lastSeenMessageId: number;
+    }) => {
+      if (id !== chatId) return;
+
+      setChat((prev) => {
+        if (!prev) return null;
+
+        return {
+          ...prev,
+          messages: prev.messages.map((m) => {
+            if (
+              m.id <= lastSeenMessageId &&
+              m.sender.id !== userId &&
+              !m.isRead
+            ) {
+              return {
+                ...m,
+                isRead: true,
+              };
+            }
+            return m;
+          }),
+        };
+      });
+    };
+
     socket.emit("joinChat", { chatId });
 
     socket.on("joinChat", handleJoin);
@@ -100,6 +133,7 @@ export const useChatSocket = (chatId: number | null) => {
     socket.on("messageDeleted", handleMessageDeleted);
     socket.on("messageUpdated", handleMessageUpdated);
     socket.on("loadMoreMessages", handleLoadMoreMessage);
+    socket.on("messagesRead", handleMessagesRead);
 
     return () => {
       socket.emit("leaveChat", { chatId });
@@ -108,6 +142,7 @@ export const useChatSocket = (chatId: number | null) => {
       socket.off("messageDeleted", handleMessageDeleted);
       socket.off("messageUpdated", handleMessageUpdated);
       socket.off("loadMoreMessages", handleLoadMoreMessage);
+      socket.off("messagesRead", handleMessagesRead);
     };
   }, [socket, chatId, dispatch]);
 
@@ -138,5 +173,18 @@ export const useChatSocket = (chatId: number | null) => {
     }
   };
 
-  return { chat, sendMessage, deleteMessage, editMessage, loadMoreMessages };
+  const readMessages = (lastSeenMessageId: number) => {
+    if (socket && chatId) {
+      socket.emit("readMessages", { chatId, lastSeenMessageId });
+    }
+  };
+
+  return {
+    chat,
+    sendMessage,
+    deleteMessage,
+    editMessage,
+    loadMoreMessages,
+    readMessages,
+  };
 };
