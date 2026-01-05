@@ -193,6 +193,8 @@
     "allChats": "All Chats",
     "openChat": "Open chat with {{name}}",
     "notFound": "Chats not found",
+    "messagesNotFound": "Messages not found",
+    "searchMessages": "Search messages",
     "createChat": "Create New Chat",
     "createdSuccessfully": "Chat created successfully!",
     "deletedSuccessfully": "Chat deleted successfully!",

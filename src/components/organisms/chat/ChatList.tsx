@@ -53,7 +53,7 @@ export const ChatList = ({ setChatId, selectedChatId }: ChatListProps) => {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-4">
       <div className="w-64">
         <SearchInput search={search} setSearch={setSearch} />
       </div>

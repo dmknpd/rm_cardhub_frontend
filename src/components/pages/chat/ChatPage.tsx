@@ -6,12 +6,15 @@ import { ChatWindow } from "../../organisms/chat/ChatWindow";
 import { useLocation } from "react-router-dom";
 import { useChatSocket } from "../../../hooks/websocket/useChatSocket";
 import { useI18n } from "../../../hooks/i18n/useI18n";
+import { SearchMessagesBlock } from "../../organisms/chat/message/SearchMessagesBlock";
 
 export const ChatPage = () => {
   const { t } = useI18n();
 
   const location = useLocation();
 
+  const [messageSearchActive, setMessageSearchActive] =
+    useState<boolean>(false);
   const [chatId, setChatId] = useState<number | null>(null);
   const {
     chat,
@@ -32,7 +35,14 @@ export const ChatPage = () => {
     <Layout>
       <SectionHeader title={t("chats.title")} />
       <div className="flex gap-8 h-[calc(100vh-220px)]">
-        <ChatList setChatId={setChatId} selectedChatId={chat?.id} />
+        {messageSearchActive && chat ? (
+          <SearchMessagesBlock
+            chat={chat}
+            onClose={() => setMessageSearchActive(false)}
+          />
+        ) : (
+          <ChatList setChatId={setChatId} selectedChatId={chat?.id} />
+        )}
 
         <ChatWindow
           chat={chat}
@@ -41,6 +51,7 @@ export const ChatPage = () => {
           onEditMessage={editMessage}
           loadMoreMessages={loadMoreMessages}
           readMessages={readMessages}
+          onSearchMessage={() => setMessageSearchActive(true)}
         />
       </div>
     </Layout>

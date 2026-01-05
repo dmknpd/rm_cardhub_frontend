@@ -5,6 +5,8 @@ import { ChatInput } from "../../molecules/chat/ChatInput";
 import { DeleteChatModal } from "./DeleteChatModal";
 import { MessageBlock } from "../../molecules/chat/message/MessageBlock";
 import { useI18n } from "../../../hooks/i18n/useI18n";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { Button } from "../../atoms/Button";
 
 interface ChatWindowProps {
   chat: Chat | null;
@@ -13,6 +15,7 @@ interface ChatWindowProps {
   onEditMessage: (messageId: number, content: string) => void;
   loadMoreMessages: () => void;
   readMessages: (lastSeenMessageId: number) => void;
+  onSearchMessage: () => void;
 }
 
 export const ChatWindow = ({
@@ -22,6 +25,7 @@ export const ChatWindow = ({
   onEditMessage,
   loadMoreMessages,
   readMessages,
+  onSearchMessage,
 }: ChatWindowProps) => {
   const { t } = useI18n();
 
@@ -131,7 +135,10 @@ export const ChatWindow = ({
     <div className="flex-1 flex flex-col bg-gray-700 light:bg-neutral-100 rounded-sm">
       <div className="bg-gray-800 light:bg-neutral-200 px-6 py-4 flex items-center justify-between">
         <h3 className="font-bold text-xl">{otherUser.login}</h3>
-        <div>
+        <div className="flex gap-2 items-center">
+          <Button variant="header" onClick={onSearchMessage}>
+            <MagnifyingGlassIcon className="size-5" />
+          </Button>
           <DeleteChatModal chat={chat} />
         </div>
       </div>
