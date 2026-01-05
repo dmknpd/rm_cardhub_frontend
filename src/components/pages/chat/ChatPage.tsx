@@ -13,8 +13,14 @@ export const ChatPage = () => {
   const location = useLocation();
 
   const [chatId, setChatId] = useState<number | null>(null);
-  const { chat, sendMessage, deleteMessage, editMessage, loadMoreMessages } =
-    useChatSocket(chatId);
+  const {
+    chat,
+    sendMessage,
+    deleteMessage,
+    editMessage,
+    loadMoreMessages,
+    readMessages,
+  } = useChatSocket(chatId);
 
   useEffect(() => {
     const newChatId =
@@ -34,6 +40,7 @@ export const ChatPage = () => {
           onDeleteMessage={deleteMessage}
           onEditMessage={editMessage}
           loadMoreMessages={loadMoreMessages}
+          readMessages={readMessages}
         />
       </div>
     </Layout>

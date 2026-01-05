@@ -12,6 +12,7 @@ interface ChatWindowProps {
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, content: string) => void;
   loadMoreMessages: () => void;
+  readMessages: (lastSeenMessageId: number) => void;
 }
 
 export const ChatWindow = ({
@@ -20,6 +21,7 @@ export const ChatWindow = ({
   onDeleteMessage,
   onEditMessage,
   loadMoreMessages,
+  readMessages,
 }: ChatWindowProps) => {
   const { t } = useI18n();
 
@@ -28,6 +30,55 @@ export const ChatWindow = ({
     id: number;
     content: string;
   } | null>(null);
+
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const lastSeenMessageIdRef = useRef<number>(0);
+  const debounceRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!chat || !scrollContainerRef.current) return;
+
+    lastSeenMessageIdRef.current = 0;
+    observerRef.current?.disconnect();
+
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        let maxSeenId = lastSeenMessageIdRef.current;
+
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+
+          const id = Number((entry.target as HTMLElement).dataset.messageId);
+
+          if (id > maxSeenId) {
+            maxSeenId = id;
+          }
+        }
+
+        if (maxSeenId > lastSeenMessageIdRef.current) {
+          lastSeenMessageIdRef.current = maxSeenId;
+
+          // debounce
+          if (debounceRef.current) {
+            clearTimeout(debounceRef.current);
+          }
+
+          debounceRef.current = setTimeout(() => {
+            readMessages(maxSeenId);
+          }, 400);
+        }
+      },
+      {
+        root: scrollContainerRef.current,
+        threshold: 0.6,
+      }
+    );
+
+    return () => {
+      observerRef.current?.disconnect();
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, [chat?.id]);
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const prevScrollHeightRef = useRef<number>(0);
@@ -104,6 +155,7 @@ export const ChatWindow = ({
                 onEditMessage={(id, content) =>
                   setEditingMessage({ id, content })
                 }
+                observer={observerRef.current}
                 key={message.id}
               />
             ))}

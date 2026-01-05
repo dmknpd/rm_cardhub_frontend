@@ -10,6 +10,7 @@ interface MessageBlockProps {
   userId: number;
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, content: string) => void;
+  observer?: IntersectionObserver | null;
 }
 
 export const MessageBlock = ({
@@ -17,6 +18,7 @@ export const MessageBlock = ({
   userId,
   onDeleteMessage,
   onEditMessage,
+  observer,
 }: MessageBlockProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -50,7 +52,15 @@ export const MessageBlock = ({
   }, [isOpen]);
 
   return (
-    <div className="flex gap-1 relative">
+    <div
+      className="flex gap-1 relative"
+      data-message-id={message.id}
+      ref={(el) => {
+        if (el && observer) {
+          observer.observe(el);
+        }
+      }}
+    >
       <MessageBubble userIsSender={userIsSender} message={message} />
 
       {userIsSender && (
