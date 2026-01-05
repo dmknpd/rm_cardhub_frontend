@@ -20,6 +20,14 @@
   --color-accent: #00a2b7;
 }
 
+.EmojiPickerReact.epr-dark-theme {
+  --epr-bg-color: #1f2937;
+  --epr-category-label-bg-color: #2b3644;
+  --epr-search-input-bg-color: #374151;
+  --epr-search-input-bg-color-active: var(--epr-search-input-bg-color);
+  --epr-search-border-color: var(--accent-color);
+}
+
 .button_loader {
   width: 40px;
   padding: 6px;
