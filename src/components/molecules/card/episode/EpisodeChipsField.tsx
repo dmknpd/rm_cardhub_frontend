@@ -19,6 +19,9 @@ export const EpisodesChipsAutocomplete = ({
 }: EpisodesChipsAutocompleteProps) => {
   const { t } = useI18n();
 
+  const [selectedChips, setSelectedChips] = useState<Chip[]>(
+    formatToChip(initialEpisodes || [])
+  );
   const [search, setSearch] = useState("");
 
   const {
@@ -37,8 +40,6 @@ export const EpisodesChipsAutocomplete = ({
   const episodes = data?.data || [];
   const optionsEpisodes = formatToChip(episodes);
 
-  const initialChips = formatToChip(initialEpisodes || []);
-
   function formatToChip(episodes: Episode[]) {
     return episodes.map((episode) => {
       return {
@@ -49,14 +50,15 @@ export const EpisodesChipsAutocomplete = ({
   }
 
   const handleSelect = (chips: Chip[]) => {
+    setSelectedChips(chips);
     onChange(chips.map((c) => c.id));
   };
 
   return (
     <ChipsAutocompleteField
       label={t("episodes.title")}
+      chips={selectedChips}
       options={optionsEpisodes}
-      selectedChips={initialChips}
       search={search}
       onSearchChange={setSearch}
       onSelect={handleSelect}

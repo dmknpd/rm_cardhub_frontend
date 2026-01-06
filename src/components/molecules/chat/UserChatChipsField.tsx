@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useController, type Control } from "react-hook-form";
 import type { User } from "../../../types/user/user.type";
 import { useGetUsersPaginatedQuery } from "../../../services/api/user/user.api";
@@ -6,17 +6,18 @@ import type { ChatFormData } from "../../../services/validation/chat/chat.schema
 import { useI18n } from "../../../hooks/i18n/useI18n";
 import { ChipsAutocompleteField, type Chip } from "../ChipsAutocomplete";
 
-interface UserChatChipsAutocompleteProps {
+interface UserChatChipsFieldProps {
   control: Control<ChatFormData>;
   name: "userIds";
 }
 
-export const UserChatChipsAutocomplete = ({
+export const UserChatChipsField = ({
   control,
   name,
-}: UserChatChipsAutocompleteProps) => {
+}: UserChatChipsFieldProps) => {
   const { t } = useI18n();
 
+  const [selectedChips, setSelectedChips] = useState<Chip[]>([]);
   const [search, setSearch] = useState("");
 
   const {
@@ -27,6 +28,12 @@ export const UserChatChipsAutocomplete = ({
     control,
   });
 
+  useEffect(() => {
+    if (!value || value.length === 0) {
+      setSelectedChips([]);
+    }
+  }, [value]);
+
   const { data, isFetching } = useGetUsersPaginatedQuery(
     { search, sortDir: "DESC" },
     { skip: search.length < 2 }
@@ -35,9 +42,8 @@ export const UserChatChipsAutocomplete = ({
   const users = data?.data || [];
   const optionsCards = formatToChip(users);
 
-  const selectedChips = optionsCards.filter((user) => value?.includes(user.id));
-
   const handleSelect = (chips: Chip[]) => {
+    setSelectedChips(chips);
     onChange(chips.map((c) => c.id));
   };
 
@@ -53,8 +59,8 @@ export const UserChatChipsAutocomplete = ({
   return (
     <ChipsAutocompleteField
       label={t("users.single")}
+      chips={selectedChips}
       options={optionsCards}
-      selectedChips={selectedChips}
       search={search}
       onSearchChange={setSearch}
       onSelect={handleSelect}

@@ -20,6 +20,9 @@ export const CardSetChipsAutocomplete = ({
   const { t } = useI18n();
 
   const [search, setSearch] = useState("");
+  const [selectedChips, setSelectedChips] = useState<Chip[]>(
+    formatToChip(initialCards || [])
+  );
 
   const {
     field: { onChange },
@@ -37,8 +40,6 @@ export const CardSetChipsAutocomplete = ({
   const cards = data?.data || [];
   const optionsCards = formatToChip(cards);
 
-  const initialChips = formatToChip(initialCards || []);
-
   function formatToChip(cards: Card[]) {
     return cards.map((card) => {
       return {
@@ -49,14 +50,15 @@ export const CardSetChipsAutocomplete = ({
   }
 
   const handleSelect = (chips: Chip[]) => {
+    setSelectedChips(chips);
     onChange(chips.map((c) => c.id));
   };
 
   return (
     <ChipsAutocompleteField
       label={t("cards.title")}
+      chips={selectedChips}
       options={optionsCards}
-      selectedChips={initialChips}
       search={search}
       onSearchChange={setSearch}
       onSelect={handleSelect}
