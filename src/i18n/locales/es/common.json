@@ -17,6 +17,7 @@
     "login": "Entrar",
     "register": "Registro",
     "logout": "Salir",
+    "logoutAll": "Cerrar sesión en todos los dispositivos",
     "signInWith": "o entrar con",
     "signUpWith": "o registrarse con",
     "passwordUpdatedSuccessfully": "Contraseña actualizada",

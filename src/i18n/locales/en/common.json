@@ -17,6 +17,7 @@
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
+    "logoutAll": "Logout from all devices",
     "signInWith": "or sign in with",
     "signUpWith": "or sign up with",
     "passwordUpdatedSuccessfully": "Password updated successfully!",

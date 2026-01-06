@@ -17,6 +17,7 @@
     "login": "Connexion",
     "register": "Inscription",
     "logout": "Déconnexion",
+    "logoutAll": "Déconnexion de tous les appareils",
     "signInWith": "ou se connecter avec",
     "signUpWith": "ou s’inscrire avec",
     "passwordUpdatedSuccessfully": "Mot de passe mis à jour",

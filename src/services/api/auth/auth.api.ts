@@ -43,6 +43,14 @@ const authApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Auth"],
     }),
+
+    logoutAll: builder.mutation<void, void>({
+      query: () => ({
+        url: "/auth/logout-all",
+        method: "POST",
+      }),
+      invalidatesTags: ["Auth"],
+    }),
   }),
 });
 
@@ -50,5 +58,6 @@ export const {
   useLoginUserMutation,
   useRegisterUserMutation,
   useLogoutUserMutation,
+  useLogoutAllMutation,
   useRefreshTokenMutation,
 } = authApi;

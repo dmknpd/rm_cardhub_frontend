@@ -9,6 +9,7 @@ import { InfoContainer } from "../../molecules/InfoContainer";
 import { OpenChatModal } from "../chat/OpenChatModal";
 import { EditPasswordModal } from "./EditPasswordModal";
 import { useI18n } from "../../../hooks/i18n/useI18n";
+import { LogoutAllModal } from "../auth/LogoutAllModal";
 
 interface UserInfoBlockProps {
   user: User;
@@ -39,7 +40,7 @@ export const UserInfoBlock = ({
 
   return (
     <InfoContainer title={title} actions={actions} className="mx-auto">
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         <InfoField label={t("common.name")} value={user.login} />
 
         {(isAdmin || isProfilePage) && (
@@ -77,6 +78,8 @@ export const UserInfoBlock = ({
           label={t("common.createdAt")}
           value={new Date(user.created_at).toLocaleDateString()}
         />
+
+        {isProfilePage && <LogoutAllModal />}
       </div>
     </InfoContainer>
   );
