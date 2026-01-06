@@ -18,8 +18,8 @@ export const ChatListItem = ({
 
   const { userId } = useAuth();
 
-  const otherUser = chat.users.find((user) => user.id !== userId);
-  if (!otherUser) return null;
+  const otherUsers = chat.users.filter((u) => u.id !== userId);
+  if (!otherUsers) return null;
 
   const lastMessage =
     chat.messages && chat.messages.length > 0
@@ -35,7 +35,9 @@ export const ChatListItem = ({
       onClick={() => setChatId(chat.id)}
     >
       <div className="flex flex-col gap-2 justify-between">
-        <p className="text-xl font-bold">{otherUser.login}</p>
+        <p className="text-xl font-bold">
+          {otherUsers.map((user) => user.login).join(", ")}
+        </p>
 
         {lastMessage && (
           <p className="text-sm text-gray-400 light:text-black/30 truncate">

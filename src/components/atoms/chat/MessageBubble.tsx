@@ -5,12 +5,15 @@ import { CheckIcon } from "@heroicons/react/24/outline";
 interface MessageBubbleProps {
   message: Message;
   userIsSender: boolean;
+  isGroup: boolean;
 }
 
 export const MessageBubble = ({
   message,
   userIsSender,
+  isGroup,
 }: MessageBubbleProps) => {
+  console.log(message.isRead);
   return (
     <div
       className={clsx(
@@ -20,7 +23,12 @@ export const MessageBubble = ({
           : "bg-gray-800 light:bg-neutral-300"
       )}
     >
-      {message.content}
+      <div>
+        {isGroup && !userIsSender && (
+          <p className="text-accent font-bold">{message.sender.login}</p>
+        )}
+        <p>{message.content}</p>
+      </div>
       <span className="flex items-center gap-1">
         <span className="text-xs text-gray-400">
           {new Date(message.created_at).toLocaleTimeString([], {

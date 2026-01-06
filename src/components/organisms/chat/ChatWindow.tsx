@@ -145,13 +145,15 @@ export const ChatWindow = ({
 
   const messages = chat.messages;
 
-  const otherUser = chat.users.find((u) => u.id !== userId);
-  if (!otherUser) return null;
+  const otherUsers = chat.users.filter((u) => u.id !== userId);
+  if (!otherUsers) return null;
 
   return (
     <div className="flex-1 flex flex-col bg-gray-700 light:bg-neutral-100 rounded-sm">
       <div className="bg-gray-800 light:bg-neutral-200 px-6 py-4 flex items-center justify-between">
-        <h3 className="font-bold text-xl">{otherUser.login}</h3>
+        <h3 className="font-bold text-xl">
+          {otherUsers.map((user) => user.login).join(", ")}
+        </h3>
         <div className="flex gap-2 items-center">
           <Button variant="header" onClick={onSearchMessage}>
             <MagnifyingGlassIcon className="size-5" />
@@ -175,6 +177,7 @@ export const ChatWindow = ({
               <MessageBlock
                 message={message}
                 userId={userId!}
+                isGroup={otherUsers.length > 1}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={(id, content) =>
                   setEditingMessage({ id, content })

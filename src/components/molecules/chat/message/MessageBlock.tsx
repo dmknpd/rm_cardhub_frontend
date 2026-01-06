@@ -9,6 +9,7 @@ import clsx from "clsx";
 interface MessageBlockProps {
   message: Message;
   userId: number;
+  isGroup: boolean;
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, content: string) => void;
   observer?: IntersectionObserver | null;
@@ -18,6 +19,7 @@ interface MessageBlockProps {
 export const MessageBlock = ({
   message,
   userId,
+  isGroup,
   onDeleteMessage,
   onEditMessage,
   observer,
@@ -67,7 +69,11 @@ export const MessageBlock = ({
         }
       }}
     >
-      <MessageBubble userIsSender={userIsSender} message={message} />
+      <MessageBubble
+        userIsSender={userIsSender}
+        message={message}
+        isGroup={isGroup}
+      />
 
       {userIsSender && (
         <div ref={menuRef} className="absolute top-0 -right-1 z-5000">
