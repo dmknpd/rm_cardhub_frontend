@@ -11,7 +11,7 @@ import {
   chatSchema,
   type ChatFormData,
 } from "../../../services/validation/chat/chat.schema";
-import { UserChatChipsAutocomplete } from "./UserChatChipsAutocomplete";
+import { UserChatChipsField } from "./UserChatChipsField";
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "../../../hooks/i18n/useI18n";
 
@@ -50,7 +50,7 @@ export const CreateChatForm = ({ closeModal }: CloseModalProp) => {
   return (
     <FormContainer title={t("chats.createChat")} isLoading={isLoading}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <UserChatChipsAutocomplete control={control} name="userIds" />
+        <UserChatChipsField control={control} name="userIds" />
 
         {errors.root && <ErrorMessage message={errors.root.message} />}
 

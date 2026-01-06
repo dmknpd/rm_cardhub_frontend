@@ -13,7 +13,6 @@ export const MessageBubble = ({
   userIsSender,
   isGroup,
 }: MessageBubbleProps) => {
-  console.log(message.isRead);
   return (
     <div
       className={clsx(
