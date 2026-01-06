@@ -24,7 +24,7 @@ export const CreateChatAction = ({
 
   const handleCreate = async () => {
     try {
-      const { data } = await createChat({ targetUserId: user.id }).unwrap();
+      const { data } = await createChat({ userIds: [user.id] }).unwrap();
 
       if (data) {
         closeModal();
@@ -42,7 +42,7 @@ export const CreateChatAction = ({
 
   return (
     <FormContainer
-      title={t("chat.openChat", { name: user.login })}
+      title={t("chats.openChat", { name: user.login })}
       isLoading={isLoading}
     >
       <div className="mb-6">{error && <ErrorMessage message={error} />}</div>

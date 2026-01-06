@@ -11,7 +11,7 @@ export interface Chip {
 interface ChipsAutocompleteFieldProps {
   label: string;
   options: Chip[];
-  selectedChips: Chip[];
+  selectedChips?: Chip[];
   search: string;
   onSearchChange: (value: string) => void;
   onSelect: (value: Chip[]) => void;
@@ -23,7 +23,7 @@ interface ChipsAutocompleteFieldProps {
 export const ChipsAutocompleteField = ({
   label,
   options,
-  selectedChips,
+  selectedChips = [],
   onSearchChange,
   search,
   onSelect,
@@ -37,12 +37,17 @@ export const ChipsAutocompleteField = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    setChips(selectedChips);
+  }, [selectedChips]);
+
   const handleAddChip = (newChip: Chip) => {
     if (!chips.find((chip) => chip.id === newChip.id)) {
       const newChips = [...chips, newChip];
       setChips(newChips);
       onSelect(newChips);
       setIsOpen(false);
+      onSearchChange("");
     }
   };
 
