@@ -288,6 +288,7 @@
     "status": "Statut",
     "open": "Ouvrir",
     "total": "Total",
+    "token": "Jeton",
     "scrollToLoad": "Faites défiler pour charger plus",
     "createdSuccessfully": "créé",
     "updatedSuccessfully": "mis à jour",

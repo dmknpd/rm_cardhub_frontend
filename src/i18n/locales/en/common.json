@@ -288,6 +288,7 @@
     "status": "Status",
     "open": "Open",
     "total": "Total",
+    "token": "Token",
     "scrollToLoad": "Scroll to load more",
     "createdSuccessfully": "created successfully",
     "updatedSuccessfully": "updated successfully",

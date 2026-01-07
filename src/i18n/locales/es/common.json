@@ -288,6 +288,7 @@
     "status": "Estado",
     "open": "Abrir",
     "total": "Total",
+    "token": "Token",
     "scrollToLoad": "Desplázate para cargar más",
     "createdSuccessfully": "creado",
     "updatedSuccessfully": "actualizado",
