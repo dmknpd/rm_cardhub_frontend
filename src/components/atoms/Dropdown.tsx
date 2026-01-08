@@ -20,7 +20,7 @@ export const Dropdown = <T,>({
     <div className="relative top-full w-full bg-gray-800 border border-gray-700 light:bg-neutral-100 light:border-neutral-400 rounded-md shadow-lg z-50 max-h-30 overflow-auto">
       {isLoading ? (
         <div className="p-4 flex justify-center">
-          <Loader variant="button" />
+          <Loader variant="md" />
         </div>
       ) : options.length === 0 ? (
         <div className="px-4 py-2 text-gray-400">

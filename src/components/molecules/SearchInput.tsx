@@ -50,7 +50,7 @@ export const SearchInput = ({ search, setSearch }: SearchInputProps) => {
         }
       />
 
-      <div className="absolute top-1 right-2 flex items-center gap-1">
+      <div className="absolute top-1 right-2 z-1000 flex items-center gap-1">
         {search && (
           <Button variant="ghost" onClick={handleClear}>
             <XMarkIcon className="w-6 h-6 hover:text-accent" />
@@ -64,7 +64,7 @@ export const SearchInput = ({ search, setSearch }: SearchInputProps) => {
           className="p-1"
         >
           {loading ? (
-            <Loader variant="button" />
+            <Loader variant="sm" />
           ) : recorder.isRecording ? (
             <StopIcon className="size-6 text-red-500 animate-pulse" />
           ) : (

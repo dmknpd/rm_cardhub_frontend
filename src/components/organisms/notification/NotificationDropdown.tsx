@@ -52,7 +52,7 @@ export const NotificationDropdown = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center">
-        <Loader variant="button" />
+        <Loader variant="md" />
       </div>
     );
   }

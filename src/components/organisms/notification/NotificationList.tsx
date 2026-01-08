@@ -68,7 +68,7 @@ export const NotificationList = ({
           ref={loaderRef}
           className="h-10 flex justify-center items-center text-gray-400"
         >
-          {isFetching ? <Loader variant="button" /> : t("common.scrollToLoad")}
+          {isFetching ? <Loader variant="md" /> : t("common.scrollToLoad")}
         </div>
       ) : (
         <p className="text-center text-gray-400 light:text-black/50 text-sm">
