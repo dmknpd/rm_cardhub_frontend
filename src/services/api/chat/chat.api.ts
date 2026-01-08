@@ -1,6 +1,9 @@
 import { baseApi } from "../api";
-import type { ApiResponse } from "../../../types/ApiResponse.type";
-import type { Chat } from "../../../types/chat/chat.type";
+import type {
+  ApiResponse,
+  ApiResponseWithPagination,
+} from "../../../types/ApiResponse.type";
+import type { Chat, Message } from "../../../types/chat/chat.type";
 import type { ChatFormData } from "../../validation/chat/chat.schema";
 
 export const chatApi = baseApi.injectEndpoints({
@@ -28,6 +31,17 @@ export const chatApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Chat"],
     }),
+    getSearchMessages: builder.query<
+      ApiResponseWithPagination<Message[]>,
+      { id: number; search: string }
+    >({
+      query: ({ id, search }) => ({
+        url: `/chats/${id}/messages`,
+        method: "GET",
+        params: { search },
+      }),
+      providesTags: ["SearchMessages"],
+    }),
   }),
 });
 
@@ -35,4 +49,5 @@ export const {
   useGetAllUserChatsQuery,
   useCreateChatMutation,
   useDeleteChatMutation,
+  useGetSearchMessagesQuery,
 } = chatApi;

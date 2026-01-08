@@ -4,19 +4,26 @@ import { DeleteMessageModal } from "../../../organisms/chat/message/DeleteMessag
 import { useEffect, useRef, useState } from "react";
 import { EllipsisVerticalIcon, PencilIcon } from "@heroicons/react/24/outline";
 import { Button } from "../../../atoms/Button";
+import clsx from "clsx";
 
 interface MessageBlockProps {
   message: Message;
   userId: number;
+  isGroup: boolean;
   onDeleteMessage: (messageId: number) => void;
   onEditMessage: (messageId: number, content: string) => void;
+  observer?: IntersectionObserver | null;
+  isHighlighted?: boolean;
 }
 
 export const MessageBlock = ({
   message,
   userId,
+  isGroup,
   onDeleteMessage,
   onEditMessage,
+  observer,
+  isHighlighted,
 }: MessageBlockProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -50,8 +57,23 @@ export const MessageBlock = ({
   }, [isOpen]);
 
   return (
-    <div className="flex gap-1 relative">
-      <MessageBubble userIsSender={userIsSender} message={message} />
+    <div
+      className={clsx(
+        "flex gap-1 relative transition-all duration-500 ease-out",
+        isHighlighted && "bg-accent/50 rounded-xl"
+      )}
+      data-message-id={message.id}
+      ref={(el) => {
+        if (el && observer) {
+          observer.observe(el);
+        }
+      }}
+    >
+      <MessageBubble
+        userIsSender={userIsSender}
+        message={message}
+        isGroup={isGroup}
+      />
 
       {userIsSender && (
         <div ref={menuRef} className="absolute top-0 -right-1 z-5000">

@@ -6,7 +6,6 @@ import { useRefreshTokenMutation } from "../services/api/auth/auth.api";
 import { useAppDispatch } from "../store/hooks";
 import { setAccessToken } from "../store/auth/auth.slice";
 import type { NewMessage } from "../types/chat/chat.type";
-import { updateChatLastMessage } from "../services/api/chat/chat.api.utils";
 import { useNotifications } from "../hooks/notification/useNotification";
 import type { Card } from "../types/card/card.type";
 import type { CardSet } from "../types/card-set/card-set.type";
@@ -113,6 +112,9 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     // Message
     newSocket.on("newMessageNotification", handleNewMessageNotification);
 
+    // Chat
+    newSocket.on("chatDeleted", handleDeleteChat);
+
     // Card
     newSocket.on("cardAcquiredNotification", handleCardAcquiredNotification);
     newSocket.on("cardRemovedNotification", handleCardRemovedNotification);
@@ -178,7 +180,11 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
     showNewMessageNotification(chatId, message);
 
-    updateChatLastMessage(dispatch, chatId, message);
+    dispatch(baseApi.util.invalidateTags(["Chat"]));
+  };
+
+  const handleDeleteChat = () => {
+    dispatch(baseApi.util.invalidateTags(["Chat"]));
   };
 
   // Card

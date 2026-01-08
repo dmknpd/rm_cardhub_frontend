@@ -18,16 +18,23 @@ const authApi = baseApi.injectEndpoints({
       invalidatesTags: ["Auth"],
     }),
 
-    registerUser: builder.mutation<ApiResponse<AuthResponse>, RegisterFormData>(
-      {
-        query: (userData) => ({
-          url: "/auth/register",
-          method: "POST",
-          body: userData,
-        }),
-        invalidatesTags: ["Auth"],
-      }
-    ),
+    registerUser: builder.mutation<ApiResponse<void>, RegisterFormData>({
+      query: (userData) => ({
+        url: "/auth/register",
+        method: "POST",
+        body: userData,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+
+    confirmEmail: builder.query<ApiResponse<void>, string>({
+      query: (token) => ({
+        url: `/auth/confirm`,
+        method: "GET",
+        params: { token },
+      }),
+      providesTags: ["Auth"],
+    }),
 
     refreshToken: builder.mutation<ApiResponse<AuthResponse>, void>({
       query: () => ({
@@ -43,12 +50,22 @@ const authApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Auth"],
     }),
+
+    logoutAll: builder.mutation<void, void>({
+      query: () => ({
+        url: "/auth/logout-all",
+        method: "POST",
+      }),
+      invalidatesTags: ["Auth"],
+    }),
   }),
 });
 
 export const {
   useLoginUserMutation,
   useRegisterUserMutation,
+  useConfirmEmailQuery,
   useLogoutUserMutation,
+  useLogoutAllMutation,
   useRefreshTokenMutation,
 } = authApi;

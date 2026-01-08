@@ -7,22 +7,16 @@ import {
   type RegisterFormData,
 } from "../../../services/validation/auth/register.schema";
 import { useRegisterUserMutation } from "../../../services/api/auth/auth.api";
-import { useAppDispatch } from "../../../store/hooks";
-import { setAccessToken } from "../../../store/auth/auth.slice";
 import { handleApiFormError } from "../../../utils/handleApiFormError";
 import { Button } from "../../atoms/Button";
 import { FormContainer } from "../FormContainer";
 import { ErrorMessage } from "../../atoms/ErrorMessage";
 import { ExternalAuthButtons } from "./ExternalAuthButtons";
 import { useI18n } from "../../../hooks/i18n/useI18n";
+import { useState } from "react";
 
-interface RegisterFormProps {
-  closeModal: () => void;
-}
-
-export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
-  const dispatch = useAppDispatch();
-
+export const RegisterForm = () => {
+  const [message, setMessage] = useState<string | null>(null);
   const [registerUser, { isLoading }] = useRegisterUserMutation();
 
   const { t } = useI18n();
@@ -38,11 +32,10 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
 
   const onSubmit = async (registerData: RegisterFormData) => {
     try {
-      const { data } = await registerUser(registerData).unwrap();
+      const { message } = await registerUser(registerData).unwrap();
 
-      if (data) {
-        dispatch(setAccessToken(data.accessToken));
-        closeModal();
+      if (message) {
+        setMessage(message);
       }
     } catch (error) {
       handleApiFormError<RegisterFormData>(error, setError);
@@ -86,6 +79,7 @@ export const RegisterForm = ({ closeModal }: RegisterFormProps) => {
           />
 
           {errors.root && <ErrorMessage message={errors.root.message} />}
+          {message && <p className="text-green-500 text-center">{message}</p>}
 
           <div>
             <Button disabled={isLoading}>{t("auth.register")}</Button>

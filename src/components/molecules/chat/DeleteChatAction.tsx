@@ -5,8 +5,8 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import type { CloseModalProp } from "../Modal";
 import type { Chat } from "../../../types/chat/chat.type";
-import { useDeleteChatMutation } from "../../../services/api/chat/chat.api";
 import { useNavigate } from "react-router-dom";
+import { useChatSocket } from "../../../hooks/websocket/useChatSocket";
 
 interface DeleteChatActionProps extends CloseModalProp {
   chat: Chat;
@@ -17,12 +17,12 @@ export const DeleteChatAction = ({
   closeModal,
 }: DeleteChatActionProps) => {
   const [error, setError] = useState<string | null>(null);
-  const [deleteChat, { isLoading }] = useDeleteChatMutation();
+  const { deleteChat } = useChatSocket(chat.id);
   const navigate = useNavigate();
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     try {
-      await deleteChat(chat.id).unwrap();
+      deleteChat(chat.id);
 
       closeModal();
       toast.success(`Chat deleted successfully!`);
@@ -39,7 +39,7 @@ export const DeleteChatAction = ({
   };
 
   return (
-    <FormContainer title={`Delete Chat?`} isLoading={isLoading}>
+    <FormContainer title={`Delete Chat?`}>
       <div className="mb-6">{error && <ErrorMessage message={error} />}</div>
 
       <div className="flex justify-between gap-10">

@@ -23,6 +23,7 @@ import { PaymentCancelPage } from "./components/pages/payment/PaymentCancelPage"
 import { UserTransactionTablePage } from "./components/pages/payment/UserTransactionTablePage";
 import { HomePage } from "./components/pages/HomePage";
 import { NotificationListPage } from "./components/pages/notification/NotificationListPage";
+import { EmailConfirmationPage } from "./components/pages/auth/EmailConfirmationPage";
 
 function App() {
   useInitAuth();
@@ -85,6 +86,9 @@ function App() {
 
           {/* --- Public --- */}
           <Route path="/" element={<HomePage />} />
+
+          {/* Email Confirmation */}
+          <Route path="/confirm" element={<EmailConfirmationPage />} />
 
           {/* --- Not Found --- */}
           <Route path="*" element={<NotFoundPage />} />

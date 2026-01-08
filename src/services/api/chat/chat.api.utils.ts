@@ -8,7 +8,7 @@ export const updateChatLastMessage = (
   message: Message
 ) => {
   dispatch(
-    chatApi.util.updateQueryData("getAllUserChats", undefined, (draft) => {
+    chatApi.util.updateQueryData("getAllUserChats", "", (draft) => {
       if (draft?.data) {
         const chat = draft.data.find((c) => c.id === chatId);
         if (chat) {
@@ -25,7 +25,7 @@ export const removeChatMessageAndUpdateLast = (
   messageId: number
 ) => {
   dispatch(
-    chatApi.util.updateQueryData("getAllUserChats", undefined, (draft) => {
+    chatApi.util.updateQueryData("getAllUserChats", "", (draft) => {
       if (!draft?.data) return;
 
       const chat = draft.data.find((c) => c.id === chatId);
@@ -42,7 +42,7 @@ export const updateChatMessageAndLast = (
   updatedMessage: Message
 ) => {
   dispatch(
-    chatApi.util.updateQueryData("getAllUserChats", undefined, (draft) => {
+    chatApi.util.updateQueryData("getAllUserChats", "", (draft) => {
       if (!draft?.data) return;
 
       const chat = draft.data.find((c) => c.id === chatId);

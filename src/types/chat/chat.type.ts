@@ -10,6 +10,7 @@ export interface Chat {
 export interface Message {
   id: number;
   content: string;
+  isRead: boolean;
   sender: Sender;
   created_at: Date;
 }
