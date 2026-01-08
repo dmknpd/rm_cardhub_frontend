@@ -18,11 +18,12 @@ const aiApi = baseApi.injectEndpoints({
       query: (s3Uri) => ({
         url: "ai/speech-to-text",
         method: "POST",
-        body: s3Uri,
+        body: { s3Uri },
       }),
       invalidatesTags: ["Ai"],
     }),
   }),
 });
 
-export const { useGetUploadSpeechLinkQuery, useSpeechToTextMutation } = aiApi;
+export const { useLazyGetUploadSpeechLinkQuery, useSpeechToTextMutation } =
+  aiApi;
