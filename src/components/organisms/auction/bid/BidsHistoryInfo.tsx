@@ -1,6 +1,6 @@
-import { InfoField } from "../../atoms/InfoField";
-import { InfoContainer } from "../../molecules/InfoContainer";
-import type { Bid } from "../../../types/auctions/auction.type";
+import { InfoField } from "../../../atoms/InfoField";
+import { InfoContainer } from "../../../molecules/InfoContainer";
+import type { Bid } from "../../../../types/auctions/auction.type";
 
 interface BidsInfoProps {
   bids: Bid[];

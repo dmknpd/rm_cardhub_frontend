@@ -3,6 +3,7 @@ import { RandomCardList } from "../organisms/card/RandomCardList";
 import { RandomAuctionList } from "../organisms/auction/RandomAuctionList";
 import { Welcome } from "../atoms/Welcome";
 import { NewestCardList } from "../organisms/card/NewestCardList";
+import { TestCredentials } from "../molecules/TestCredentials";
 
 export const HomePage = () => {
   return (
@@ -12,6 +13,7 @@ export const HomePage = () => {
         <NewestCardList />
         <RandomCardList />
         <RandomAuctionList />
+        <TestCredentials />
       </div>
     </Layout>
   );

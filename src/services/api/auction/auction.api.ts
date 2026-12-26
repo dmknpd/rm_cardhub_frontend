@@ -41,7 +41,7 @@ const auctionApi = baseApi.injectEndpoints({
         url: `/auctions/${id}`,
         method: "GET",
       }),
-      providesTags: (result, error, id) => [{ type: "Auction", id }],
+      providesTags: (_result, _error, id) => [{ type: "Auction", id }],
     }),
     createAuction: builder.mutation<ApiResponse<Auction>, AuctionFormData>({
       query: (data) => ({
@@ -63,7 +63,7 @@ const auctionApi = baseApi.injectEndpoints({
         url: `/auctions/${id}/cancel`,
         method: "POST",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         { type: "Auction", id },
         "AuctionList",
       ],
@@ -86,7 +86,7 @@ const auctionApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         { type: "Auction", id },
         "AuctionList",
         "Balance",
@@ -98,7 +98,7 @@ const auctionApi = baseApi.injectEndpoints({
         url: `/auctions/cards/${id}/price-history`,
         method: "GET",
       }),
-      providesTags: (result, error, id) => [{ type: "Auction", id }],
+      providesTags: (_result, _error, id) => [{ type: "Auction", id }],
     }),
   }),
 });
